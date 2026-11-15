@@ -1,169 +1,66 @@
-
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#f7f6ff">
 <meta name="description" content="GuniOS — Kho IPA tự phát triển. Đăng nhập để tải ứng dụng.">
 <title>GuniOS — Kho IPA</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--red:#c8102e;--ink:#111;--mute:#666;--line:#ddd}
+:root{--red:#ed2345;--red-dark:#bd1237;--pink:#ff4d78;--purple:#8429db;--ink:#11152d;--mute:#68708c;--line:rgba(100,92,150,.13);--glass:rgba(255,255,255,.78);--shadow:0 14px 38px rgba(63,53,130,.09)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#fff;color:var(--ink);font:15px/1.6 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-a{color:var(--red)}button{font:inherit;cursor:pointer}
-.wrap{width:min(860px,92%);margin:auto}.hidden{display:none!important}
-header{border-bottom:2px solid var(--ink)}
-.bar{display:flex;justify-content:space-between;align-items:center;min-height:58px;gap:10px}
-.logo{font-weight:800;font-size:21px;letter-spacing:-.5px}.logo b{color:var(--red)}
-.right{display:flex;align-items:center;gap:12px;font-size:13px}
-.acct{display:flex;align-items:center;gap:10px}
-.email{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mute)}
-.tier{border:1px solid var(--ink);padding:0 6px;font-size:11px;font-weight:700;text-transform:uppercase}
-.tier.pro{background:var(--red);border-color:var(--red);color:#fff}
-.btn{border:1px solid var(--ink);background:#fff;color:var(--ink);padding:8px 14px;font-weight:600;font-size:13px;border-radius:2px;text-decoration:none;display:inline-block;text-align:center}
-.btn:hover{background:var(--ink);color:#fff}
-.btn.red{background:var(--red);border-color:var(--red);color:#fff}.btn.red:hover{background:#9d0c24;border-color:#9d0c24}
-.btn:disabled{opacity:.4;cursor:not-allowed;background:#fff;color:var(--ink)}
-.link{background:none;border:0;color:var(--ink);text-decoration:underline;font-size:13px}
-.hero{padding:44px 0 8px}
-h1{font-size:clamp(30px,6vw,46px);line-height:1.1;letter-spacing:-1px;margin-bottom:12px}
-h1 em{font-style:normal;color:var(--red)}
-.hero p{max-width:540px;color:var(--mute);margin-bottom:18px}
-.stats{display:flex;gap:36px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;margin:26px 0 0}
-.stats b{display:block;font-size:26px;line-height:1.1}
-.stats span{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.5px}
-.head{display:flex;justify-content:space-between;align-items:baseline;margin:30px 0 4px;border-bottom:2px solid var(--ink);padding-bottom:6px}
-h2{font-size:18px}.head span{font-size:12px;color:var(--mute)}
-.row{display:flex;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
-.ico{width:52px;height:52px;border:1px solid var(--line);background:#f4f4f4;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--mute);flex:none;overflow:hidden}
-.ico img{width:100%;height:100%;object-fit:cover}
-.rinfo{flex:1;min-width:0}.rinfo h3{font-size:16px}.rinfo p{color:var(--mute);font-size:13px}
-.meta{font-size:12px;color:var(--mute);margin-top:2px}.meta .p{color:var(--red);font-weight:700}
-.status{padding:20px 0;color:var(--mute);font-size:13px}.status.err{color:var(--red)}
-.back{margin:24px 0 0}
-.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:22px}
-.plan{border:1px solid var(--ink);padding:20px;display:flex;flex-direction:column}
-.plan.sel{border:2px solid var(--red)}
-.plan h3{font-size:16px}.price{font-size:26px;font-weight:800;margin:6px 0}
-.price small{font-size:12px;font-weight:400;color:var(--mute)}
-.plan ul{margin:10px 0 16px 18px;font-size:13px;flex:1}.plan li{margin-bottom:5px}
-.contact{border-left:3px solid var(--red);padding:4px 0 4px 14px;margin:26px 0;font-size:13px;color:var(--mute)}
-.contact strong{color:var(--ink)}
-footer{border-top:1px solid var(--line);margin-top:50px;padding:24px 0 36px;font-size:12px;color:var(--mute)}
-footer .links{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:8px}
-.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
-.ov.show{display:flex}
-.modal{background:#fff;border:1px solid var(--ink);width:100%;max-width:420px;padding:22px;max-height:90vh;overflow-y:auto}
-.modal.wide{max-width:600px}
-.modal h3{font-size:18px;margin-bottom:12px}
-.modal p{font-size:14px;color:#333;margin-bottom:12px}
-.modal input{width:100%;padding:11px;margin-bottom:10px;border:1px solid var(--ink);border-radius:2px;font-size:15px;outline:none}
-.modal input:focus{border-color:var(--red)}
-.msg{font-size:13px;min-height:20px;margin-bottom:8px;color:var(--red)}.msg.ok{color:#177a3c}
-.acts{display:flex;gap:10px;margin-top:14px}.acts .btn{flex:1}
-.agree{font-size:12px;color:var(--mute);margin-top:12px;text-align:center}
-.sw{text-align:center;margin-top:14px;font-size:13px;text-decoration:underline;cursor:pointer}
-.pol{font-size:13px;color:#333}.pol h4{margin:14px 0 4px;font-size:14px}.pol ul{margin-left:18px}.pol p{margin-bottom:8px}
-#toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,90px);background:var(--ink);color:#fff;padding:10px 18px;font-size:13px;z-index:99;transition:.25s;pointer-events:none}
-#toast.show{transform:translate(-50%,0)}#toast.err{background:var(--red)}
-@media(max-width:520px){.email{display:none}.row{flex-wrap:wrap}.row .btn{width:100%}.stats{gap:24px}}
+html{scroll-behavior:smooth}body{min-height:100vh;background:radial-gradient(ellipse at 95% 4%,rgba(255,78,120,.16),transparent 30%),radial-gradient(ellipse at 0% 45%,rgba(121,91,255,.10),transparent 32%),linear-gradient(145deg,#fff 0%,#f7f6ff 56%,#fff7fa 100%);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:hidden}
+a{color:var(--red-dark)}button{font:inherit;cursor:pointer}.wrap{width:min(900px,92%);margin:auto}.hidden{display:none!important}
+header{position:relative;z-index:3;border:0;background:rgba(255,255,255,.62);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}.bar{display:flex;justify-content:space-between;align-items:center;min-height:82px;gap:12px}.logo{display:flex;align-items:center;gap:12px;font-weight:850;font-size:26px;letter-spacing:-1.2px}.logo:before{content:"A";display:grid;place-items:center;width:43px;height:43px;border-radius:14px;color:#fff;font-size:23px;font-weight:800;background:linear-gradient(145deg,#ff536d,#c60043);box-shadow:0 8px 18px rgba(225,20,70,.25)}.logo b{color:var(--red)}.right{display:flex;align-items:center;gap:10px;font-size:13px}.acct{display:flex;align-items:center;gap:10px}.email{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mute)}.tier{border:1px solid rgba(30,30,60,.12);padding:5px 11px;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;border-radius:99px;background:#f0eff8;color:#53516c}.tier.pro{background:linear-gradient(110deg,#f5234b,#c90d48);border-color:transparent;color:#fff;box-shadow:0 5px 14px rgba(210,20,70,.2)}
+.btn{border:1px solid rgba(30,30,60,.14);background:rgba(255,255,255,.85);color:var(--ink);padding:10px 17px;font-weight:700;font-size:13px;border-radius:12px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center;transition:transform .18s,box-shadow .18s,background .18s}.btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(50,45,100,.10)}.btn.red{background:linear-gradient(110deg,#ff3152 0%,#d20d46 62%,#a91472 100%);border:0;color:#fff;box-shadow:0 8px 18px rgba(216,20,73,.2)}.btn.red:hover{filter:brightness(.97);box-shadow:0 11px 24px rgba(216,20,73,.25)}.btn:disabled{opacity:.42;cursor:not-allowed;transform:none;box-shadow:none;background:#f1f1f5;color:#777;border:1px solid #ddd}.link{background:none;border:0;color:var(--ink);text-decoration:underline;font-size:13px}
+.hero{position:relative;isolation:isolate;overflow:hidden;padding:54px 0 8px;min-height:320px}.hero:after{content:"✳";position:absolute;z-index:-1;right:4%;top:20px;width:245px;height:245px;display:grid;place-items:center;border-radius:58px;transform:rotate(13deg);font-size:125px;font-weight:300;color:rgba(255,255,255,.94);background:linear-gradient(145deg,#ff777d 0%,#ed174f 52%,#9416b5 100%);box-shadow:0 28px 55px rgba(205,29,111,.22),inset 0 2px 2px rgba(255,255,255,.6);text-shadow:0 5px 14px rgba(255,255,255,.28)}.hero:before{content:"";position:absolute;z-index:-1;right:-10px;top:12px;width:330px;height:280px;border-radius:50%;background:radial-gradient(ellipse,rgba(246,60,118,.19),transparent 68%);filter:blur(12px)}h1{max-width:560px;font-size:clamp(36px,7vw,62px);line-height:1.04;letter-spacing:-2.4px;margin-bottom:18px;font-weight:850}h1 em{font-style:normal;color:var(--red)}.hero p{max-width:510px;color:#4e587b;margin-bottom:22px;font-size:16px;line-height:1.7}.hero .btn{padding:12px 20px}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;border:0;padding:18px 0;margin:22px 0 0}.stats>div{position:relative;overflow:hidden;min-height:104px;padding:19px 22px 17px 82px;border:1px solid rgba(255,255,255,.95);border-radius:24px;background:var(--glass);box-shadow:var(--shadow);backdrop-filter:blur(14px)}.stats>div:before{content:"↓";position:absolute;left:20px;top:24px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:25px;font-weight:800;background:linear-gradient(145deg,#ff536d,#d40e45);box-shadow:0 7px 16px rgba(225,20,70,.22)}.stats>div:nth-child(2):before{content:"✦";background:linear-gradient(145deg,#b44aff,#7022d3);box-shadow:0 7px 16px rgba(127,42,218,.2)}.stats b{display:block;font-size:34px;line-height:1.05;letter-spacing:-1px}.stats span{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.7px}
+.head{display:flex;justify-content:space-between;align-items:center;margin:36px 0 12px;padding:0 2px;border:0}.head h2{font-size:27px;letter-spacing:-.8px;display:flex;align-items:center;gap:13px}.head h2:before{content:"";width:7px;height:38px;border-radius:10px;background:linear-gradient(#ff3858,#c40d50)}.head span{font-size:12px;color:#4e5578;background:#eeedfa;padding:8px 14px;border-radius:99px}.status{padding:22px 18px;color:var(--mute);font-size:13px}.status.err{color:var(--red)}
+#list{display:grid;gap:18px}.row{position:relative;display:grid;grid-template-columns:116px minmax(0,1fr) 48px;grid-template-rows:auto auto;align-items:center;gap:10px 18px;padding:22px 24px 18px;border:1px solid rgba(255,255,255,.95);border-radius:28px;background:rgba(255,255,255,.82);box-shadow:var(--shadow);backdrop-filter:blur(14px);transition:transform .2s,box-shadow .2s}.row:hover{transform:translateY(-2px);box-shadow:0 18px 42px rgba(63,53,130,.13)}.ico{grid-column:1;grid-row:1;width:116px;height:116px;border:0;border-radius:22px;background:linear-gradient(145deg,#eee8ff,#171326);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:32px;color:#9b58eb;flex:none;overflow:hidden;box-shadow:0 7px 18px rgba(40,30,90,.12)}.ico img{width:100%;height:100%;object-fit:cover}.rinfo{grid-column:2;grid-row:1;min-width:0;align-self:center}.rinfo h3{font-size:25px;line-height:1.25;letter-spacing:-.7px;margin-bottom:5px}.rinfo p{color:#4f587b;font-size:15px;line-height:1.5}.meta{font-size:13px;color:#626b8a;margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.meta .p{color:var(--red);font-weight:800}.row>.btn{grid-column:1/-1;grid-row:2;width:100%;min-height:58px;border-radius:18px;font-size:16px}.row:after{content:"›";grid-column:3;grid-row:1;align-self:start;justify-self:end;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#f1effb;color:#3f4770;font-size:32px;line-height:1}.row>.btn:disabled{grid-column:1/-1}
+.back{margin:24px 0 0}.back .link{padding:8px 0;color:#4d5273}.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:22px}.plan{border:1px solid rgba(255,255,255,.95);border-radius:24px;padding:22px;background:rgba(255,255,255,.82);box-shadow:var(--shadow);display:flex;flex-direction:column}.plan.sel{border:2px solid var(--red);box-shadow:0 12px 28px rgba(210,20,70,.12)}.plan h3{font-size:19px}.price{font-size:29px;font-weight:850;letter-spacing:-.7px;margin:6px 0}.price small{font-size:12px;font-weight:500;color:var(--mute)}.plan ul{margin:10px 0 18px 18px;font-size:13px;flex:1;color:#515a79}.plan li{margin-bottom:7px}.plan .btn{width:100%;min-height:46px}.contact{border-left:4px solid var(--red);border-radius:0 14px 14px 0;padding:12px 15px;margin:26px 0;background:rgba(255,255,255,.68);font-size:13px;color:var(--mute)}.contact strong{color:var(--ink)}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 42px;font-size:12px;color:var(--mute);background:rgba(255,255,255,.48)}footer .links{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:9px}footer a{text-decoration:none;font-weight:600}footer a:hover{text-decoration:underline}
+.ov{position:fixed;inset:0;background:rgba(19,17,39,.48);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}.ov.show{display:flex}.modal{background:#fff;border:1px solid rgba(255,255,255,.8);border-radius:24px;box-shadow:0 24px 80px rgba(20,15,55,.24);width:100%;max-width:420px;padding:25px;max-height:90vh;overflow-y:auto}.modal.wide{max-width:600px}.modal h3{font-size:21px;letter-spacing:-.5px;margin-bottom:14px}.modal p{font-size:14px;color:#4f5875;margin-bottom:12px}.modal input{width:100%;padding:13px 14px;margin-bottom:11px;border:1px solid #deddec;border-radius:12px;font-size:15px;outline:none;background:#fbfaff}.modal input:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(237,35,69,.09)}.msg{font-size:13px;min-height:20px;margin-bottom:8px;color:var(--red)}.msg.ok{color:#177a3c}.acts{display:flex;gap:10px;margin-top:15px}.acts .btn{flex:1}.agree{font-size:12px;color:var(--mute);margin-top:12px;text-align:center}.sw{text-align:center;margin-top:14px;font-size:13px;text-decoration:underline;cursor:pointer;color:var(--red-dark)}.pol{font-size:13px;color:#333}.pol h4{margin:14px 0 4px;font-size:14px}.pol ul{margin-left:18px}.pol p{margin-bottom:8px}#toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,90px);background:#17152b;color:#fff;padding:11px 19px;font-size:13px;border-radius:99px;z-index:99;transition:.25s;pointer-events:none;box-shadow:0 8px 25px rgba(0,0,0,.2);max-width:90%;text-align:center}#toast.show{transform:translate(-50%,0)}#toast.err{background:var(--red)}
+@media(max-width:600px){.wrap{width:calc(100% - 36px)}.bar{min-height:72px}.logo{font-size:23px;gap:9px}.logo:before{width:39px;height:39px;border-radius:13px}.right{gap:7px}.right>.btn{padding:9px 11px;font-size:12px}.email{display:none}.hero{padding:42px 0 0;min-height:0}.hero:after{right:-42px;top:28px;width:158px;height:158px;border-radius:38px;font-size:78px;opacity:.96}.hero:before{right:-80px;top:15px;width:240px}.hero h1{max-width:390px;font-size:clamp(36px,10vw,51px);letter-spacing:-1.8px;padding-right:12px}.hero p{max-width:78%;font-size:14px;line-height:1.65;margin-bottom:18px}.hero .btn{font-size:12px;padding:10px 14px}.stats{gap:10px;margin-top:20px;padding:14px 0}.stats>div{min-height:94px;padding:17px 8px 14px 60px;border-radius:20px}.stats>div:before{left:11px;top:24px;width:39px;height:39px;font-size:21px}.stats b{font-size:29px}.stats span{font-size:10px;letter-spacing:.3px}.head{margin:27px 0 11px}.head h2{font-size:23px;gap:10px}.head h2:before{height:32px;width:6px}.head span{font-size:11px;padding:7px 11px}.row{grid-template-columns:82px minmax(0,1fr) 34px;gap:10px 13px;padding:17px 15px 15px;border-radius:24px}.ico{width:82px;height:82px;border-radius:17px;font-size:25px}.rinfo h3{font-size:20px;margin-bottom:3px}.rinfo p{font-size:13px;line-height:1.45}.meta{font-size:11px;gap:5px;margin-top:7px}.row:after{width:32px;height:32px;font-size:25px}.row>.btn{min-height:53px;border-radius:16px;font-size:15px}.plans{grid-template-columns:1fr;gap:13px}.plan{padding:19px}.contact{font-size:12px}.modal{padding:21px;border-radius:21px}}
+@media(max-width:370px){.wrap{width:calc(100% - 28px)}.hero:after{right:-58px;width:140px;height:140px}.hero p{max-width:82%}.stats>div{padding-left:54px}.stats>div:before{left:8px;width:36px;height:36px}.row{grid-template-columns:70px minmax(0,1fr) 28px;padding:14px 12px}.ico{width:70px;height:70px}.rinfo h3{font-size:18px}.rinfo p{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
-
-<header>
-  <div class="wrap bar">
-    <div class="logo">Guni<b>OS</b></div>
-    <div class="right">
-      <button id="btnUp" class="btn red" onclick="openUpgrade('pro')">Nâng cấp</button>
-      <div id="acct" class="acct hidden">
-        <span id="email" class="email"></span><span id="tier" class="tier">Free</span>
-        <button class="link" id="btnOut">Đăng xuất</button>
-      </div>
-      <button id="btnLogin" class="btn" onclick="openAuth()">Đăng nhập</button>
-    </div>
+<header><div class="wrap bar">
+  <div class="logo">Guni<b>OS</b></div>
+  <div class="right">
+    <button id="btnUp" class="btn red" onclick="openUpgrade('pro')">♛ Lifetime / Pro</button>
+    <div id="acct" class="acct hidden"><span id="email" class="email"></span><span id="tier" class="tier">Free</span><button class="link" id="btnOut">Đăng xuất</button></div>
+    <button id="btnLogin" class="btn" onclick="openAuth()">Đăng nhập</button>
   </div>
-</header>
-
+</div></header>
 <div class="wrap">
-
 <main id="storeView">
   <section class="hero">
     <h1>Kho IPA <em>tự phát triển</em></h1>
     <p>Các ứng dụng IPA do GuniOS tự viết và phân phối. Đăng nhập để tải về, một số ứng dụng yêu cầu gói Pro.</p>
-    <button id="heroLogin" class="btn" onclick="openAuth()">Đăng nhập / Đăng ký</button>
-    <div class="stats">
-      <div><b id="stV">–</b><span>Lượt truy cập</span></div>
-      <div><b id="stD">–</b><span>Lượt tải IPA</span></div>
-    </div>
+    <button id="heroLogin" class="btn red" onclick="openAuth()">Đăng nhập / Đăng ký</button>
+    <div class="stats"><div><b id="stV">–</b><span>Lượt truy cập</span></div><div><b id="stD">–</b><span>Lượt tải IPA</span></div></div>
   </section>
   <div class="head"><h2>Ứng dụng</h2><span id="count"></span></div>
-  <div id="status" class="status">Đang tải danh sách...</div>
-  <div id="list"></div>
+  <div id="status" class="status">Đang tải danh sách...</div><div id="list"></div>
 </main>
-
 <main id="plansView" class="hidden">
   <div class="back"><button class="link" onclick="showView('store')">← Quay lại danh sách ứng dụng</button></div>
-  <section class="hero" style="padding-top:20px">
-    <h1>Gói <em>dịch vụ</em></h1>
-    <p>Gói Pro mở khóa toàn bộ ứng dụng trên website và iVibe Studio.</p>
-  </section>
+  <section class="hero" style="padding-top:30px"><h1>Gói <em>dịch vụ</em></h1><p>Gói Pro mở khóa toàn bộ ứng dụng trên website và iVibe Studio.</p></section>
   <div class="plans">
-    <div class="plan" id="plan-free">
-      <h3>Free</h3><div class="price">0đ</div>
-      <ul><li>Tải các ứng dụng Free</li><li>iVibe Studio AI: 10 lượt mỗi ngày</li><li>Ứng dụng Pro bị khóa</li></ul>
-      <button class="btn" disabled>Mặc định khi đăng ký</button>
-    </div>
-    <div class="plan sel" id="plan-pro">
-      <h3>Pro</h3><div class="price">90.000đ <small>/ tháng</small></div>
-      <ul><li>Tất cả ứng dụng Free và Pro</li><li>iVibe Studio AI không giới hạn</li><li>Toàn bộ agents và skills</li><li>Build và terminal không bị chặn</li><li>LaunchDaemon chạy ngầm 2 giờ cho tác vụ nặng</li><li>Hỗ trợ ưu tiên qua Telegram</li></ul>
-      <a class="btn red" href="https://t.me/gunparh" target="_blank" rel="noopener">Liên hệ để mua</a>
-    </div>
-    <div class="plan" id="plan-lifetime">
-      <h3>Lifetime</h3><div class="price">300.000đ <small>/ 6 tháng</small></div>
-      <ul><li>Toàn bộ quyền lợi Pro</li><li>LaunchDaemon chạy ngầm 2 giờ</li><li>Trả một lần, không gia hạn hàng tháng</li><li>Ưu tiên tính năng mới</li><li>Huy hiệu Lifetime trong app</li></ul>
-      <a class="btn red" href="https://t.me/gunparh" target="_blank" rel="noopener">Liên hệ để mua</a>
-    </div>
+    <div class="plan" id="plan-free"><h3>Free</h3><div class="price">0đ</div><ul><li>Tải các ứng dụng Free</li><li>iVibe Studio AI: 10 lượt mỗi ngày</li><li>Ứng dụng Pro bị khóa</li></ul><button class="btn" disabled>Mặc định khi đăng ký</button></div>
+    <div class="plan sel" id="plan-pro"><h3>Pro</h3><div class="price">90.000đ <small>/ tháng</small></div><ul><li>Tất cả ứng dụng Free và Pro</li><li>iVibe Studio AI không giới hạn</li><li>Toàn bộ agents và skills</li><li>Build và terminal không bị chặn</li><li>LaunchDaemon chạy ngầm 2 giờ cho tác vụ nặng</li><li>Hỗ trợ ưu tiên qua Telegram</li></ul><a class="btn red" href="https://t.me/gunparh" target="_blank" rel="noopener">Liên hệ để mua</a></div>
+    <div class="plan" id="plan-lifetime"><h3>Lifetime</h3><div class="price">300.000đ <small>/ 6 tháng</small></div><ul><li>Toàn bộ quyền lợi Pro</li><li>LaunchDaemon chạy ngầm 2 giờ</li><li>Trả một lần, không gia hạn hàng tháng</li><li>Ưu tiên tính năng mới</li><li>Huy hiệu Lifetime trong app</li></ul><a class="btn red" href="https://t.me/gunparh" target="_blank" rel="noopener">Liên hệ để mua</a></div>
   </div>
   <div class="contact">Thanh toán qua Admin <a href="https://t.me/gunparh" target="_blank" rel="noopener">@gunparh</a> trên Telegram. Sau khi thanh toán, Admin kích hoạt cho tài khoản <strong id="plEmail"></strong> trong vòng 15 phút. Đăng nhập lại app iVibe Studio để nhận quyền.</div>
 </main>
-
 </div>
-
-<footer>
-  <div class="wrap">
-    <div class="links"><a href="#" onclick="openPolicy('privacy');return false">Quyền riêng tư</a><a href="#" onclick="openPolicy('terms');return false">Điều khoản sử dụng</a><a href="https://t.me/gunparh" target="_blank" rel="noopener">Liên hệ Admin</a></div>
-    © 2026 GuniOS
-  </div>
-</footer>
-
+<footer><div class="wrap"><div class="links"><a href="#" onclick="openPolicy('privacy');return false">Quyền riêng tư</a><a href="#" onclick="openPolicy('terms');return false">Điều khoản sử dụng</a><a href="https://t.me/gunparh" target="_blank" rel="noopener">Liên hệ Admin</a></div>© 2026 GuniOS</div></footer>
 <div id="toast"></div>
-
-<div id="authModal" class="ov"><div class="modal">
-  <h3 id="authTitle">Đăng nhập</h3>
-  <input id="inEmail" type="email" placeholder="Email" autocomplete="email">
-  <input id="inPass" type="password" placeholder="Mật khẩu (ít nhất 6 ký tự)" autocomplete="current-password">
-  <div id="authMsg" class="msg"></div>
-  <button id="btnAuth" class="btn red" style="width:100%">Đăng nhập</button>
-  <div id="agree" class="agree hidden">Bằng việc đăng ký, bạn đồng ý với <a href="#" onclick="openPolicy('terms');return false">Điều khoản sử dụng</a> và <a href="#" onclick="openPolicy('privacy');return false">Chính sách quyền riêng tư</a>.</div>
-  <div id="authSw" class="sw">Chưa có tài khoản? Đăng ký</div>
-  <div class="acts"><button class="btn" onclick="closeModal('authModal')">Đóng</button></div>
-</div></div>
-
-<div id="dlModal" class="ov"><div class="modal">
-  <h3>Xác nhận tải</h3>
-  <p>IPA này do GuniOS phát triển. Nếu gặp lỗi khi sử dụng, vui lòng báo cho Admin.</p>
-  <div class="acts"><button class="btn" onclick="closeModal('dlModal');pending=null">Hủy</button><button id="btnDL" class="btn red">Tiếp tục tải</button></div>
-</div></div>
-
-<div id="polModal" class="ov"><div class="modal wide">
-  <h3 id="polTitle"></h3><div id="polBody" class="pol"></div>
-  <div class="acts"><button class="btn" onclick="closeModal('polModal')">Đóng</button></div>
-</div></div>
-
+<div id="authModal" class="ov"><div class="modal"><h3 id="authTitle">Đăng nhập</h3><input id="inEmail" type="email" placeholder="Email" autocomplete="email"><input id="inPass" type="password" placeholder="Mật khẩu (ít nhất 6 ký tự)" autocomplete="current-password"><div id="authMsg" class="msg"></div><button id="btnAuth" class="btn red" style="width:100%">Đăng nhập</button><div id="agree" class="agree hidden">Bằng việc đăng ký, bạn đồng ý với <a href="#" onclick="openPolicy('terms');return false">Điều khoản sử dụng</a> và <a href="#" onclick="openPolicy('privacy');return false">Chính sách quyền riêng tư</a>.</div><div id="authSw" class="sw">Chưa có tài khoản? Đăng ký</div><div class="acts"><button class="btn" onclick="closeModal('authModal')">Đóng</button></div></div></div>
+<div id="dlModal" class="ov"><div class="modal"><h3>Xác nhận tải</h3><p>IPA này do GuniOS phát triển. Nếu gặp lỗi khi sử dụng, vui lòng báo cho Admin.</p><div class="acts"><button class="btn" onclick="closeModal('dlModal');pending=null">Hủy</button><button id="btnDL" class="btn red">Tiếp tục tải</button></div></div></div>
+<div id="polModal" class="ov"><div class="modal wide"><h3 id="polTitle"></h3><div id="polBody" class="pol"></div><div class="acts"><button class="btn" onclick="closeModal('polModal')">Đóng</button></div></div></div>
 <script>
 const SB_URL='https://ehrlnhicqvhkspcjlghd.supabase.co',SB_KEY='sb_publishable_CyHLxfUbcMeP7MHI1jdUJQ_WWfwcXzL';
 const db=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
@@ -175,126 +72,29 @@ function isPro(){const t=profile?.tier,e=profile?.tier_expires_at;return t==='li
 function toast(m,t=''){const e=$('toast');e.textContent=m;e.className='show '+t;clearTimeout(tt);tt=setTimeout(()=>e.className='',2800)}
 const openModal=id=>$(id).classList.add('show'),closeModal=id=>$(id).classList.remove('show');
 document.querySelectorAll('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o){o.classList.remove('show');if(o.id==='dlModal')pending=null}}));
-
 function showView(v){$('storeView').classList.toggle('hidden',v!=='store');$('plansView').classList.toggle('hidden',v!=='plans');scrollTo(0,0)}
-function openUpgrade(plan){
-  if(!user){openAuth();return}
-  $('plEmail').textContent=user.email||'';
-  ['pro','lifetime'].forEach(p=>$('plan-'+p).classList.toggle('sel',p===plan));
-  showView('plans');
-}
-
-async function fetchProfile(){
-  if(!user){profile=null;return}
-  const {data}=await db.from('profiles').select('*').eq('id',user.id).maybeSingle();
-  profile=data||null;
-}
-function refreshUI(){
-  const on=!!user,pro=isPro();
-  $('btnLogin').classList.toggle('hidden',on);
-  $('heroLogin').classList.toggle('hidden',on);
-  $('acct').classList.toggle('hidden',!on);
-  $('btnUp').classList.toggle('hidden',pro);
-  if(on){
-    $('email').textContent=user.email||'';
-    const t=$('tier');t.textContent=pro?(profile.tier==='lifetime'?'Lifetime':'Pro'):'Free';t.className='tier'+(pro?' pro':'');
-  }
-  renderApps();
-}
-async function initSession(){
-  const {data}=await db.auth.getSession();
-  user=data.session?.user||null;await fetchProfile();refreshUI();
-}
+function openUpgrade(plan){if(!user){openAuth();return}$('plEmail').textContent=user.email||'';['pro','lifetime'].forEach(p=>$('plan-'+p).classList.toggle('sel',p===plan));showView('plans')}
+async function fetchProfile(){if(!user){profile=null;return}const {data}=await db.from('profiles').select('*').eq('id',user.id).maybeSingle();profile=data||null}
+function refreshUI(){const on=!!user,pro=isPro();$('btnLogin').classList.toggle('hidden',on);$('heroLogin').classList.toggle('hidden',on);$('acct').classList.toggle('hidden',!on);$('btnUp').classList.toggle('hidden',pro);if(on){$('email').textContent=user.email||'';const t=$('tier');t.textContent=pro?(profile.tier==='lifetime'?'Lifetime':'Pro'):'Free';t.className='tier'+(pro?' pro':'')}renderApps()}
+async function initSession(){const {data}=await db.auth.getSession();user=data.session?.user||null;await fetchProfile();refreshUI()}
 db.auth.onAuthStateChange((_e,s)=>{user=s?.user||null;setTimeout(async()=>{await fetchProfile();refreshUI()},0)});
-
 /* Auth */
-function syncAuth(){
-  $('authTitle').textContent=$('btnAuth').textContent=regMode?'Đăng ký':'Đăng nhập';
-  $('authTitle').textContent=regMode?'Tạo tài khoản':'Đăng nhập';
-  $('agree').classList.toggle('hidden',!regMode);
-  $('authSw').textContent=regMode?'Đã có tài khoản? Đăng nhập':'Chưa có tài khoản? Đăng ký';
-}
+function syncAuth(){$('authTitle').textContent=$('btnAuth').textContent=regMode?'Đăng ký':'Đăng nhập';$('authTitle').textContent=regMode?'Tạo tài khoản':'Đăng nhập';$('agree').classList.toggle('hidden',!regMode);$('authSw').textContent=regMode?'Đã có tài khoản? Đăng nhập':'Chưa có tài khoản? Đăng ký'}
 function openAuth(){regMode=false;syncAuth();$('inEmail').value=$('inPass').value='';$('authMsg').textContent='';openModal('authModal')}
 $('authSw').onclick=()=>{regMode=!regMode;syncAuth();$('authMsg').textContent=''};
-$('btnAuth').onclick=async()=>{
-  const email=$('inEmail').value.trim(),pass=$('inPass').value,m=$('authMsg');
-  m.className='msg';
-  if(!email||pass.length<6){m.textContent='Nhập email và mật khẩu (ít nhất 6 ký tự).';return}
-  const b=$('btnAuth');b.disabled=true;b.textContent='Đang xử lý...';m.textContent='';
-  try{
-    if(regMode){
-      const {error}=await db.auth.signUp({email,password:pass});if(error)throw error;
-      m.textContent='Đăng ký thành công. Kiểm tra email để xác nhận.';m.className='msg ok';
-      setTimeout(()=>closeModal('authModal'),2200);
-    }else{
-      const {error}=await db.auth.signInWithPassword({email,password:pass});if(error)throw error;
-      closeModal('authModal');toast('Đã đăng nhập.');
-    }
-  }catch(e){m.textContent=e.message||'Lỗi xác thực, thử lại.'}
-  finally{b.disabled=false;syncAuth()}
-};
+$('btnAuth').onclick=async()=>{const email=$('inEmail').value.trim(),pass=$('inPass').value,m=$('authMsg');m.className='msg';if(!email||pass.length<6){m.textContent='Nhập email và mật khẩu (ít nhất 6 ký tự).';return}const b=$('btnAuth');b.disabled=true;b.textContent='Đang xử lý...';m.textContent='';try{if(regMode){const {error}=await db.auth.signUp({email,password:pass});if(error)throw error;m.textContent='Đăng ký thành công. Kiểm tra email để xác nhận.';m.className='msg ok';setTimeout(()=>closeModal('authModal'),2200)}else{const {error}=await db.auth.signInWithPassword({email,password:pass});if(error)throw error;closeModal('authModal');toast('Đã đăng nhập.')}}catch(e){m.textContent=e.message||'Lỗi xác thực, thử lại.'}finally{b.disabled=false;syncAuth()}};
 $('btnOut').onclick=async()=>{await db.auth.signOut();showView('store');toast('Đã đăng xuất.')};
-
 /* Apps */
-async function loadApps(){
-  const s=$('status');
-  const {data,error}=await db.from('apps').select('*').order('id').limit(50);
-  if(error){s.textContent='Không tải được danh sách: '+error.message;s.className='status err';return}
-  apps=data||[];
-  if(!apps.length){s.textContent='Chưa có ứng dụng nào.';return}
-  s.classList.add('hidden');$('count').textContent=apps.length+' ứng dụng';renderApps();
-}
-function row(a){
-  const r=document.createElement('div');r.className='row';
-  const ic=document.createElement('div');ic.className='ico';
-  const ch=(a.name||'?')[0].toUpperCase();
-  if(a.icon&&isURL(a.icon)){const i=new Image();i.src=a.icon;i.alt='';i.onerror=()=>{i.remove();ic.textContent=ch};ic.appendChild(i)}else ic.textContent=ch;
-  const inf=document.createElement('div');inf.className='rinfo';
-  const h=document.createElement('h3');h.textContent=a.name||'Ứng dụng';
-  const p=document.createElement('p');p.textContent=a.desc||a.description||'';
-  const m=document.createElement('div');m.className='meta';
-  m.textContent=['v'+(a.version||'?'),a.size,fmt(a.downloads)+' lượt tải'].filter(Boolean).join(' · ');
-  if(a.pro_only){const s=document.createElement('span');s.className='p';s.textContent=' · Chỉ gói Pro';m.appendChild(s)}
-  inf.append(h,p,m);
-  const b=document.createElement('button');b.className='btn';
-  if(!(a.ipa&&isURL(a.ipa))){b.textContent='Chưa có';b.disabled=true}
-  else if(a.pro_only&&!isPro())b.textContent='Cần gói Pro';
-  else{b.textContent='Tải IPA';b.classList.add('red')}
-  b.onclick=()=>download(a);
-  r.append(ic,inf,b);return r;
-}
+async function loadApps(){const s=$('status');const {data,error}=await db.from('apps').select('*').order('id').limit(50);if(error){s.textContent='Không tải được danh sách: '+error.message;s.className='status err';return}apps=data||[];if(!apps.length){s.textContent='Chưa có ứng dụng nào.';return}s.classList.add('hidden');$('count').textContent=apps.length+' ứng dụng';renderApps()}
+function row(a){const r=document.createElement('div');r.className='row';const ic=document.createElement('div');ic.className='ico';const ch=(a.name||'?')[0].toUpperCase();if(a.icon&&isURL(a.icon)){const i=new Image();i.src=a.icon;i.alt='';i.onerror=()=>{i.remove();ic.textContent=ch};ic.appendChild(i)}else ic.textContent=ch;const inf=document.createElement('div');inf.className='rinfo';const h=document.createElement('h3');h.textContent=a.name||'Ứng dụng';const p=document.createElement('p');p.textContent=a.desc||a.description||'';const m=document.createElement('div');m.className='meta';m.textContent=['v'+(a.version||'?'),a.size,fmt(a.downloads)+' lượt tải'].filter(Boolean).join(' · ');if(a.pro_only){const s=document.createElement('span');s.className='p';s.textContent=' · Chỉ gói Pro';m.appendChild(s)}inf.append(h,p,m);const b=document.createElement('button');b.className='btn';if(!(a.ipa&&isURL(a.ipa))){b.textContent='Chưa có';b.disabled=true}else if(a.pro_only&&!isPro())b.textContent='Cần gói Pro';else{b.textContent='↓  Tải IPA';b.classList.add('red')}b.onclick=()=>download(a);r.append(ic,inf,b);return r}
 function renderApps(){const box=$('list');box.innerHTML='';apps.forEach(a=>box.appendChild(row(a)))}
-
-async function download(a){
-  const {data}=await db.auth.getSession();user=data.session?.user||null;
-  if(!user){toast('Đăng nhập để tải IPA.','err');openAuth();return}
-  await fetchProfile();
-  if(a.pro_only&&!isPro()){openUpgrade('pro');return}
-  if(!(a.ipa&&isURL(a.ipa))){toast('Ứng dụng chưa có link IPA.','err');return}
-  pending=a;openModal('dlModal');
-}
-$('btnDL').onclick=async()=>{
-  const a=pending;if(!a)return;pending=null;closeModal('dlModal');
-  try{await db.rpc('track_download',{p_app_id:String(a.id)})}catch(e){}
-  location.assign(a.ipa);
-};
-
+async function download(a){const {data}=await db.auth.getSession();user=data.session?.user||null;if(!user){toast('Đăng nhập để tải IPA.','err');openAuth();return}await fetchProfile();if(a.pro_only&&!isPro()){openUpgrade('pro');return}if(!(a.ipa&&isURL(a.ipa))){toast('Ứng dụng chưa có link IPA.','err');return}pending=a;openModal('dlModal')}
+$('btnDL').onclick=async()=>{const a=pending;if(!a)return;pending=null;closeModal('dlModal');try{await db.rpc('track_download',{p_app_id:String(a.id)})}catch(e){}location.assign(a.ipa)};
 /* Thống kê thật: mỗi phiên trình duyệt chỉ tính 1 lượt truy cập */
-async function stats(){
-  try{
-    if(!sessionStorage.getItem('gv')){sessionStorage.setItem('gv','1');await db.rpc('track_visit')}
-    const {data}=await db.from('site_stats').select('key,value');
-    (data||[]).forEach(r=>{if(r.key==='visits')$('stV').textContent=fmt(r.value);if(r.key==='downloads')$('stD').textContent=fmt(r.value)});
-  }catch(e){}
-}
-
+async function stats(){try{if(!sessionStorage.getItem('gv')){sessionStorage.setItem('gv','1');await db.rpc('track_visit')}const {data}=await db.from('site_stats').select('key,value');(data||[]).forEach(r=>{if(r.key==='visits')$('stV').textContent=fmt(r.value);if(r.key==='downloads')$('stD').textContent=fmt(r.value)})}catch(e){}}
 /* Policies */
-const POL={
-  privacy:['Chính sách quyền riêng tư','<p>Cập nhật: 09/11/2026</p><h4>Thông tin được xử lý</h4><p>GuniOS dùng Supabase Auth để quản lý tài khoản. Email và dữ liệu xác thực được xử lý qua Supabase, GuniOS không lưu mật khẩu trực tiếp.</p><h4>Mục đích</h4><ul><li>Đăng ký, đăng nhập</li><li>Kiểm soát quyền tải ứng dụng</li><li>Phân biệt gói Free và Pro</li><li>Thống kê số lượt truy cập và lượt tải (không gắn với thông tin cá nhân)</li></ul><h4>Chia sẻ</h4><p>GuniOS không bán thông tin cá nhân.</p><h4>Liên hệ</h4><p>Admin: <a href="https://t.me/gunparh" target="_blank" rel="noopener">@gunparh</a></p>'],
-  terms:['Điều khoản sử dụng','<p>Cập nhật: 09/11/2026</p><h4>Phạm vi</h4><p>GuniOS phân phối ứng dụng IPA do GuniOS phát triển hoặc được phép phân phối.</p><h4>Trách nhiệm người dùng</h4><ul><li>Sử dụng đúng mục đích, không trái pháp luật</li><li>Không khai thác hoặc phá hoại hệ thống</li><li>Kiểm tra thiết bị tương thích trước khi cài</li></ul><h4>Gói Pro và hoàn tiền</h4><p>Thanh toán qua Admin. Không hoàn tiền sau khi đã kích hoạt, trừ trường hợp lỗi từ phía GuniOS.</p><h4>Giới hạn trách nhiệm</h4><p>GuniOS không chịu trách nhiệm với thiệt hại do dùng sai mục đích hoặc thiết bị không tương thích.</p><h4>Liên hệ</h4><p>Admin: <a href="https://t.me/gunparh" target="_blank" rel="noopener">@gunparh</a></p>']
-};
+const POL={privacy:['Chính sách quyền riêng tư','<p>Cập nhật: 09/11/2026</p><h4>Thông tin được xử lý</h4><p>GuniOS dùng Supabase Auth để quản lý tài khoản. Email và dữ liệu xác thực được xử lý qua Supabase, GuniOS không lưu mật khẩu trực tiếp.</p><h4>Mục đích</h4><ul><li>Đăng ký, đăng nhập</li><li>Kiểm soát quyền tải ứng dụng</li><li>Phân biệt gói Free và Pro</li><li>Thống kê số lượt truy cập và lượt tải (không gắn với thông tin cá nhân)</li></ul><h4>Chia sẻ</h4><p>GuniOS không bán thông tin cá nhân.</p><h4>Liên hệ</h4><p>Admin: <a href="https://t.me/gunparh" target="_blank" rel="noopener">@gunparh</a></p>'],terms:['Điều khoản sử dụng','<p>Cập nhật: 09/11/2026</p><h4>Phạm vi</h4><p>GuniOS phân phối ứng dụng IPA do GuniOS phát triển hoặc được phép phân phối.</p><h4>Trách nhiệm người dùng</h4><ul><li>Sử dụng đúng mục đích, không trái pháp luật</li><li>Không khai thác hoặc phá hoại hệ thống</li><li>Kiểm tra thiết bị tương thích trước khi cài</li></ul><h4>Gói Pro và hoàn tiền</h4><p>Thanh toán qua Admin. Không hoàn tiền sau khi đã kích hoạt, trừ trường hợp lỗi từ phía GuniOS.</p><h4>Giới hạn trách nhiệm</h4><p>GuniOS không chịu trách nhiệm với thiệt hại do dùng sai mục đích hoặc thiết bị không tương thích.</p><h4>Liên hệ</h4><p>Admin: <a href="https://t.me/gunparh" target="_blank" rel="noopener">@gunparh</a></p>']};
 function openPolicy(k){$('polTitle').textContent=POL[k][0];$('polBody').innerHTML=POL[k][1];openModal('polModal')}
-
 (async()=>{await initSession();loadApps();stats()})();
 </script>
 </body>
