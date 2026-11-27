@@ -1,5 +1,6 @@
 
 
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -761,7 +762,96 @@ body.movie-page-active .pl-ph{min-height:240px!important}
 #sec-movies #player.movie-player-shell:fullscreen{width:100vw!important;height:100vh!important;aspect-ratio:auto!important;border-radius:0!important;display:flex!important;align-items:center!important;justify-content:center!important}
 #sec-movies #player.movie-player-shell:fullscreen video{width:100vw!important;height:100vh!important;object-fit:contain!important}
 #sec-movies #player.movie-player-shell:fullscreen .mv-controls{padding:44px 24px 20px}
-</style></head>
+</style>
+<style id="gunios-community-movies-refresh">
+#sec-movies #mvDetail .mv-detail-banner{min-height:clamp(220px,34vw,360px);display:flex;align-items:flex-end;position:relative;overflow:hidden;border-radius:26px;background-size:cover;background-position:center 35%;box-shadow:0 18px 42px rgba(20,16,52,.16);isolation:isolate}
+#sec-movies #mvDetail .mv-detail-banner:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(12,11,27,.86),rgba(12,11,27,.08) 78%)}
+#sec-movies .mv-detail-banner-copy{display:grid;gap:8px;max-width:760px;padding:clamp(22px,5vw,42px);color:#fff}
+#sec-movies .mv-detail-eyebrow{font-size:10px;font-weight:900;letter-spacing:2px;color:#ffb5c5}
+#sec-movies .mv-detail-banner-copy strong{font-size:clamp(27px,5vw,46px);line-height:1.08;letter-spacing:-1.2px}
+#sec-movies .mv-detail-banner-copy>span:last-child{font-size:13px;line-height:1.6;color:#eceaf4;max-width:620px}
+#sec-movies #mvDetail .th-body{padding:22px 2px 36px!important;background:transparent!important}
+#sec-movies #mvDetail .th-top{margin-bottom:10px}
+#sec-movies #mvDetail .th-desc{margin:12px 0 20px}
+#sec-movies #mvDetail .eps{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px!important;margin:18px 0!important}
+#sec-movies .episode-card{display:flex;align-items:center;gap:12px;min-width:0;padding:13px;border:1px solid #e9e8f0;border-radius:17px;background:#fff;box-shadow:0 7px 20px rgba(35,28,75,.045)}
+#sec-movies .episode-number{display:grid;place-items:center;width:42px;height:42px;flex:none;border-radius:13px;background:linear-gradient(145deg,#fff0f3,#ffe1e9);color:#d51b49;font-size:14px;font-weight:900}
+#sec-movies .episode-info{display:grid;gap:3px;min-width:0;flex:1}
+#sec-movies .episode-info strong{font-size:13px;line-height:1.35;color:#25243b;overflow-wrap:anywhere}
+#sec-movies .episode-info small{font-size:10px;color:#85839a}
+#sec-movies .episode-card .btn{white-space:nowrap;padding:9px 11px!important}
+#sec-movies #mvDetail #player,#sec-movies #mvDetail .player{display:none!important}
+#sec-community>.head{margin-top:32px}
+#sec-community .cm-grid{grid-template-columns:minmax(0,1fr) minmax(290px,350px);gap:24px}
+#sec-community .composer-card{padding:20px;border:1px solid #eceaf3;border-radius:24px;background:rgba(255,255,255,.94);box-shadow:0 12px 34px rgba(44,35,91,.07)}
+#sec-community .cp-top{align-items:flex-start}
+#sec-community .cp-top textarea{min-height:88px;padding:15px 17px;border:1px solid #eeedf4;background:#f8f7fb;border-radius:18px;line-height:1.55}
+#sec-community .cp-top textarea:focus{background:#fff;border-color:#ef4969}
+#sec-community .cp-bar{border-top:1px solid #f0eef5;padding-top:13px}
+#sec-community .cp-bar .btn{min-height:40px;border-radius:12px}
+#sec-community .post{border:1px solid #eceaf3;border-radius:23px;background:#fff;box-shadow:0 10px 28px rgba(44,35,91,.055);transition:box-shadow .2s,transform .2s}
+#sec-community .post:hover{box-shadow:0 15px 34px rgba(44,35,91,.09)}
+#sec-community .post-h{padding:18px 19px 10px}
+#sec-community .post-h .avatar{width:44px;height:44px;font-size:17px}
+#sec-community .post-body{font-size:15px;line-height:1.72;padding:8px 19px 17px;color:#29283d}
+#sec-community .post img.pimg{max-height:620px;object-fit:contain;background:#f7f6fa}
+#sec-community .post-stats{padding:12px 19px;color:#85839a}
+#sec-community .post-acts button{min-height:46px;font-size:14px}
+#sec-community .cbox{padding:10px 19px 18px;background:#fbfaff}
+#sec-community .cm .cb{padding:10px 14px;border:1px solid #eeedf4;background:#f5f3fa;border-radius:15px}
+#sec-community .cm-in .fld{min-height:42px}
+#sec-community .cm-side{position:sticky;top:88px}
+#sec-community .chat{height:min(720px,78vh);border-radius:24px;border:1px solid #eae8f1;box-shadow:0 14px 38px rgba(44,35,91,.09)}
+#sec-community .chat-h{padding:17px 18px;background:linear-gradient(120deg,#fff,#fff4f7)}
+#sec-community .ch-ic{border-radius:14px}
+#sec-community .msgs{padding:17px 14px;background:linear-gradient(180deg,#faf9fd,#f6f5fb)}
+#sec-community .cmsg{max-width:94%;gap:9px}
+#sec-community .bub{padding:10px 13px 8px;border-radius:17px 17px 17px 5px;box-shadow:0 3px 10px rgba(42,35,80,.045)}
+#sec-community .cmsg.me .bub{border-radius:17px 17px 5px 17px}
+#sec-community .bub .nm{font-size:12px;color:#4e4c69}
+#sec-community .chat-in{padding:13px;border-top:1px solid #efedf4}
+#sec-community .chat-in .fld{min-height:46px}
+#sec-community .send{width:46px;height:46px}
+@media(max-width:900px){#sec-community .cm-grid{grid-template-columns:1fr}#sec-community .cm-side{position:static;order:0}#sec-community .chat{height:min(620px,72vh)}}
+@media(max-width:640px){
+#sec-movies #mvDetail .mv-detail-banner{min-height:240px;border-radius:20px}
+#sec-movies #mvDetail .th-body{padding:18px 0 32px!important}
+#sec-movies #mvDetail .eps{grid-template-columns:1fr!important;gap:9px!important}
+#sec-movies .episode-card{padding:11px;border-radius:15px}
+#sec-movies .episode-card .btn{font-size:11px!important;padding:8px 10px!important}
+#sec-community>.head{margin-top:24px}
+#sec-community .composer-card{padding:14px;border-radius:19px}
+#sec-community .post{border-radius:19px}
+#sec-community .post-h{padding:15px 14px 8px}
+#sec-community .post-body{padding:7px 14px 14px;font-size:14px}
+#sec-community .post-stats{padding:10px 14px}
+#sec-community .cbox{padding:9px 14px 15px}
+#sec-community .chat{height:min(580px,70vh);border-radius:20px}
+}
+body.watch-page-active{background:#f7f7fb!important;color:#19192d!important}
+body.watch-page-active>header,body.watch-page-active>.wrap,body.watch-page-active>footer{display:none!important}
+body.watch-page-active #watchPage{display:block!important;min-height:100vh;padding:0 clamp(14px,4vw,48px) 50px}
+.watch-topbar{height:70px;display:flex;align-items:center;justify-content:space-between;max-width:1320px;margin:auto;border-bottom:1px solid #e9e8f0}
+.watch-brand{font-size:22px;font-weight:900;letter-spacing:-1px;text-decoration:none;color:#17172b}
+.watch-brand span{color:#ed2345}
+.watch-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:26px;max-width:1320px;margin:28px auto}
+.watch-main{min-width:0}
+.watch-kicker{font-size:10px;font-weight:900;letter-spacing:2px;color:#df3156;margin-bottom:8px}
+.watch-main h1{font-size:clamp(24px,4vw,36px);line-height:1.18;letter-spacing:-.8px;margin:0 0 8px}
+.watch-meta{font-size:13px;color:#77758d;margin-bottom:17px}
+.watch-player{position:relative;aspect-ratio:16/9;min-height:180px;overflow:hidden;border-radius:22px;background:#050508;box-shadow:0 18px 44px rgba(20,17,45,.16)}
+.watch-description{font-size:14px;line-height:1.7;color:#65647b;margin-top:18px}
+.watch-state{margin-top:14px;color:#bd1742;font-size:13px}
+.watch-ad-column{display:grid;align-content:start;gap:16px}
+.watch-ad{min-height:250px;display:grid;place-items:center;position:relative;padding:20px;border:1px dashed #d8d6e3;border-radius:18px;background:#fff;color:#9a97aa;text-align:center}
+.watch-ad>span{position:absolute;top:10px;left:12px;font-size:9px;font-weight:900;letter-spacing:1.2px;color:#aaa7b7}
+.watch-ad>div{font-size:12px}
+.watch-ad-secondary{min-height:180px}
+@media(max-width:850px){.watch-layout{grid-template-columns:1fr}.watch-ad-column{grid-template-columns:repeat(2,minmax(0,1fr))}.watch-ad{min-height:120px}}
+@media(max-width:560px){body.watch-page-active #watchPage{padding:0 14px 30px}.watch-topbar{height:60px}.watch-layout{margin:20px auto}.watch-player{border-radius:15px}.watch-ad-column{grid-template-columns:1fr}.watch-ad{min-height:95px}.watch-ad-secondary{min-height:80px}}
+</style>
+
+</head>
 
 <body>
 
@@ -865,7 +955,7 @@ body.movie-page-active .pl-ph{min-height:240px!important}
   <div class="head"><h2>Phim</h2><span id="mvCount"></span></div>
 
   <div id="mvDetail" class="theater hidden">
-    <div id="player" class="player"></div>
+    <div id="mvDetailBanner" class="mv-detail-banner"></div>
     <div class="th-body">
       <div class="th-top"><h3 id="mvTitle"></h3><button class="btn sm" id="mvBack">← Danh sách phim</button></div>
       <div id="mvMeta" class="th-meta"></div>
@@ -971,6 +1061,29 @@ body.movie-page-active .pl-ph{min-height:240px!important}
 
 </div>
 
+<main id="watchPage" class="watch-page hidden" aria-live="polite">
+  <div class="watch-topbar">
+    <a class="watch-brand" href="./" aria-label="Quay về GuniOS">Guni<span>OS</span></a>
+    <a class="btn sm" href="./">← Quay lại GuniOS</a>
+  </div>
+  <div class="watch-layout">
+    <section class="watch-main">
+      <div class="watch-kicker">GUNIOS CINEMA</div>
+      <h1 id="watchTitle">Đang tải tập phim…</h1>
+      <p id="watchMeta" class="watch-meta"></p>
+      <div id="player" class="player watch-player">
+        <div class="mv-loading"><span class="mv-spinner"></span><span>Đang chuẩn bị trình phát…</span></div>
+      </div>
+      <p id="watchDescription" class="watch-description"></p>
+      <div id="watchState" class="watch-state"></div>
+    </section>
+    <aside class="watch-ad-column" aria-label="Khu vực quảng cáo">
+      <div class="watch-ad"><span>QUẢNG CÁO</span><div id="watchAdTop">Vị trí quảng cáo</div></div>
+      <div class="watch-ad watch-ad-secondary"><span>QUẢNG CÁO</span><div id="watchAdBottom">Vị trí quảng cáo</div></div>
+    </aside>
+  </div>
+</main>
+
 <footer>
 <div class="wrap">
 <div class="links">
@@ -989,6 +1102,7 @@ body.movie-page-active .pl-ph{min-height:240px!important}
 <div id="authModal" class="ov">
 <div class="modal">
 <h3 id="authTitle">Đăng nhập</h3>
+<input id="inName" class="hidden" type="text" placeholder="Tên hiển thị trên GuniOS (2–30 ký tự)" maxlength="30" autocomplete="nickname">
 <input id="inEmail" type="email" placeholder="Email" autocomplete="email">
 <input id="inPass" type="password" placeholder="Mật khẩu (ít nhất 6 ký tự)" autocomplete="current-password">
 <div id="authMsg" class="msg"></div>
@@ -1218,7 +1332,7 @@ $('btnAdmin').classList.toggle('hidden',!adm);
 $('btnAddApp').classList.toggle('hidden',!adm);
 
 if(on){
-$('email').textContent=user.email||'';
+$('email').textContent=names[user.id]?.name||user.user_metadata?.display_name||user.email||'';
 const t=$('tier');
 t.textContent=adm?'Admin':(pro?'Pro':'Free');
 t.className='tier'+(pro?' pro':'')+(adm?' admin':'');
@@ -1249,7 +1363,15 @@ user=s?.user||null;
 setTimeout(async()=>{
 try{
 await fetchProfile();
+if(user?.user_metadata?.display_name||user?.user_metadata?.name){
+try{await applySignupDisplayName(user)}catch(nameError){console.warn('GuniOS display-name initialization:',nameError)}
+}
 refreshUI();
+const activeWatchId=new URLSearchParams(location.search).get('watch');
+if(activeWatchId){
+if(user)await initWatchPage(activeWatchId);
+return;
+}
 const uid=user?.id||null;
 if(uid!==lastUid){
 lastUid=uid;
@@ -1290,6 +1412,19 @@ b.append(nm,bt);
 loadNames([user.id]).then(()=>{if(names[user.id]){nm.lastChild.textContent=names[user.id].name}});
 }
 
+async function applySignupDisplayName(authUser,explicitName){
+if(!authUser?.id)return;
+const candidate=String(explicitName||authUser.user_metadata?.display_name||authUser.user_metadata?.name||'').trim().replace(/\s+/g,' ');
+if(!candidate||candidate.length<2||candidate.length>30)return;
+const key='gunios_display_name_initialized_'+authUser.id;
+if(localStorage.getItem(key)==='1')return;
+const {error}=await db.rpc('set_display_name',{p_name:candidate});
+if(error)throw error;
+localStorage.setItem(key,'1');
+delete names[authUser.id];
+await loadNames([authUser.id]);
+}
+
 async function changeName(){
 const v=prompt('Tên hiển thị mới (2–30 ký tự):',names[user.id]?.name||'');
 if(v==null)return;
@@ -1304,7 +1439,9 @@ toast('Đã đổi tên hiển thị.');
 /* ---------- AUTH ---------- */
 function syncAuth(){
 $('btnAuth').textContent=regMode?'Đăng ký':'Đăng nhập';
-$('authTitle').textContent=regMode?'Tạo tài khoản':'Đăng nhập';
+$('authTitle').textContent=regMode?'Tạo tài khoản GuniOS':'Đăng nhập';
+$('inName').classList.toggle('hidden',!regMode);
+$('inName').required=!!regMode;
 $('agree').classList.toggle('hidden',!regMode);
 $('authSw').textContent=regMode?'Đã có tài khoản? Đăng nhập':'Chưa có tài khoản? Đăng ký';
 }
@@ -1312,6 +1449,7 @@ $('authSw').textContent=regMode?'Đã có tài khoản? Đăng nhập':'Chưa c�
 function openAuth(){
 regMode=false;
 syncAuth();
+$('inName').value='';
 $('inEmail').value=$('inPass').value='';
 $('authMsg').textContent='';
 openModal('authModal');
@@ -1322,16 +1460,33 @@ $('authSw').onclick=()=>{regMode=!regMode;syncAuth();$('authMsg').textContent=''
 $('btnAuth').onclick=async()=>{
 const email=$('inEmail').value.trim();
 const pass=$('inPass').value;
+const displayName=$('inName').value.trim().replace(/\s+/g,' ');
 const m=$('authMsg');
 m.className='msg';m.textContent='';
 if(!email||pass.length<6){m.textContent='Nhập email hợp lệ và mật khẩu ít nhất 6 ký tự.';return;}
+if(regMode&&!/^[\p{L}\p{N}_ .-]{2,30}$/u.test(displayName)){
+m.textContent='Tên hiển thị phải có 2–30 ký tự; chỉ dùng chữ, số, dấu cách, dấu chấm, gạch ngang hoặc gạch dưới.';
+return;
+}
 const b=$('btnAuth');b.disabled=true;b.textContent='Đang xử lý...';
 try{
 if(regMode){
-const {data,error}=await db.auth.signUp({email,password:pass});
+const {data,error}=await db.auth.signUp({
+email,password:pass,
+options:{data:{display_name:displayName,name:displayName}}
+});
 if(error)throw error;
-if(data?.session){closeModal('authModal');toast('Đăng ký và đăng nhập thành công.');}
-else{m.textContent='Đăng ký thành công. Hãy kiểm tra email để xác nhận trước khi đăng nhập.';m.className='msg ok';}
+if(data?.session){
+user=data.session.user;
+await applySignupDisplayName(user,displayName);
+await fetchProfile();
+refreshUI();
+closeModal('authModal');
+toast('Đăng ký và tạo tên hiển thị thành công.');
+}else{
+m.textContent='Đăng ký thành công. Hãy xác nhận email; tên hiển thị đã được lưu cùng thông tin đăng ký.';
+m.className='msg ok';
+}
 }else{
 const {data,error}=await db.auth.signInWithPassword({email,password:pass});
 if(error)throw error;
@@ -2129,17 +2284,84 @@ function renderMovies(){
  $('mvHero').classList.add('hidden');const list=movies.filter(x=>(mvGenre==='Tất cả'||(x.genre||'').trim()===mvGenre)&&(!q||[x.title,x.genre,x.description,String(x.year||'')].some(v=>(v||'').toLocaleLowerCase('vi').includes(q))));
  if(!list.length){st.textContent='Không tìm thấy phim phù hợp.';st.className='status';st.classList.remove('hidden');return}st.classList.add('hidden');const grid=el('div','mgrid');list.slice(0,mvShown).forEach(mv=>grid.append(movieCard(mv)));rows.append(grid);$('mvMore').classList.toggle('hidden',list.length<=mvShown);
 }
-function showMovie(mv,auto){
- curMovie=mv;document.body.classList.add('movie-page-active');const sec=$('sec-movies');sec.classList.add('movie-detail-mode');$('mvDetail').classList.remove('hidden');$('mvTitle').textContent=mv.title||'Phim';
- const meta=$('mvMeta');meta.innerHTML='';const list=epsBy[mv.id]||[];[mv.year,mv.genre,list.length?list.length+' tập':null].filter(Boolean).forEach(x=>meta.append(el('span','pill',String(x))));meta.append(el('span','pill'+(mv.pro_only?' prop':''),mv.pro_only?'Chỉ gói Pro':'Miễn phí'));
- $('mvDesc').textContent=mv.description||'Chưa có mô tả cho phim này.';$('mvAdmin').classList.toggle('hidden',!isAdmin());const p=$('player');p.innerHTML='';const box=$('eps');box.innerHTML='';box.classList.toggle('hidden',list.length<2);const btns=[];
- list.forEach(ep=>{const b=el('button','',String(ep.ep_number));b.title=ep.title||('Tập '+ep.ep_number);b.onclick=()=>{btns.forEach(x=>x.classList.remove('on'));b.classList.add('on');playEp(ep)};btns.push(b);box.append(b)});
- if(!list.length){p.innerHTML='<div class="pl-ph">Phim chưa có tập nào.</div>'}else if(auto||list.length===1){btns[0].click()}else{const ph=el('div','pl-ph'),inner=el('div'),ic=el('i','','▶');inner.append(ic,el('div','','Chọn tập để bắt đầu xem'));ph.append(inner);ph.onclick=()=>btns[0].click();p.append(ph)}
+function showMovie(mv){
+ curMovie=mv;
+ document.body.classList.add('movie-page-active');
+ const sec=$('sec-movies');
+ sec.classList.add('movie-detail-mode');
+ $('mvDetail').classList.remove('hidden');
+ $('mvTitle').textContent=mv.title||'Phim';
+ const banner=$('mvDetailBanner');
+ banner.innerHTML='';
+ banner.style.backgroundImage=mv.poster&&isURL(mv.poster)
+   ?'linear-gradient(90deg,rgba(15,14,34,.94),rgba(15,14,34,.38)),url("'+mv.poster.replace(/["\\\\]/g,'')+'")'
+   :'linear-gradient(120deg,#211b42,#a31d52)';
+ const bannerLabel=el('div','mv-detail-banner-copy');
+ bannerLabel.append(el('span','mv-detail-eyebrow','GUNIOS MOVIES'),el('strong','',mv.title||'Phim'),el('span','',mv.description||'Chọn một tập bên dưới để bắt đầu xem.'));
+ banner.append(bannerLabel);
+ const meta=$('mvMeta');
+ meta.innerHTML='';
+ const list=epsBy[mv.id]||[];
+ [mv.year,mv.genre,list.length?list.length+' tập':null].filter(Boolean).forEach(x=>meta.append(el('span','pill',String(x))));
+ meta.append(el('span','pill'+(mv.pro_only?' prop':''),mv.pro_only?'Chỉ gói Pro':'Miễn phí'));
+ $('mvDesc').textContent=mv.description||'';
+ $('mvDesc').classList.toggle('hidden',!mv.description);
+ $('mvAdmin').classList.toggle('hidden',!isAdmin());
+ const box=$('eps');
+ box.innerHTML='';
+ box.classList.remove('hidden');
+ if(!list.length){
+   box.append(el('div','status','Phim hiện chưa có tập nào.'));
+ }else{
+   list.forEach(ep=>{
+     const card=el('article','episode-card');
+     const num=el('span','episode-number',String(ep.ep_number).padStart(2,'0'));
+     const info=el('div','episode-info');
+     info.append(el('strong','',ep.title||('Tập '+ep.ep_number)),el('small','',mv.title||'GuniOS Movies'));
+     const watch=el('button','btn red sm','▶ Xem tập');
+     watch.type='button';
+     watch.onclick=()=>playEp(ep);
+     card.append(num,info,watch);
+     box.append(card);
+   });
+ }
  window.scrollTo({top:0,behavior:'smooth'});
 }
-$('mvBack').onclick=()=>{ $('player').innerHTML='';$('mvDetail').classList.add('hidden');$('sec-movies').classList.remove('movie-detail-mode');document.body.classList.remove('movie-page-active');curMovie=null;window.scrollTo({top:0,behavior:'smooth'});};
-$('mvDel').onclick=async()=>{if(!curMovie||!confirm('Xóa phim "'+curMovie.title+'" và toàn bộ tập?'))return;const {error}=await db.from('movies').delete().eq('id',curMovie.id);if(error){toast(errMsg(error),'err');return}toast('Đã xóa phim.');$('mvBack').click();loadMovies();};
-async function playEp(ep){if(!user){toast('Đăng nhập để xem phim.','err');openAuth();return}if(curMovie.pro_only&&!isPro()){openUpgrade();return}const p=$('player');p.innerHTML='';p.innerHTML='<div class="mv-loading"><span class="mv-spinner"></span><span>Đang lấy đường dẫn phát…</span></div>';const {data,error}=await db.rpc('get_episode_url',{p_episode_id:ep.id});if(error){p.textContent=errMsg(error);if(String(error.message).includes('pro_required'))openUpgrade();return}buildPlayer(data);}
+$('mvBack').onclick=()=>{
+ $('mvDetail').classList.add('hidden');
+ $('sec-movies').classList.remove('movie-detail-mode');
+ document.body.classList.remove('movie-page-active');
+ curMovie=null;
+ window.scrollTo({top:0,behavior:'smooth'});
+};
+$('mvDel').onclick=async()=>{
+ if(!curMovie||!isAdmin())return;
+ if(!confirm('Xóa phim "'+curMovie.title+'" và toàn bộ tập? Không thể hoàn tác.'))return;
+ const b=$('mvDel');b.disabled=true;b.textContent='Đang xóa…';
+ try{
+   const {data,error}=await db.rpc('admin_delete_movie',{p_movie_id:String(curMovie.id)});
+   if(error)throw error;
+   if(data&&data.ok===false)throw new Error(data.message||'Máy chủ không xác nhận xóa phim.');
+   toast('Đã xóa phim và các tập liên quan.');
+   $('mvBack').click();
+   await loadMovies();
+ }catch(e){
+   toast(errMsg(e),'err');
+ }finally{
+   b.disabled=false;b.textContent='Xóa phim này';
+ }
+};
+function playEp(ep){
+ if(!ep?.id)return;
+ if(!user){toast('Đăng nhập để xem phim.','err');openAuth();return}
+ if(curMovie?.pro_only&&!isPro()){openUpgrade();return}
+ const target=new URL(location.href);
+ target.search='';
+ target.hash='';
+ target.searchParams.set('watch',String(ep.id));
+ const opened=window.open(target.toString(),'_blank');
+ if(opened)opened.opener=null;
+}
 function embedInfo(raw){let u;try{u=new URL(String(raw||'').trim())}catch{return null}if(!/^https?:$/.test(u.protocol))return null;const h=u.hostname.replace(/^www\./,'');if(h==='drive.google.com'||h==='docs.google.com'){const m=u.pathname.match(/\/d\/([\w-]+)/);const id=m?m[1]:u.searchParams.get('id');if(id)return{type:'iframe',src:'https://drive.google.com/file/d/'+id+'/preview',provider:'drive',id}}if(h==='youtu.be'||h==='youtube.com'||h==='m.youtube.com'||h==='youtube-nocookie.com'){let id=null;if(h==='youtu.be')id=u.pathname.slice(1);else if(u.pathname==='/watch')id=u.searchParams.get('v');else{const m=u.pathname.match(/\/(?:embed|shorts)\/([\w-]+)/);if(m)id=m[1]}if(id&&/^[\w-]{6,}$/.test(id))return{type:'iframe',src:'https://www.youtube-nocookie.com/embed/'+id}}if(/\.m3u8(\?|$)/i.test(u.pathname+u.search))return{type:'hls',src:raw};return{type:'video',src:raw}}
 let hlsP=null;function loadHls(){if(window.Hls)return Promise.resolve(window.Hls);if(hlsP)return hlsP;hlsP=new Promise(r=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/hls.js@1';s.onload=()=>r(window.Hls||null);s.onerror=()=>r(null);document.head.append(s)});return hlsP;}
 function buildPlayer(url){
@@ -2165,6 +2387,49 @@ function buildPlayer(url){
  v.onerror=()=>{if(!box.querySelector('.mv-player-error')){const msg=document.createElement('div');msg.className='mv-player-error';msg.textContent='Không thể phát nguồn video. Kiểm tra URL hoặc quyền truy cập.';box.append(msg)}};
  if(info.type==='hls'&&!v.canPlayType('application/vnd.apple.mpegurl')){loadHls().then(H=>{if(H&&H.isSupported()){const hh=new H();hh.loadSource(info.src);hh.attachMedia(v);hh.on(H.Events.ERROR,(e,d)=>{if(d.fatal){hh.destroy();v.dispatchEvent(new Event('error'))}})}else{v.src=info.src}})}else v.src=info.src;sync();
 }
+async function initWatchPage(episodeId){
+ const title=$('watchTitle'),meta=$('watchMeta'),desc=$('watchDescription'),state=$('watchState');
+ const player=$('player');
+ if(!user){
+   title.textContent='Đăng nhập để xem phim';
+   meta.textContent='Phiên xem phim yêu cầu tài khoản GuniOS.';
+   player.innerHTML='<div class="pl-ph">Vui lòng đăng nhập để tiếp tục.</div>';
+   const login=el('button','btn red','Đăng nhập');
+   login.onclick=openAuth;
+   state.append(login);
+   return;
+ }
+ player.innerHTML='<div class="mv-loading"><span class="mv-spinner"></span><span>Đang tải thông tin tập phim…</span></div>';
+ try{
+   const {data:ep,error:epError}=await db.from('episodes_public').select('*').eq('id',episodeId).maybeSingle();
+   if(epError)throw epError;
+   if(!ep)throw new Error('Không tìm thấy tập phim hoặc tập đã bị xóa.');
+   const {data:movie,error:movieError}=await db.from('movies').select('id,title,poster,description,genre,year,pro_only').eq('id',ep.movie_id).maybeSingle();
+   if(movieError)throw movieError;
+   if(!movie)throw new Error('Không tìm thấy phim chứa tập này.');
+   if(movie.pro_only&&!isPro()){
+     title.textContent=movie.title||'Phim';
+     meta.textContent='Tập '+ep.ep_number+' · Nội dung dành cho thành viên Pro';
+     player.innerHTML='<div class="pl-ph">Tập phim này yêu cầu gói Pro.</div>';
+     const upgrade=el('button','btn red','Nâng cấp Pro');
+     upgrade.onclick=openUpgrade;
+     state.append(upgrade);
+     return;
+   }
+   title.textContent=(ep.title||('Tập '+ep.ep_number))+' — '+(movie.title||'GuniOS Movies');
+   meta.textContent=[movie.year,movie.genre,'Tập '+ep.ep_number].filter(Boolean).join(' · ');
+   desc.textContent=movie.description||'';
+   const {data:url,error:urlError}=await db.rpc('get_episode_url',{p_episode_id:ep.id});
+   if(urlError)throw urlError;
+   if(!url)throw new Error('Máy chủ không trả về đường dẫn phát hợp lệ.');
+   buildPlayer(url);
+ }catch(e){
+   player.innerHTML='';
+   player.append(el('div','mv-player-error',errMsg(e)));
+   state.textContent='Không thể mở tập phim. Hãy quay lại danh sách và thử lại hoặc liên hệ Admin.';
+ }
+}
+
 /* ---------- ADMIN: APPS ---------- */
 let editApp=null;
 const fmtSize=b=>b>=1073741824?(b/1073741824).toFixed(2)+' GB':(b/1048576).toFixed(1)+' MB';
@@ -2411,6 +2676,13 @@ openModal('polModal');
 
 /* ---------- INIT ---------- */
 (async()=>{
+const watchId=new URLSearchParams(location.search).get('watch');
+if(watchId){
+ document.body.classList.add('watch-page-active');
+ await initSession();
+ await initWatchPage(watchId);
+ return;
+}
 route();
 await initSession();
 loadApps();
@@ -2423,3 +2695,7 @@ stats();
 
 </body>
 </html>
+<style id="gunios-no-inline-movie-player">
+#sec-movies #mvDetail #player,
+#sec-movies #mvDetail .player{display:none!important}
+</style>
