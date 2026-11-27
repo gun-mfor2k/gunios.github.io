@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -721,7 +722,46 @@ max-width:calc(100% - 32px);text-align:center
 #sec-movies #mvDetail .pl-ph{padding:24px;border-radius:16px;background:#f4f4f8;color:#43445b;display:flex;justify-content:center;align-items:center;cursor:pointer}
 @media(max-width:600px){#sec-movies #mvDetail .player{border-radius:12px;margin:0 -1px}#sec-movies #mvDetail .th-body{padding:16px 0!important}}
 </style>
-</head>
+
+<style id="movie-full-page-redesign">
+/* Full-page movie detail view: isolate it from the website's other sections */
+body.movie-page-active{background:#fff!important;color:#18182c!important}
+body.movie-page-active>header,body.movie-page-active #home>.hero,body.movie-page-active #tabs,body.movie-page-active #sec-apps,body.movie-page-active #sec-community,body.movie-page-active #v-plans{display:none!important}
+body.movie-page-active .wrap{width:100%!important;max-width:1100px!important;margin:0 auto!important;padding:0 clamp(14px,3.5vw,36px)!important}
+body.movie-page-active #home{display:block!important}
+body.movie-page-active #sec-movies{display:block!important;padding:0!important;margin:0!important;min-height:100vh}
+body.movie-page-active #sec-movies.movie-detail-mode>#mvDetail{display:block!important}
+body.movie-page-active #mvDetail{background:#fff!important;color:#17172b!important}
+body.movie-page-active #mvBack{font-size:14px!important;padding:10px 15px!important;border-radius:12px!important;background:#f3f3f8!important;color:#25253b!important;border:1px solid #e6e6ee!important}
+body.movie-page-active #mvTitle{color:#17172b!important}
+body.movie-page-active #mvMeta{margin:16px 0!important}
+body.movie-page-active #mvDesc{font-size:15px!important;color:#606178!important;max-width:850px}
+body.movie-page-active #eps{padding:8px 0 16px!important}
+body.movie-page-active #mvAdmin{margin:16px 0}
+body.movie-page-active #player{border-radius:18px!important;overflow:hidden!important;box-shadow:0 12px 30px rgba(12,12,28,.10)!important}
+body.movie-page-active .th-body{padding:24px 4px 50px!important}
+body.movie-page-active .th-top{margin:4px 0 10px}
+body.movie-page-active .pl-ph{min-height:240px!important}
+@media(max-width:600px){body.movie-page-active .wrap{padding:0 15px!important}body.movie-page-active #player{border-radius:12px!important}body.movie-page-active .th-body{padding:18px 0 40px!important}}
+</style>
+<style id="movie-player-controls-polish">
+#sec-movies #player.movie-player-shell{position:relative!important;aspect-ratio:16/9!important;min-height:0!important;overflow:hidden!important;background:#050508!important;border-radius:18px!important;color:#fff!important}
+#sec-movies #player.movie-player-shell video{width:100%!important;height:100%!important;object-fit:contain!important;background:#000!important;display:block!important}
+#sec-movies .mv-controls{position:absolute;inset:auto 0 0;padding:35px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.88));z-index:5;color:white;opacity:1}
+#sec-movies .mv-progress{position:relative;height:18px;display:flex;align-items:center;margin-bottom:8px}
+#sec-movies .mv-progress input{width:100%;height:4px;margin:0;accent-color:#ed2345;cursor:pointer}
+#sec-movies .mv-control-row{display:flex;align-items:center;gap:12px}
+#sec-movies .mv-controls button{background:transparent!important;border:0!important;color:white!important;padding:5px 8px!important;font-size:16px!important;font-weight:700!important;min-width:34px!important}
+#sec-movies .mv-playpause{font-size:20px!important}
+#sec-movies .mv-time{font-size:12px;color:#eee;white-space:nowrap;font-variant-numeric:tabular-nums}
+#sec-movies .mv-spacer{flex:1}
+#sec-movies .mv-source-note{position:absolute;bottom:0;left:0;right:0;background:#181824;color:#ddd;font-size:11px;padding:8px;z-index:6}
+#sec-movies .mv-player-error{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;background:#12121b;color:#fff}
+@media(max-width:600px){#sec-movies #player.movie-player-shell{border-radius:14px}#sec-movies .mv-controls{padding:26px 9px 7px}#sec-movies .mv-control-row{gap:7px}#sec-movies .mv-controls button{font-size:14px!important}}
+#sec-movies #player.movie-player-shell:fullscreen{width:100vw!important;height:100vh!important;aspect-ratio:auto!important;border-radius:0!important;display:flex!important;align-items:center!important;justify-content:center!important}
+#sec-movies #player.movie-player-shell:fullscreen video{width:100vw!important;height:100vh!important;object-fit:contain!important}
+#sec-movies #player.movie-player-shell:fullscreen .mv-controls{padding:44px 24px 20px}
+</style></head>
 
 <body>
 
@@ -827,7 +867,7 @@ max-width:calc(100% - 32px);text-align:center
   <div id="mvDetail" class="theater hidden">
     <div id="player" class="player"></div>
     <div class="th-body">
-      <div class="th-top"><h3 id="mvTitle"></h3><button class="btn sm" id="mvBack">✕ Đóng</button></div>
+      <div class="th-top"><h3 id="mvTitle"></h3><button class="btn sm" id="mvBack">← Danh sách phim</button></div>
       <div id="mvMeta" class="th-meta"></div>
       <div id="eps" class="eps"></div>
       <p id="mvDesc" class="th-desc"></p>
@@ -2103,15 +2143,27 @@ async function playEp(ep){if(!user){toast('Đăng nhập để xem phim.','err')
 function embedInfo(raw){let u;try{u=new URL(String(raw||'').trim())}catch{return null}if(!/^https?:$/.test(u.protocol))return null;const h=u.hostname.replace(/^www\./,'');if(h==='drive.google.com'||h==='docs.google.com'){const m=u.pathname.match(/\/d\/([\w-]+)/);const id=m?m[1]:u.searchParams.get('id');if(id)return{type:'iframe',src:'https://drive.google.com/file/d/'+id+'/preview',provider:'drive',id}}if(h==='youtu.be'||h==='youtube.com'||h==='m.youtube.com'||h==='youtube-nocookie.com'){let id=null;if(h==='youtu.be')id=u.pathname.slice(1);else if(u.pathname==='/watch')id=u.searchParams.get('v');else{const m=u.pathname.match(/\/(?:embed|shorts)\/([\w-]+)/);if(m)id=m[1]}if(id&&/^[\w-]{6,}$/.test(id))return{type:'iframe',src:'https://www.youtube-nocookie.com/embed/'+id}}if(/\.m3u8(\?|$)/i.test(u.pathname+u.search))return{type:'hls',src:raw};return{type:'video',src:raw}}
 let hlsP=null;function loadHls(){if(window.Hls)return Promise.resolve(window.Hls);if(hlsP)return hlsP;hlsP=new Promise(r=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/hls.js@1';s.onload=()=>r(window.Hls||null);s.onerror=()=>r(null);document.head.append(s)});return hlsP;}
 function buildPlayer(url){
- const box=$('player');box.innerHTML='';
+ const box=$('player');box.innerHTML='';box.classList.add('movie-player-shell');
  const info=embedInfo(url);
- if(!info){box.innerHTML='<div class=\"mv-player-error\">Đường dẫn video không hợp lệ.</div>';return}
+ if(!info){box.innerHTML='<div class="mv-player-error">Đường dẫn video không hợp lệ.</div>';return}
  if(info.type==='iframe'){
-  const f=document.createElement('iframe');f.src=info.src;f.title='Trình phát phim';f.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.loading='lazy';f.referrerPolicy='strict-origin-when-cross-origin';f.style.cssText='display:block;width:100%;height:100%;border:0;background:#000';box.append(f);return
+  // Third-party embeds own their UI; iframe chrome cannot be reliably hidden by the host page.
+  const f=document.createElement('iframe');f.src=info.src;f.title='Trình phát phim';f.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.loading='eager';f.referrerPolicy='strict-origin-when-cross-origin';f.style.cssText='display:block;width:100%;height:100%;border:0;background:#000';box.append(f);
+  if(info.provider==='drive'){const note=document.createElement('div');note.className='mv-source-note';note.textContent='Video được nhúng từ Google Drive. Các nút điều khiển và nút mở nguồn bên trong Drive thuộc giao diện Drive và không thể ẩn đáng tin cậy từ website.';box.append(note)}return
  }
- const v=document.createElement('video');v.controls=true;v.playsInline=true;v.preload='metadata';v.setAttribute('controlsList','nodownload');box.append(v);
- v.onerror=()=>{if(!box.querySelector('.mv-player-error')){const msg=document.createElement('div');msg.className='mv-player-error';msg.textContent='Không thể phát nguồn video này. Hãy kiểm tra URL, quyền truy cập hoặc định dạng video.';box.append(msg)}};
- if(info.type==='hls'&&!v.canPlayType('application/vnd.apple.mpegurl')){loadHls().then(H=>{if(H&&H.isSupported()){const hh=new H();hh.loadSource(info.src);hh.attachMedia(v);hh.on(H.Events.ERROR,(e,d)=>{if(d.fatal){hh.destroy();v.dispatchEvent(new Event('error'))}})}else{v.src=info.src}})}else v.src=info.src
+ const v=document.createElement('video');v.className='mv-video';v.playsInline=true;v.setAttribute('playsinline','');v.preload='metadata';v.controls=false;v.setAttribute('controlsList','nodownload noremoteplayback');v.disablePictureInPicture=true;box.append(v);
+ const ui=document.createElement('div');ui.className='mv-controls';
+ ui.innerHTML='<div class="mv-progress"><input type="range" min="0" max="1000" value="0" aria-label="Tiến trình phim"><span class="mv-buffer"></span></div><div class="mv-control-row"><button type="button" class="mv-playpause" aria-label="Phát hoặc tạm dừng">▶</button><span class="mv-time">00:00 / 00:00</span><span class="mv-spacer"></span><button type="button" class="mv-speed">1×</button><button type="button" class="mv-fullscreen" aria-label="Toàn màn hình">⛶</button></div>';
+ box.append(ui);const seek=ui.querySelector('input'),play=ui.querySelector('.mv-playpause'),time=ui.querySelector('.mv-time'),speed=ui.querySelector('.mv-speed'),fs=ui.querySelector('.mv-fullscreen');
+ const fmtT=n=>{n=Math.max(0,Math.floor(n||0));return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')};
+ const sync=()=>{const d=v.duration||0;time.textContent=fmtT(v.currentTime)+' / '+fmtT(d);seek.value=d?String(Math.round(v.currentTime/d*1000)):0;play.textContent=v.paused?'▶':'❚❚'};
+ play.onclick=()=>v.paused?v.play().catch(()=>{}):v.pause();v.addEventListener('timeupdate',sync);v.addEventListener('durationchange',sync);v.addEventListener('play',sync);v.addEventListener('pause',sync);v.addEventListener('ended',sync);
+ seek.oninput=()=>{if(v.duration)v.currentTime=v.duration*Number(seek.value)/1000};
+ const speeds=[1,1.25,1.5,1.75,2,.5,.75];speed.onclick=()=>{let i=speeds.indexOf(v.playbackRate);v.playbackRate=speeds[(i+1)%speeds.length];speed.textContent=v.playbackRate+'×'};
+ const goFS=async()=>{try{if(v.webkitEnterFullscreen){v.webkitEnterFullscreen();return}if(box.requestFullscreen)await box.requestFullscreen();else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen();}catch(e){}};fs.onclick=goFS;
+ v.addEventListener('dblclick',goFS);v.addEventListener('webkitbeginfullscreen',()=>box.classList.add('mv-in-fullscreen'));v.addEventListener('webkitendfullscreen',()=>box.classList.remove('mv-in-fullscreen'));
+ v.onerror=()=>{if(!box.querySelector('.mv-player-error')){const msg=document.createElement('div');msg.className='mv-player-error';msg.textContent='Không thể phát nguồn video. Kiểm tra URL hoặc quyền truy cập.';box.append(msg)}};
+ if(info.type==='hls'&&!v.canPlayType('application/vnd.apple.mpegurl')){loadHls().then(H=>{if(H&&H.isSupported()){const hh=new H();hh.loadSource(info.src);hh.attachMedia(v);hh.on(H.Events.ERROR,(e,d)=>{if(d.fatal){hh.destroy();v.dispatchEvent(new Event('error'))}})}else{v.src=info.src}})}else v.src=info.src;sync();
 }
 /* ---------- ADMIN: APPS ---------- */
 let editApp=null;
