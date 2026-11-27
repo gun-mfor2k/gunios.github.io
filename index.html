@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -1158,8 +1157,14 @@ go('plans');
 /* ---------- SESSION / PROFILE ---------- */
 async function fetchProfile(){
 if(!user){profile=null;return}
-const {data}=await db.from('profiles').select('*').eq('id',user.id).maybeSingle();
+try{
+const {data,error}=await db.from('profiles').select('*').eq('id',user.id).maybeSingle();
+if(error)throw error;
 profile=data||null;
+}catch(e){
+profile=null;
+console.warn('GuniOS profile lookup:',e);
+}
 }
 
 function refreshUI(){
@@ -1185,16 +1190,24 @@ renderMe();
 }
 
 async function initSession(){
-const {data}=await db.auth.getSession();
+try{
+const {data,error}=await db.auth.getSession();
+if(error)throw error;
 user=data.session?.user||null;
 lastUid=user?.id||null;
 await fetchProfile();
 refreshUI();
+}catch(e){
+console.error('GuniOS session initialization:',e);
+user=null;profile=null;lastUid=null;
+refreshUI();
+}
 }
 
 db.auth.onAuthStateChange((_e,s)=>{
 user=s?.user||null;
 setTimeout(async()=>{
+try{
 await fetchProfile();
 refreshUI();
 const uid=user?.id||null;
@@ -1205,6 +1218,7 @@ openChat();
 loadFeed(true);
 loadRatings();
 }
+}catch(e){console.error('GuniOS auth state update:',e)}
 },0);
 });
 
@@ -1269,37 +1283,27 @@ $('btnAuth').onclick=async()=>{
 const email=$('inEmail').value.trim();
 const pass=$('inPass').value;
 const m=$('authMsg');
-m.className='msg';
-
-if(!email||pass.length<6){
-m.textContent='Nhập email và mật khẩu (ít nhất 6 ký tự).';
-return;
-}
-
-const b=$('btnAuth');
-b.disabled=true;
-b.textContent='Đang xử lý...';
-m.textContent='';
-
+m.className='msg';m.textContent='';
+if(!email||pass.length<6){m.textContent='Nhập email hợp lệ và mật khẩu ít nhất 6 ký tự.';return;}
+const b=$('btnAuth');b.disabled=true;b.textContent='Đang xử lý...';
 try{
 if(regMode){
-const {error}=await db.auth.signUp({email,password:pass});
+const {data,error}=await db.auth.signUp({email,password:pass});
 if(error)throw error;
-m.textContent='Đăng ký thành công. Kiểm tra email để xác nhận.';
-m.className='msg ok';
-setTimeout(()=>closeModal('authModal'),2200);
+if(data?.session){closeModal('authModal');toast('Đăng ký và đăng nhập thành công.');}
+else{m.textContent='Đăng ký thành công. Hãy kiểm tra email để xác nhận trước khi đăng nhập.';m.className='msg ok';}
 }else{
-const {error}=await db.auth.signInWithPassword({email,password:pass});
+const {data,error}=await db.auth.signInWithPassword({email,password:pass});
 if(error)throw error;
-closeModal('authModal');
-toast('Đã đăng nhập.');
+if(!data?.session)throw new Error('Đăng nhập chưa tạo được phiên. Hãy thử lại.');
+user=data.session.user;lastUid=user?.id||null;
+await fetchProfile();refreshUI();closeModal('authModal');toast('Đã đăng nhập.');
 }
 }catch(e){
-m.textContent=e.message||'Lỗi xác thực, thử lại.';
-}finally{
-b.disabled=false;
-syncAuth();
-}
+console.error('GuniOS auth action:',e);
+m.textContent=e?.message||'Không thể xác thực. Kiểm tra mạng và thử lại.';
+m.className='msg err';
+}finally{b.disabled=false;syncAuth();}
 };
 $('inPass').addEventListener('keydown',e=>{if(e.key==='Enter')$('btnAuth').click()});
 
@@ -2300,3 +2304,70 @@ if(r.key==='visits')$('stV').textContent=fmt(r.value);
 if(r.key==='downloads')$('stD').textContent=fmt(r.value);
 });
 }catch(e){}
+}
+
+/* ---------- POLICIES ---------- */
+const POL={
+privacy:[
+'Chính sách quyền riêng tư',
+'<p>Cập nhật: 26/11/2026</p>'+
+'<h4>Thông tin được xử lý</h4>'+
+'<p>GuniOS dùng Supabase Auth để quản lý tài khoản. Email và dữ liệu xác thực được xử lý qua Supabase, GuniOS không lưu mật khẩu trực tiếp.</p>'+
+'<h4>Nội dung bạn đăng</h4>'+
+'<p>Tin nhắn chat, bài viết, hình ảnh, bình luận và đánh giá bạn gửi được lưu trên Supabase và hiển thị cho người dùng khác cùng với tên hiển thị của bạn (mặc định là phần trước dấu @ của email, bạn có thể đổi trong mục Cộng đồng).</p>'+
+'<h4>Mục đích</h4>'+
+'<ul>'+
+'<li>Đăng ký, đăng nhập</li>'+
+'<li>Kiểm soát quyền tải ứng dụng, xem phim, đăng bài</li>'+
+'<li>Phân biệt gói Free, Pro và Admin</li>'+
+'<li>Tiếp nhận báo lỗi để khắc phục ứng dụng</li>'+
+'<li>Thống kê số lượt truy cập và lượt tải (không gắn với thông tin cá nhân)</li>'+
+'</ul>'+
+'<h4>Chia sẻ</h4>'+
+'<p>GuniOS không bán thông tin cá nhân.</p>'+
+'<h4>Liên hệ</h4>'+
+'<p>Admin: <a href="https://t.me/gunparh" target="_blank" rel="noopener">@gunparh</a></p>'
+],
+terms:[
+'Điều khoản sử dụng',
+'<p>Cập nhật: 26/11/2026</p>'+
+'<h4>Phạm vi</h4>'+
+'<p>GuniOS phân phối ứng dụng IPA, phim và nội dung do GuniOS phát triển hoặc được phép phân phối.</p>'+
+'<h4>Trách nhiệm người dùng</h4>'+
+'<ul>'+
+'<li>Sử dụng đúng mục đích, không trái pháp luật</li>'+
+'<li>Không khai thác hoặc phá hoại hệ thống</li>'+
+'<li>Không đăng nội dung vi phạm pháp luật, xúc phạm, quảng cáo rác hoặc lừa đảo</li>'+
+'<li>Kiểm tra thiết bị tương thích trước khi cài</li>'+
+'</ul>'+
+'<h4>Kiểm duyệt</h4>'+
+'<p>Admin có quyền xóa nội dung vi phạm và hạn chế tài khoản vi phạm mà không cần báo trước.</p>'+
+'<h4>Gói Pro và hoàn tiền</h4>'+
+'<p>Thanh toán qua Admin. Không hoàn tiền sau khi đã kích hoạt, trừ trường hợp lỗi từ phía GuniOS.</p>'+
+'<h4>Giới hạn trách nhiệm</h4>'+
+'<p>GuniOS không chịu trách nhiệm với thiệt hại do dùng sai mục đích hoặc thiết bị không tương thích.</p>'+
+'<h4>Liên hệ</h4>'+
+'<p>Admin: <a href="https://t.me/gunparh" target="_blank" rel="noopener">@gunparh</a></p>'
+]
+};
+
+function openPolicy(k){
+$('polTitle').textContent=POL[k][0];
+$('polBody').innerHTML=POL[k][1];
+openModal('polModal');
+}
+
+/* ---------- INIT ---------- */
+(async()=>{
+route();
+await initSession();
+loadApps();
+loadMovies();
+openChat();
+loadFeed(true);
+stats();
+})();
+</script>
+
+</body>
+</html>
