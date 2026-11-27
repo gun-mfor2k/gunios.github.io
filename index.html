@@ -708,7 +708,7 @@ max-width:calc(100% - 32px);text-align:center
 </style>
 
 <style id="movie-detail-page">
-#sec-movies.movie-detail-mode>.head,#sec-movies.movie-detail-mode>#mvHero,#sec-movies.movie-detail-mode>.mfilter,#sec-movies.movie-detail-mode>#genres,#sec-movies.movie-detail-mode>#mvStatus,#sec-movies.movie-detail-mode>#mvRows,#sec-movies.movie-detail-mode>#mvMore{display:none!important}
+#sec-movies.movie-detail-mode>.head,body.movie-page-active #tabs,#sec-movies.movie-detail-mode>#mvHero,#sec-movies.movie-detail-mode>.mfilter,#sec-movies.movie-detail-mode>#genres,#sec-movies.movie-detail-mode>#mvStatus,#sec-movies.movie-detail-mode>#mvRows,#sec-movies.movie-detail-mode>#mvMore{display:none!important}
 #sec-movies.movie-detail-mode>#mvDetail{display:block!important;position:relative;margin:0!important;border-radius:0!important;border:0!important;box-shadow:none!important;background:transparent!important}
 #sec-movies #mvDetail .player{width:100%;aspect-ratio:16/9;background:#070710;border-radius:18px;overflow:hidden}
 #sec-movies #mvDetail .th-body{padding:22px 0!important;background:transparent!important}
@@ -726,7 +726,7 @@ max-width:calc(100% - 32px);text-align:center
 <style id="movie-full-page-redesign">
 /* Full-page movie detail view: isolate it from the website's other sections */
 body.movie-page-active{background:#fff!important;color:#18182c!important}
-body.movie-page-active>header,body.movie-page-active #home>.hero,body.movie-page-active #sec-apps,body.movie-page-active #sec-community,body.movie-page-active #v-plans{display:none!important}
+body.movie-page-active>header,body.movie-page-active #home>.hero,body.movie-page-active #tabs,body.movie-page-active #sec-apps,body.movie-page-active #sec-community,body.movie-page-active #v-plans{display:none!important}
 body.movie-page-active .wrap{width:100%!important;max-width:1100px!important;margin:0 auto!important;padding:0 clamp(14px,3.5vw,36px)!important}
 body.movie-page-active #home{display:block!important}
 body.movie-page-active #sec-movies{display:block!important;padding:0!important;margin:0!important;min-height:100vh}
@@ -762,125 +762,73 @@ body.movie-page-active .pl-ph{min-height:240px!important}
 #sec-movies #player.movie-player-shell:fullscreen video{width:100vw!important;height:100vh!important;object-fit:contain!important}
 #sec-movies #player.movie-player-shell:fullscreen .mv-controls{padding:44px 24px 20px}
 </style>
-<style id="gunios-one-phase-complete-v2">
-/* Clear section zoning */
-#home>.sec{
-  position:relative;
-  margin:34px 0 48px;
-  padding:clamp(18px,3vw,30px);
-  border:1px solid rgba(108,98,151,.12);
-  border-radius:28px;
-  background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(250,248,255,.88));
-  box-shadow:0 16px 42px rgba(47,37,91,.055);
-  scroll-margin-top:92px;
+<style id="gunios-community-movies-refresh">
+#sec-movies #mvDetail .mv-detail-banner{min-height:clamp(220px,34vw,360px);display:flex;align-items:flex-end;position:relative;overflow:hidden;border-radius:26px;background-size:cover;background-position:center 35%;box-shadow:0 18px 42px rgba(20,16,52,.16);isolation:isolate}
+#sec-movies #mvDetail .mv-detail-banner:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(12,11,27,.86),rgba(12,11,27,.08) 78%)}
+#sec-movies .mv-detail-banner-copy{display:grid;gap:8px;max-width:760px;padding:clamp(22px,5vw,42px);color:#fff}
+#sec-movies .mv-detail-eyebrow{font-size:10px;font-weight:900;letter-spacing:2px;color:#ffb5c5}
+#sec-movies .mv-detail-banner-copy strong{font-size:clamp(27px,5vw,46px);line-height:1.08;letter-spacing:-1.2px}
+#sec-movies .mv-detail-banner-copy>span:last-child{font-size:13px;line-height:1.6;color:#eceaf4;max-width:620px}
+#sec-movies #mvDetail .th-body{padding:22px 2px 36px!important;background:transparent!important}
+#sec-movies #mvDetail .th-top{margin-bottom:10px}
+#sec-movies #mvDetail .th-desc{margin:12px 0 20px}
+#sec-movies #mvDetail .eps{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px!important;margin:18px 0!important}
+#sec-movies .episode-card{display:flex;align-items:center;gap:12px;min-width:0;padding:13px;border:1px solid #e9e8f0;border-radius:17px;background:#fff;box-shadow:0 7px 20px rgba(35,28,75,.045)}
+#sec-movies .episode-number{display:grid;place-items:center;width:42px;height:42px;flex:none;border-radius:13px;background:linear-gradient(145deg,#fff0f3,#ffe1e9);color:#d51b49;font-size:14px;font-weight:900}
+#sec-movies .episode-info{display:grid;gap:3px;min-width:0;flex:1}
+#sec-movies .episode-info strong{font-size:13px;line-height:1.35;color:#25243b;overflow-wrap:anywhere}
+#sec-movies .episode-info small{font-size:10px;color:#85839a}
+#sec-movies .episode-card .btn{white-space:nowrap;padding:9px 11px!important}
+#sec-movies #mvDetail #player,#sec-movies #mvDetail .player{display:none!important}
+#sec-community>.head{margin-top:32px}
+#sec-community .cm-grid{grid-template-columns:minmax(0,1fr) minmax(290px,350px);gap:24px}
+#sec-community .composer-card{padding:20px;border:1px solid #eceaf3;border-radius:24px;background:rgba(255,255,255,.94);box-shadow:0 12px 34px rgba(44,35,91,.07)}
+#sec-community .cp-top{align-items:flex-start}
+#sec-community .cp-top textarea{min-height:88px;padding:15px 17px;border:1px solid #eeedf4;background:#f8f7fb;border-radius:18px;line-height:1.55}
+#sec-community .cp-top textarea:focus{background:#fff;border-color:#ef4969}
+#sec-community .cp-bar{border-top:1px solid #f0eef5;padding-top:13px}
+#sec-community .cp-bar .btn{min-height:40px;border-radius:12px}
+#sec-community .post{border:1px solid #eceaf3;border-radius:23px;background:#fff;box-shadow:0 10px 28px rgba(44,35,91,.055);transition:box-shadow .2s,transform .2s}
+#sec-community .post:hover{box-shadow:0 15px 34px rgba(44,35,91,.09)}
+#sec-community .post-h{padding:18px 19px 10px}
+#sec-community .post-h .avatar{width:44px;height:44px;font-size:17px}
+#sec-community .post-body{font-size:15px;line-height:1.72;padding:8px 19px 17px;color:#29283d}
+#sec-community .post img.pimg{max-height:620px;object-fit:contain;background:#f7f6fa}
+#sec-community .post-stats{padding:12px 19px;color:#85839a}
+#sec-community .post-acts button{min-height:46px;font-size:14px}
+#sec-community .cbox{padding:10px 19px 18px;background:#fbfaff}
+#sec-community .cm .cb{padding:10px 14px;border:1px solid #eeedf4;background:#f5f3fa;border-radius:15px}
+#sec-community .cm-in .fld{min-height:42px}
+#sec-community .cm-side{position:sticky;top:88px}
+#sec-community .chat{height:min(720px,78vh);border-radius:24px;border:1px solid #eae8f1;box-shadow:0 14px 38px rgba(44,35,91,.09)}
+#sec-community .chat-h{padding:17px 18px;background:linear-gradient(120deg,#fff,#fff4f7)}
+#sec-community .ch-ic{border-radius:14px}
+#sec-community .msgs{padding:17px 14px;background:linear-gradient(180deg,#faf9fd,#f6f5fb)}
+#sec-community .cmsg{max-width:94%;gap:9px}
+#sec-community .bub{padding:10px 13px 8px;border-radius:17px 17px 17px 5px;box-shadow:0 3px 10px rgba(42,35,80,.045)}
+#sec-community .cmsg.me .bub{border-radius:17px 17px 5px 17px}
+#sec-community .bub .nm{font-size:12px;color:#4e4c69}
+#sec-community .chat-in{padding:13px;border-top:1px solid #efedf4}
+#sec-community .chat-in .fld{min-height:46px}
+#sec-community .send{width:46px;height:46px}
+@media(max-width:900px){#sec-community .cm-grid{grid-template-columns:1fr}#sec-community .cm-side{position:static;order:0}#sec-community .chat{height:min(620px,72vh)}}
+@media(max-width:640px){
+#sec-movies #mvDetail .mv-detail-banner{min-height:240px;border-radius:20px}
+#sec-movies #mvDetail .th-body{padding:18px 0 32px!important}
+#sec-movies #mvDetail .eps{grid-template-columns:1fr!important;gap:9px!important}
+#sec-movies .episode-card{padding:11px;border-radius:15px}
+#sec-movies .episode-card .btn{font-size:11px!important;padding:8px 10px!important}
+#sec-community>.head{margin-top:24px}
+#sec-community .composer-card{padding:14px;border-radius:19px}
+#sec-community .post{border-radius:19px}
+#sec-community .post-h{padding:15px 14px 8px}
+#sec-community .post-body{padding:7px 14px 14px;font-size:14px}
+#sec-community .post-stats{padding:10px 14px}
+#sec-community .cbox{padding:9px 14px 15px}
+#sec-community .chat{height:min(580px,70vh);border-radius:20px}
 }
-#home>.sec:before{content:"";position:absolute;left:0;top:26px;bottom:26px;width:4px;border-radius:8px;background:linear-gradient(#ff4261,#c50c50);opacity:.88}
-#home>.sec>.head{margin:0 0 22px;padding:0 0 16px 9px;border-bottom:1px solid #efedf5}
-#home>.sec>.head h2{font-size:clamp(24px,4vw,34px);letter-spacing:-1.1px}
-.section-subtitle{margin:6px 0 0 2px;color:#77758e;font-size:13px;line-height:1.5}
-#tabs{gap:9px;margin-top:18px;border-radius:0 0 20px 20px}
-#tabs button{min-width:0;white-space:nowrap}
-#sec-apps #list{display:grid;gap:14px}
-#sec-apps .head{margin-top:0}
-#sec-community .cm-grid{display:block!important}
-#sec-community .cm-main{width:min(100%,820px);margin:0 auto}
-#sec-community #composer{margin-bottom:18px}
-#sec-community #feed{display:grid;gap:18px}
-#sec-community .post{overflow:hidden}
-#sec-community .post-h{gap:12px}
-#sec-community .post-body{overflow-wrap:anywhere}
-#sec-community .post-acts{border-top:1px solid #f0eef5}
-#sec-community .cm-side{display:none!important}
-
-/* Movies: remove the misleading blank player and make hero content explicit */
-#sec-movies .mv-hero-v2{
-  min-height:clamp(270px,43vw,430px)!important;
-  position:relative!important;
-  display:flex!important;
-  align-items:flex-end!important;
-  overflow:hidden!important;
-  isolation:isolate!important;
-  border-radius:25px!important;
-  margin:0 0 25px!important;
-  background:#17152e!important;
-  box-shadow:0 20px 46px rgba(23,18,55,.19)!important;
-}
-#sec-movies .mv-hero-v2.hidden{display:none!important}
-#sec-movies .mv-hero-v2-bg{position:absolute;inset:0;z-index:0;background-position:center;background-size:cover;background-repeat:no-repeat}
-#sec-movies .mv-hero-v2-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,12,29,.96),rgba(13,12,29,.66) 58%,rgba(13,12,29,.16)),linear-gradient(0deg,rgba(13,12,29,.68),transparent 72%)}
-#sec-movies .mv-hero-v2-copy{position:relative;z-index:2;width:min(760px,100%);padding:clamp(22px,4vw,38px);color:#fff}
-#sec-movies .mv-hero-v2-copy h3{font-size:clamp(27px,5vw,44px);line-height:1.08;letter-spacing:-1.2px;margin:13px 0 8px}
-#sec-movies .mv-hero-v2-copy p{max-width:650px;color:#f0edf6;line-height:1.65;font-size:14px}
-#sec-movies .mv-hero-v2-copy .mv-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-#sec-movies .mv-hero-v2-copy .btn{min-height:42px}
-#sec-movies .mcard.movie-card-v2{position:relative;overflow:hidden;padding-bottom:14px}
-#sec-movies .movie-card-actions{display:flex;gap:8px;padding:0 12px 2px}
-#sec-movies .movie-open-btn,#sec-movies .movie-card-delete{border:1px solid #e8e5ef;border-radius:11px;padding:8px 11px;font-size:11px;font-weight:800;background:#f8f7fb;color:#514e69}
-#sec-movies .movie-open-btn{flex:1;background:#fff0f3;color:#c91549;border-color:#ffdae3}
-#sec-movies .movie-card-delete{color:#bd2444;background:#fff7f8}
-#sec-movies .movie-card-delete:disabled,#sec-movies .episode-delete-btn:disabled{opacity:.45}
-#sec-movies.movie-detail-mode>.head,
-#sec-movies.movie-detail-mode>#mvHero,
-#sec-movies.movie-detail-mode>.mfilter,
-#sec-movies.movie-detail-mode>#genres,
-#sec-movies.movie-detail-mode>#mvStatus,
-#sec-movies.movie-detail-mode>#mvRows,
-#sec-movies.movie-detail-mode>#mvMore{display:none!important}
-#sec-movies.movie-detail-mode>#mvDetail{display:block!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}
-#sec-movies #mvDetail .mv-detail-banner{
-  min-height:clamp(220px,34vw,350px);
-  position:relative;display:flex;align-items:flex-end;overflow:hidden;
-  border-radius:23px;background-color:#17152e;background-size:cover;background-position:center 35%;
-  box-shadow:0 18px 40px rgba(26,19,60,.17)
-}
-#sec-movies #mvDetail .mv-detail-banner-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,11,28,.92),rgba(12,11,28,.42)),linear-gradient(0deg,rgba(12,11,28,.7),transparent 75%)}
-#sec-movies #mvDetail .mv-detail-banner-copy{position:relative;z-index:1;padding:clamp(22px,4vw,36px);color:white;max-width:760px}
-#sec-movies .mv-detail-kicker,.mv-section-kicker{font-size:10px;font-weight:900;letter-spacing:1.8px;color:#ffb5c6}
-#sec-movies .mv-detail-banner-copy h3{font-size:clamp(28px,5vw,44px);line-height:1.08;letter-spacing:-1px;margin:9px 0}
-#sec-movies .mv-detail-banner-copy p{font-size:13px;line-height:1.65;color:#eeeaf5}
-#sec-movies #mvDetail .th-body{padding:23px 0 8px!important;background:transparent!important}
-#sec-movies #mvDetail .th-top{display:flex;justify-content:space-between;align-items:end;gap:14px;margin-bottom:15px}
-#sec-movies #mvDetail .th-top h3{font-size:clamp(22px,4vw,30px);margin:5px 0 0}
-#sec-movies .episode-section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:25px 0 13px}
-#sec-movies .episode-section-head h4{font-size:18px;margin:0}
-#sec-movies .episode-section-head p{font-size:12px;color:#88859b;margin:4px 0 0}
-#sec-movies #mvEpisodeCount{font-size:12px;font-weight:800;color:#6d6984;background:#f1eff8;border-radius:99px;padding:7px 12px}
-#sec-movies #eps.eps{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px!important}
-#sec-movies .episode-card-v2{display:flex;align-items:center;gap:11px;min-width:0;padding:12px;border:1px solid #eae7f1;border-radius:17px;background:#fff;box-shadow:0 7px 20px rgba(40,31,82,.045)}
-#sec-movies .episode-number-v2{width:42px;height:42px;display:grid;place-items:center;flex:none;border-radius:13px;background:linear-gradient(145deg,#fff0f3,#ffe0e8);color:#d31d4b;font-weight:900}
-#sec-movies .episode-details-v2{display:grid;gap:4px;min-width:0;flex:1}
-#sec-movies .episode-details-v2 strong{font-size:13px;color:#28263c;overflow-wrap:anywhere}
-#sec-movies .episode-details-v2 small{font-size:10px;color:#8b879e}
-#sec-movies .episode-actions-v2{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
-#sec-movies .episode-actions-v2 .btn{white-space:nowrap;padding:8px 10px!important}
-#sec-movies .episode-delete-btn{border:1px solid #f2d5dc;border-radius:10px;padding:8px 10px;background:#fff5f6;color:#c32448;font-size:11px;font-weight:850}
-#sec-movies .movie-no-episodes{grid-column:1/-1;padding:22px;border:1px dashed #ddd8e9;border-radius:16px;color:#79758e;background:#fbfaff;text-align:center}
-#sec-movies .mv-admin-panel{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:24px;padding:16px;border:1px solid #f0cbd5;border-radius:17px;background:#fff7f8}
-#sec-movies .mv-admin-panel>div{display:grid;gap:4px}
-#sec-movies .mv-admin-panel strong{font-size:13px;color:#9d1738}
-#sec-movies .mv-admin-panel small{font-size:11px;color:#837b8d}
-#sec-movies .btn.danger{background:linear-gradient(110deg,#e92e50,#b90d43);color:#fff;border:0}
-
-/* Chat is a separate destination, not a sidebar squeezed into the feed */
-#sec-chat .chat-page-card{width:min(100%,900px);margin:0 auto}
-#sec-chat .chat{height:min(720px,78vh);min-height:460px;border-radius:24px;overflow:hidden;border:1px solid #e9e6f1;background:#fff;box-shadow:0 18px 44px rgba(40,31,82,.09)}
-#sec-chat .chat-h{padding:17px 20px;background:linear-gradient(110deg,#fff,#fff1f5);gap:13px}
-#sec-chat .ch-ic{width:44px;height:44px;border-radius:15px}
-#sec-chat .chat-heading-copy{display:grid;gap:4px}
-#sec-chat .chat-room-tag{margin-left:auto;font-size:9px;font-weight:900;letter-spacing:1px;color:#a5a1b4;background:#f5f3f9;border-radius:99px;padding:8px 10px}
-#sec-chat .msgs{padding:20px;background:linear-gradient(180deg,#fbfaff,#f6f4fa)}
-#sec-chat .cmsg{max-width:min(82%,600px);margin:10px 0}
-#sec-chat .bub{padding:11px 14px;border-radius:18px 18px 18px 6px;box-shadow:0 4px 12px rgba(45,35,90,.05);line-height:1.55}
-#sec-chat .cmsg.me .bub{border-radius:18px 18px 6px 18px}
-#sec-chat .chat-in{padding:14px 16px;border-top:1px solid #efedf4;background:#fff;gap:10px}
-#sec-chat .chat-in .fld{min-height:48px;border:1px solid #eae7f1;background:#f8f7fb;border-radius:15px}
-#sec-chat .send{width:48px;height:48px;border-radius:15px}
-
-/* Independent watch page; player and ad slots only exist here */
 body.watch-page-active{background:#f7f7fb!important;color:#19192d!important}
-body.watch-page-active>header{display:none!important}
-body.watch-page-active .wrap>#home,
-body.watch-page-active .wrap>#v-plans{display:none!important}
+body.watch-page-active>header,body.watch-page-active>.wrap,body.watch-page-active>footer{display:none!important}
 body.watch-page-active #watchPage{display:block!important;min-height:100vh;padding:0 clamp(14px,4vw,48px) 50px}
 .watch-topbar{height:70px;display:flex;align-items:center;justify-content:space-between;max-width:1320px;margin:auto;border-bottom:1px solid #e9e8f0}
 .watch-brand{font-size:22px;font-weight:900;letter-spacing:-1px;text-decoration:none;color:#17172b}
@@ -898,129 +846,180 @@ body.watch-page-active #watchPage{display:block!important;min-height:100vh;paddi
 .watch-ad>span{position:absolute;top:10px;left:12px;font-size:9px;font-weight:900;letter-spacing:1.2px;color:#aaa7b7}
 .watch-ad>div{font-size:12px}
 .watch-ad-secondary{min-height:180px}
-.watch-page .player{display:block!important}
-@media(max-width:900px){
- #sec-movies #eps.eps{grid-template-columns:1fr}
- .watch-layout{grid-template-columns:1fr}
- .watch-ad-column{grid-template-columns:repeat(2,minmax(0,1fr))}
- .watch-ad{min-height:120px}
-}
-@media(max-width:640px){
- #home>.sec{margin:24px 0 34px;padding:16px 13px;border-radius:22px}
- #home>.sec:before{top:22px;bottom:22px}
- #home>.sec>.head{padding-left:8px;margin-bottom:17px}
- #tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:9px 3%;margin-left:-3%;margin-right:-3%}
- #tabs button{padding:11px 3px;border-radius:12px;font-size:11px;letter-spacing:-.2px}
- #sec-movies .mv-hero-v2{min-height:285px!important;border-radius:19px!important}
- #sec-movies .mv-hero-v2-copy{padding:20px}
- #sec-movies #mvDetail .mv-detail-banner{min-height:230px;border-radius:19px}
- #sec-movies #mvDetail .th-body{padding:18px 0!important}
- #sec-movies #mvDetail .th-top{align-items:flex-start}
- #sec-movies #mvDetail .th-top .btn{flex:none;font-size:11px}
- #sec-movies .episode-card-v2{padding:10px;border-radius:15px}
- #sec-movies .episode-number-v2{width:37px;height:37px}
- #sec-movies .episode-details-v2 strong{font-size:12px}
- #sec-movies .episode-actions-v2 .btn,#sec-movies .episode-delete-btn{font-size:10px!important;padding:8px!important}
- #sec-movies .mv-admin-panel{align-items:flex-start;flex-direction:column}
- #sec-community .cm-main{width:100%}
- #sec-chat .chat{height:68vh;min-height:420px;border-radius:19px}
- #sec-chat .chat-room-tag{display:none}
- #sec-chat .msgs{padding:13px}
- #sec-chat .cmsg{max-width:94%}
- body.watch-page-active #watchPage{padding:0 14px 30px}
- .watch-topbar{height:60px}
- .watch-layout{margin:20px auto}
- .watch-player{border-radius:15px}
- .watch-ad-column{grid-template-columns:1fr}
- .watch-ad{min-height:90px}
- .watch-ad-secondary{min-height:75px}
-}
+@media(max-width:850px){.watch-layout{grid-template-columns:1fr}.watch-ad-column{grid-template-columns:repeat(2,minmax(0,1fr))}.watch-ad{min-height:120px}}
+@media(max-width:560px){body.watch-page-active #watchPage{padding:0 14px 30px}.watch-topbar{height:60px}.watch-layout{margin:20px auto}.watch-player{border-radius:15px}.watch-ad-column{grid-template-columns:1fr}.watch-ad{min-height:95px}.watch-ad-secondary{min-height:80px}}
 </style>
 
 
-<style id="gunios-language-and-compact-ipa">
-/* Language selector */
-.language-switch{display:inline-flex;align-items:center;gap:3px;padding:3px;border:1px solid #e8e5ef;border-radius:999px;background:#f7f6fa;flex:none}
-.language-option{min-width:34px;height:29px;padding:0 8px;border:0;border-radius:999px;background:transparent;color:#77748c;font-size:10px;font-weight:900;letter-spacing:.4px}
-.language-option.active{background:linear-gradient(110deg,#ed2345,#c20b50);color:#fff;box-shadow:0 3px 9px rgba(210,20,70,.2)}
-.language-option:focus-visible{outline:2px solid #ed2345;outline-offset:2px}
-
-/* IPA catalogue: compact, balanced app rows */
-#sec-apps #list{gap:12px}
-#sec-apps .row{
-  grid-template-columns:68px minmax(0,1fr) 30px;
-  grid-template-rows:auto auto;
-  gap:8px 13px;
-  padding:14px 16px 13px;
-  border-radius:20px;
-  box-shadow:0 8px 24px rgba(63,53,130,.065);
+<style id="gunios-bottom-navigation-hybrid-v4">
+:root{--gn-nav-height:72px}
+body{padding-bottom:calc(var(--gn-nav-height) + env(safe-area-inset-bottom) + 18px)}
+#home{padding-bottom:12px}
+#tabs.tabs{
+ position:fixed!important;left:50%!important;right:auto!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;top:auto!important;
+ transform:translateX(-50%);z-index:1000!important;width:min(680px,calc(100% - 24px))!important;
+ margin:0!important;padding:7px!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important;
+ border:1px solid rgba(113,94,151,.16)!important;border-radius:21px!important;background:rgba(255,255,255,.91)!important;
+ box-shadow:0 12px 38px rgba(42,28,78,.18)!important;backdrop-filter:blur(22px)!important;-webkit-backdrop-filter:blur(22px)!important
 }
-#sec-apps .ico{
-  width:68px;height:68px;border-radius:17px;font-size:23px;
-  box-shadow:0 4px 12px rgba(40,30,90,.09)
+#tabs.tabs button{
+ min-width:0!important;min-height:54px!important;padding:7px 4px!important;border:0!important;border-radius:15px!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;
+ background:transparent!important;color:#6e6983!important;font-size:10px!important;line-height:1.1!important;font-weight:800!important;
+ box-shadow:none!important;white-space:nowrap!important
 }
-#sec-apps .rinfo h3{font-size:17px;line-height:1.25;letter-spacing:-.35px;margin-bottom:3px}
-#sec-apps .rinfo p{font-size:12px;line-height:1.4}
-#sec-apps .meta{font-size:10px;gap:5px;margin-top:5px}
-#sec-apps .row:after{grid-column:3;grid-row:1;width:30px;height:30px;font-size:23px}
-#sec-apps .row-acts{gap:7px}
-#sec-apps .row-acts .btn{min-height:39px;padding:8px 12px;border-radius:12px;font-size:12px}
-#sec-apps .row-acts .btn.sec{padding:8px 12px;font-size:11px}
-#sec-apps .row-acts.adm{grid-template-columns:minmax(0,1fr) auto auto}
-#sec-apps .row-acts.adm .btn{min-width:0}
-#sec-apps .head{margin-bottom:15px}
-#sec-apps .head h2{font-size:clamp(22px,4vw,29px)}
-#sec-apps #status{font-size:12px;padding:9px 0}
-
-@media(max-width:640px){
-  header .bar{min-height:66px;gap:7px}
-  header .right{gap:6px}
-  .language-switch{padding:2px;gap:1px}
-  .language-option{min-width:29px;height:27px;padding:0 6px;font-size:9px}
-  header .right>.btn{padding:8px 10px;font-size:10px}
-  #sec-apps #list{gap:10px}
-  #sec-apps .row{
-    grid-template-columns:56px minmax(0,1fr) 20px;
-    gap:7px 10px;padding:11px 11px 10px;border-radius:17px
-  }
-  #sec-apps .ico{width:56px;height:56px;border-radius:14px;font-size:20px}
-  #sec-apps .rinfo h3{font-size:15px}
-  #sec-apps .rinfo p{font-size:11px}
-  #sec-apps .meta{font-size:9px;line-height:1.35}
-  #sec-apps .row:after{width:20px;height:20px;font-size:18px}
-  #sec-apps .row-acts{grid-template-columns:minmax(0,1fr) auto;gap:6px}
-  #sec-apps .row-acts.adm{grid-template-columns:minmax(0,1fr) auto auto}
-  #sec-apps .row-acts .btn{min-height:35px;padding:7px 9px;font-size:10px;border-radius:10px}
-  #sec-apps .row-acts .btn.sec{padding:7px 9px;font-size:10px}
+#tabs.tabs button .nav-ico{font-size:19px!important;line-height:1!important;font-weight:800}
+#tabs.tabs button.on{background:linear-gradient(110deg,#ff3152,#d20d46 62%,#a91472)!important;color:#fff!important;box-shadow:0 6px 15px rgba(216,20,73,.22)!important}
+#home>.wrap,#home .wrap{padding-bottom:12px}
+.sec.gn-tab-hidden{display:none!important}
+#sec-apps,#sec-movies,#sec-community,#sec-chat{scroll-margin-top:20px}
+#sec-community .gn-community-intro,#sec-chat .gn-chat-intro{
+ display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px 22px;margin:0 0 16px;
+ border:1px solid rgba(100,92,150,.12);border-radius:22px;background:linear-gradient(115deg,rgba(255,255,255,.96),rgba(255,239,246,.88) 58%,rgba(242,237,255,.92));box-shadow:var(--shadow)
+}
+.gn-kicker{display:block;color:#d51c58;font-size:9px;font-weight:900;letter-spacing:1.7px;margin-bottom:5px}
+.gn-community-intro h3,.gn-chat-intro h3{font-size:clamp(18px,3vw,23px);line-height:1.2;letter-spacing:-.6px;margin:0 0 5px}
+.gn-community-intro p,.gn-chat-intro p{font-size:12px;color:var(--mute);margin:0;line-height:1.5}
+.gn-community-mark{width:54px;height:54px;border-radius:17px;display:grid;place-items:center;flex:none;color:#fff;font-weight:1000;font-size:25px;background:linear-gradient(145deg,#ff496f,#c20c65 65%,#7040cf);box-shadow:0 8px 18px rgba(211,22,91,.22)}
+#sec-community .gn-community-grid{grid-template-columns:minmax(0,1fr) 270px;gap:16px}
+.gn-feed-label{display:flex;align-items:center;justify-content:space-between;margin:21px 3px 10px;color:var(--ink)}
+.gn-feed-label b{font-size:16px;letter-spacing:-.3px}
+.gn-feed-label span{font-size:11px;color:var(--mute);background:#efedf7;border-radius:30px;padding:6px 10px}
+.gn-forum-side{position:static!important;display:grid;gap:12px}
+.gn-side-card{padding:17px!important;border-radius:20px!important}
+.gn-side-card h3{font-size:15px;margin:2px 0 12px}
+.gn-topic{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.gn-topic>i{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:#f3edf9;color:#9c2874;font-style:normal;font-size:16px;font-weight:900}
+.gn-topic b{display:block;font-size:11px;color:var(--ink)}
+.gn-topic small{display:block;font-size:9px;color:var(--mute);margin-top:2px}
+.gn-side-copy{font-size:11px;line-height:1.65;color:var(--mute)}
+#sec-community #feed{gap:13px}
+#sec-community .composer-card,#sec-community .post{border-radius:20px!important;box-shadow:0 10px 30px rgba(45,34,87,.07)!important}
+#sec-community .post-h{padding:16px 17px 8px}
+#sec-community .post-body{font-size:14px}
+#sec-chat .gn-chat-intro{margin-bottom:14px}
+.gn-online-pill{display:flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);padding:8px 12px;border-radius:30px;color:#5b5870;font-size:11px;font-weight:800;white-space:nowrap}
+#sec-chat .gn-chat-page{height:min(680px,calc(100dvh - 310px));min-height:390px;border-radius:22px!important}
+#sec-chat .chat-h{min-height:68px}
+.gn-chat-room-tag{margin-left:auto;font-size:9px;font-weight:900;letter-spacing:.8px;color:#9b4c77;background:#fff0f5;padding:7px 9px;border-radius:30px}
+#sec-chat .msgs{padding:18px;gap:2px}
+#sec-chat .chat-in{padding:12px 14px}
+#sec-chat .chat-in .fld{min-height:44px}
+body.movie-page-active{padding-bottom:0!important}
+body.movie-page-active #tabs{display:none!important}
+body.movie-page-active #sec-chat{display:none!important}
+@media(max-width:760px){
+ body{padding-bottom:calc(70px + env(safe-area-inset-bottom) + 18px)}
+ #tabs.tabs{width:calc(100% - 20px)!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;border-radius:18px!important}
+ #tabs.tabs button{min-height:50px!important;font-size:9px!important}
+ #tabs.tabs button .nav-ico{font-size:18px!important}
+ #sec-community .gn-community-grid{grid-template-columns:minmax(0,1fr)!important}
+ .gn-forum-side{grid-template-columns:1fr!important}
+ .gn-community-intro,#sec-chat .gn-chat-intro{padding:16px!important;border-radius:18px!important}
+ #sec-chat .gn-chat-page{height:calc(100dvh - 280px);min-height:360px}
+ .gn-chat-room-tag{display:none}
+}
+@media(min-width:761px){
+ #tabs.tabs{bottom:18px!important}
 }
 </style>
 
+<style id="gunios-no-inline-movie-player">
+#sec-movies #mvDetail #player,
+#sec-movies #mvDetail .player{display:none!important}
+</style>
+
+<style id="gunios-profile-home-announcements-v5">
+.gn-home-logo{border:0;background:none;padding:0;color:inherit;cursor:pointer;text-align:left}
+.acct{position:relative}
+.acct-trigger{display:flex;align-items:center;gap:8px;max-width:220px;padding:6px 9px 6px 6px;border:1px solid rgba(100,92,150,.16);border-radius:999px;background:rgba(255,255,255,.94);color:var(--ink);text-align:left}
+.acct-avatar{width:34px;height:34px;display:grid;place-items:center;flex:none;border-radius:50%;color:#fff;font-weight:900;background:linear-gradient(145deg,#a64be6,#e92b78)}
+.acct-trigger-copy{display:grid;min-width:0;gap:2px}
+.acct-trigger-copy .email{max-width:115px;font-size:11px;font-weight:800;color:var(--ink)}
+.acct-trigger-copy .tier{justify-self:start;font-size:9px;padding:2px 7px}
+.acct-chevron{color:var(--mute);font-size:14px}
+.acct-menu{position:absolute;right:0;top:calc(100% + 9px);z-index:1200;width:min(280px,calc(100vw - 28px));display:grid;gap:8px;padding:16px;border:1px solid rgba(100,92,150,.16);border-radius:18px;background:rgba(255,255,255,.98);box-shadow:0 16px 44px rgba(40,30,90,.18);backdrop-filter:blur(18px)}
+.acct-menu strong{font-size:14px;overflow-wrap:anywhere}
+.acct-full-email{font-size:12px;color:var(--mute);overflow-wrap:anywhere}
+.acct-full-tier{font-size:11px;color:#7a4774;background:#fff0f5;border-radius:9px;padding:7px 9px}
+.acct-menu .btn{width:100%}
+
+.gn-home-logo:focus-visible{outline:3px solid rgba(237,35,69,.3);outline-offset:5px;border-radius:12px}
+#profilePage.hidden{display:none!important}
+.sec.gn-tab-hidden{display:none!important}
+.gn-announcements{margin:18px 0 22px;padding:20px;border:1px solid rgba(255,255,255,.96);border-radius:24px;background:rgba(255,255,255,.9);box-shadow:var(--shadow);backdrop-filter:blur(14px)}
+.gn-ann-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.gn-ann-head h2{font-size:20px;line-height:1.25;letter-spacing:-.5px}
+.gn-ann-head p{font-size:12px;color:var(--mute);margin-top:4px}
+.gn-ann-bell{width:44px;height:44px;display:grid;place-items:center;flex:none;border-radius:15px;background:#fff0f4;color:#e52b59;font-size:23px}
+.gn-ann-composer{display:grid;gap:9px;padding:14px;margin-bottom:14px;border:1px dashed rgba(213,28,88,.28);border-radius:17px;background:#fff9fb}
+.gn-ann-composer>strong{font-size:13px}
+.gn-ann-composer .fld{width:100%;min-width:0}
+.gn-ann-file{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:12px;font-weight:700;color:#5e5872}
+.gn-ann-file input{max-width:100%;font-size:12px}
+.gn-ann-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.gn-ann-list{display:grid;gap:12px}
+.gn-ann-card{padding:15px;border:1px solid #eeebf4;border-radius:18px;background:#fff;min-width:0}
+.gn-ann-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.gn-ann-card h3{font-size:15px;line-height:1.4;overflow-wrap:anywhere}
+.gn-ann-card time{font-size:10px;color:var(--mute);white-space:nowrap}
+.gn-ann-body{margin-top:8px;font-size:13px;line-height:1.65;color:#4d5273;white-space:pre-wrap;overflow-wrap:anywhere}
+.gn-ann-media{display:block;width:100%;max-height:460px;object-fit:contain;margin-top:12px;border-radius:13px;background:#f4f2f8}
+.gn-ann-delete{margin-top:12px}
+@media(max-width:760px){
+ .bar{min-height:70px;gap:8px;align-items:center}
+ .logo{font-size:22px;gap:8px;flex:none}
+ .brand-mark{width:40px;height:40px;border-radius:13px}
+ .right{gap:6px;min-width:0;justify-content:flex-end;flex-wrap:wrap}
+ .right>.btn{padding:8px 10px;font-size:11px;white-space:nowrap}
+ .acct{max-width:150px;gap:5px;flex-wrap:nowrap;justify-content:flex-end}
+ .acct-trigger{max-width:145px;padding:4px 7px 4px 4px;gap:6px}
+ .acct-avatar{width:30px;height:30px}
+ .acct-trigger-copy .email{max-width:75px;font-size:10px}
+ .email{max-width:90px;font-size:10px}
+ .tier{font-size:9px;padding:4px 7px}
+ .right .link{font-size:11px}
+ .hero-top{gap:4px}
+ .hero-art{width:104px;height:118px}
+ .hero-tile{width:86px;height:86px;border-radius:23px}
+ .hero-tile svg{width:55px;height:55px}
+ .hero-orbit{width:120px;height:45px}
+ .orbit-two{width:130px;height:50px}
+ .gn-announcements{padding:15px;border-radius:19px}
+ .gn-ann-card-top{display:grid;gap:3px}
+ .gn-ann-card time{white-space:normal}
+}
+</style>
 </head>
 
 <body>
 
 <header>
 <div class="wrap bar">
-  <div class="logo" aria-label="GuniOS">
+  <button class="logo gn-home-logo" type="button" aria-label="Về trang chủ GuniOS" onclick="activateProfile()">
     <span class="brand-mark" aria-hidden="true">
       <svg viewBox="0 0 48 48" role="presentation">
         <path d="M12 34 24 11l12 23M17 25h14M9 31h30" fill="none" stroke="white" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
     </span>
     <span>Guni<b>OS</b></span>
-  </div>
+  </button>
 
   <div class="right">
-    <div class="language-switch" role="group" aria-label="Chọn ngôn ngữ">
-      <button type="button" class="language-option active" data-language="vi" aria-pressed="true">VI</button>
-      <button type="button" class="language-option" data-language="en" aria-pressed="false">EN</button>
-    </div>
     <button id="btnUp" class="btn red" onclick="openUpgrade('pro')">♛ Nâng cấp Pro</button>
     <button id="btnAdmin" class="btn purple hidden" onclick="openAdmin()">⚙ Quản trị</button>
     <div id="acct" class="acct hidden">
-      <span id="email" class="email"></span>
-      <span id="tier" class="tier">Free</span>
-      <button class="link" id="btnOut">Đăng xuất</button>
+      <button id="acctToggle" class="acct-trigger" type="button" aria-expanded="false" aria-controls="acctMenu">
+        <span id="acctAvatar" class="acct-avatar">G</span>
+        <span class="acct-trigger-copy"><b id="email" class="email"></b><small id="tier" class="tier">Free</small></span>
+        <span class="acct-chevron" aria-hidden="true">⌄</span>
+      </button>
+      <div id="acctMenu" class="acct-menu hidden">
+        <strong id="acctFullName">Tài khoản GuniOS</strong>
+        <span id="acctFullEmail" class="acct-full-email"></span>
+        <span id="acctFullTier" class="acct-full-tier">Thành viên Free</span>
+        <button class="btn red" id="btnOut" type="button">Đăng xuất</button>
+      </div>
     </div>
     <button id="btnLogin" class="btn" onclick="openAuth()">Đăng nhập</button>
   </div>
@@ -1030,6 +1029,7 @@ body.watch-page-active #watchPage{display:block!important;min-height:100vh;paddi
 <div class="wrap">
 
 <div id="home">
+<div id="profilePage">
 <!-- PROFILE -->
 <section class="hero">
   <div class="hero-top">
@@ -1083,45 +1083,47 @@ body.watch-page-active #watchPage{display:block!important;min-height:100vh;paddi
     </div>
     <span class="telegram-join">Tham gia →</span>
   </a>
-</section>
 
-<nav class="tabs" id="tabs" aria-label="Chuyên mục">
-  <button data-tab="apps" class="on">Ứng dụng</button>
-  <button data-tab="movies">Phim</button>
-  <button data-tab="community">Cộng đồng</button>
-  <button data-tab="chat">Chat</button>
+  <section class="gn-announcements" aria-labelledby="gnAnnouncementsTitle">
+    <div class="gn-ann-head"><div><span class="gn-kicker">GUNIOS UPDATES</span><h2 id="gnAnnouncementsTitle">Thông báo từ Admin</h2><p>Tin tức, cập nhật và hướng dẫn mới nhất từ GuniOS.</p></div><span class="gn-ann-bell" aria-hidden="true">✦</span></div>
+    <div id="gnAnnouncementComposer" class="gn-ann-composer hidden">
+      <strong>Đăng thông báo mới · Admin</strong>
+      <input id="gnAnnTitle" class="fld" maxlength="140" placeholder="Tiêu đề thông báo">
+      <textarea id="gnAnnBody" class="fld" maxlength="5000" placeholder="Nội dung bài viết / thông báo..."></textarea>
+      <label class="gn-ann-file">Ảnh hoặc video <input id="gnAnnFile" type="file" accept="image/*,video/mp4,video/webm,video/quicktime"></label>
+      <div class="gn-ann-actions"><span id="gnAnnMsg" class="note" role="status"></span><button id="gnAnnPublish" class="btn red" type="button">Đăng thông báo</button></div>
+    </div>
+    <div id="gnAnnouncementsList" class="gn-ann-list"><div class="status">Đang tải thông báo...</div></div>
+  </section>
+</section>
+</div><!-- /profilePage -->
+
+<nav class="tabs" id="tabs" aria-label="Điều hướng chính">
+  <button data-tab="apps" class="on" aria-label="Ứng dụng"><span class="nav-ico">▦</span><span>Ứng dụng</span></button>
+  <button data-tab="movies" aria-label="Phim"><span class="nav-ico">▻</span><span>Phim</span></button>
+  <button data-tab="community" aria-label="Cộng đồng"><span class="nav-ico">◎</span><span>Cộng đồng</span></button>
+  <button data-tab="chat" aria-label="Chat"><span class="nav-ico">✉</span><span>Chat</span></button>
 </nav>
 
 <!-- APPS -->
-<section id="sec-apps" class="sec">
+<section id="sec-apps" class="sec gn-tab-hidden">
   <div class="head"><h2>Ứng dụng</h2><div style="display:flex;gap:8px;align-items:center"><button id="btnAddApp" class="btn red sm hidden">＋ Thêm IPA</button><span id="count"></span></div></div>
   <div id="status" class="status">Đang tải danh sách...</div>
   <div id="list"></div>
 </section>
 
 <!-- MOVIES -->
-<section id="sec-movies" class="sec">
+<section id="sec-movies" class="sec gn-tab-hidden">
   <div class="head"><h2>Phim</h2><span id="mvCount"></span></div>
 
   <div id="mvDetail" class="theater hidden">
-    <div id="mvDetailBanner" class="mv-detail-banner">
-      <div class="mv-detail-banner-shade"></div>
-      <div class="mv-detail-banner-copy">
-        <span class="mv-detail-kicker">GUNIOS MOVIES</span>
-        <h3 id="mvTitle"></h3>
-        <p id="mvBannerDescription"></p>
-      </div>
-    </div>
+    <div id="mvDetailBanner" class="mv-detail-banner"></div>
     <div class="th-body">
-      <div class="th-top"><div><span class="mv-section-kicker">THÔNG TIN PHIM</span><h3 id="mvDetailHeading"></h3></div><button class="btn sm" id="mvBack">← Danh sách phim</button></div>
+      <div class="th-top"><h3 id="mvTitle"></h3><button class="btn sm" id="mvBack">← Danh sách phim</button></div>
       <div id="mvMeta" class="th-meta"></div>
-      <div class="episode-section-head"><div><h4>Danh sách tập</h4><p>Chọn tập để mở trang xem riêng</p></div><span id="mvEpisodeCount"></span></div>
       <div id="eps" class="eps"></div>
       <p id="mvDesc" class="th-desc"></p>
-      <div id="mvAdmin" class="mv-admin-panel hidden">
-        <div><strong>Quản lý nội dung phim</strong><small>Chỉ tài khoản Admin mới nhìn thấy khu vực này.</small></div>
-        <button id="mvDel" class="btn danger sm" type="button">Xóa toàn bộ phim</button>
-      </div>
+      <div id="mvAdmin" class="hidden"><button id="mvDel" class="btn sm">Xóa phim này</button></div>
     </div>
   </div>
 
@@ -1140,38 +1142,52 @@ body.watch-page-active #watchPage{display:block!important;min-height:100vh;paddi
 </section>
 
 <!-- COMMUNITY -->
-<section id="sec-community" class="sec">
-  <div class="head"><h2>Cộng đồng</h2></div>
+<section id="sec-community" class="sec gn-tab-hidden" aria-labelledby="communityTitle">
+  <div class="head"><h2 id="communityTitle">Cộng đồng</h2><span>GuniOS Social</span></div>
   <div id="cmMe" class="me"></div>
 
-  <div class="cm-grid">
+  <div class="cm-grid gn-community-grid">
     <div class="cm-main">
+      <div class="gn-community-intro">
+        <div><span class="gn-kicker">GUNIOS COMMUNITY</span><h3>Chia sẻ. Kết nối. Cùng phát triển.</h3><p>Nơi thành viên trao đổi kinh nghiệm, giới thiệu dự án và thảo luận về iOS.</p></div>
+        <div class="gn-community-mark">G</div>
+      </div>
       <div id="composer" class="card"></div>
+      <div class="gn-feed-label"><b>Bảng tin cộng đồng</b><span>Mới nhất</span></div>
       <div id="feed"></div>
       <div style="text-align:center;margin-top:16px"><button id="feedMore" class="btn hidden">Xem thêm</button></div>
     </div>
 
-
+    <aside class="cm-side gn-forum-side">
+      <div class="card gn-side-card">
+        <span class="gn-kicker">KHÁM PHÁ</span><h3>Chủ đề thảo luận</h3>
+        <div class="gn-topic"><i>⌘</i><span><b>iOS Development</b><small>Phát triển ứng dụng & tweak</small></span></div>
+        <div class="gn-topic"><i>◇</i><span><b>Jailbreak & Rootless</b><small>Chia sẻ kỹ thuật và kinh nghiệm</small></span></div>
+        <div class="gn-topic"><i>▦</i><span><b>IPA & Công cụ</b><small>Ứng dụng, tiện ích và hướng dẫn</small></span></div>
+        <div class="gn-topic"><i>✦</i><span><b>Showcase dự án</b><small>Giới thiệu sản phẩm của thành viên</small></span></div>
+      </div>
+      <div class="card gn-side-card">
+        <span class="gn-kicker">GUNI COMMUNITY</span><h3>Văn hóa cộng đồng</h3>
+        <p class="gn-side-copy">Tôn trọng thành viên, chia sẻ nội dung có ích và không đăng tải liên kết độc hại hoặc nội dung vi phạm.</p>
+      </div>
+    </aside>
   </div>
 </section>
 
-<section id="sec-chat" class="sec">
-  <div class="head">
-    <div><h2>Chat cộng đồng</h2><p class="section-subtitle">Trò chuyện trực tiếp với thành viên GuniOS</p></div>
-    <span class="chat-live-label"><i class="dot"></i> Trực tuyến</span>
-  </div>
-  <div class="chat-page-card">
-    <div class="chat">
-      <div class="chat-h">
-        <div class="ch-ic">#</div>
-        <div class="chat-heading-copy"><b>Phòng chat chung</b><small><i class="dot"></i><span id="onl">Đang kết nối</span></small></div>
-        <span class="chat-room-tag">GUNIOS COMMUNITY</span>
-      </div>
-      <div id="msgs" class="msgs"></div>
-      <div class="chat-in">
-        <input id="chatIn" class="fld" maxlength="500" placeholder="Viết tin nhắn..." autocomplete="off">
-        <button id="chatSend" class="send" aria-label="Gửi"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4 21 12 3.4 3.6l-.1 6.5L15 12 3.3 13.9z"/></svg></button>
-      </div>
+<!-- CHAT: separated from community, existing realtime chat IDs and handlers preserved -->
+<section id="sec-chat" class="sec gn-tab-hidden" aria-labelledby="chatTitle">
+  <div class="head"><h2 id="chatTitle">Chat cộng đồng</h2><span>Trao đổi trực tiếp</span></div>
+  <div class="gn-chat-intro"><div><span class="gn-kicker">GUNIOS MESSENGER</span><h3>Kết nối cùng thành viên</h3><p>Trò chuyện nhanh trong phòng chat chung của GuniOS.</p></div><div class="gn-online-pill"><i class="dot"></i><span id="onl">Trực tiếp</span></div></div>
+  <div class="chat gn-chat-page">
+    <div class="chat-h">
+      <div class="ch-ic">#</div>
+      <div><b>Phòng chat chung</b><small><i class="dot"></i> Thành viên GuniOS</small></div>
+      <span class="gn-chat-room-tag">PHÒNG CÔNG KHAI</span>
+    </div>
+    <div id="msgs" class="msgs" aria-live="polite"></div>
+    <div class="chat-in">
+      <input id="chatIn" class="fld" maxlength="500" placeholder="Nhắn tin cho mọi người..." autocomplete="off">
+      <button id="chatSend" class="send" aria-label="Gửi"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4 21 12 3.4 3.6l-.1 6.5L15 12 3.3 13.9z"/></svg></button>
     </div>
   </div>
 </section>
@@ -1230,10 +1246,9 @@ body.watch-page-active #watchPage{display:block!important;min-height:100vh;paddi
 
 </div>
 
-
 <main id="watchPage" class="watch-page hidden" aria-live="polite">
   <div class="watch-topbar">
-    <a class="watch-brand" href="./" aria-label="Về GuniOS">Guni<span>OS</span></a>
+    <a class="watch-brand" href="./" aria-label="Quay về GuniOS">Guni<span>OS</span></a>
     <a class="btn sm" href="./">← Quay lại GuniOS</a>
   </div>
   <div class="watch-layout">
@@ -1248,8 +1263,8 @@ body.watch-page-active #watchPage{display:block!important;min-height:100vh;paddi
       <div id="watchState" class="watch-state"></div>
     </section>
     <aside class="watch-ad-column" aria-label="Khu vực quảng cáo">
-      <div class="watch-ad"><span>QUẢNG CÁO</span><div>Vị trí quảng cáo</div></div>
-      <div class="watch-ad watch-ad-secondary"><span>QUẢNG CÁO</span><div>Vị trí quảng cáo</div></div>
+      <div class="watch-ad"><span>QUẢNG CÁO</span><div id="watchAdTop">Vị trí quảng cáo</div></div>
+      <div class="watch-ad watch-ad-secondary"><span>QUẢNG CÁO</span><div id="watchAdBottom">Vị trí quảng cáo</div></div>
     </aside>
   </div>
 </main>
@@ -1272,7 +1287,7 @@ body.watch-page-active #watchPage{display:block!important;min-height:100vh;paddi
 <div id="authModal" class="ov">
 <div class="modal">
 <h3 id="authTitle">Đăng nhập</h3>
-<input id="inName" type="text" placeholder="Tên hiển thị / nickname (2–30 ký tự)" autocomplete="nickname" maxlength="30" class="hidden">
+<input id="inName" class="hidden" type="text" placeholder="Tên hiển thị trên GuniOS (2–30 ký tự)" maxlength="30" autocomplete="nickname">
 <input id="inEmail" type="email" placeholder="Email" autocomplete="email">
 <input id="inPass" type="password" placeholder="Mật khẩu (ít nhất 6 ký tự)" autocomplete="current-password">
 <div id="authMsg" class="msg"></div>
@@ -1399,7 +1414,7 @@ let ratings={},names={};
 let lastUid=null;
 
 const fmt=n=>Number(n||0).toLocaleString('vi-VN');
-const fmtTime=s=>new Date(s).toLocaleString(document.documentElement.lang==='en'?'en-US':'vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'});
+const fmtTime=s=>new Date(s).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'});
 const starsText=n=>'★'.repeat(n)+'☆'.repeat(5-n);
 const isURL=v=>{try{return /^https?:$/.test(new URL(v).protocol)}catch{return false}};
 
@@ -1461,16 +1476,26 @@ if(plans)scrollTo(0,0);
 window.addEventListener('hashchange',route);
 
 const SECS=['apps','movies','community','chat'];
-document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{
-const s=$('sec-'+b.dataset.tab);
-if(s)s.scrollIntoView({behavior:'smooth',block:'start'});
-});
-function spy(){
-let cur='apps';
-SECS.forEach(k=>{if($('sec-'+k).getBoundingClientRect().top<=140)cur=k});
-document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===cur));
+let activeSection=null;
+function activateProfile(opts={}){
+  activeSection=null;
+  $('profilePage').classList.remove('hidden');
+  SECS.forEach(k=>{const section=$('sec-'+k);if(section)section.classList.add('gn-tab-hidden');});
+  document.querySelectorAll('#tabs button').forEach(b=>{b.classList.remove('on');b.setAttribute('aria-current','false');});
+  if(!opts.keepScroll)window.scrollTo({top:0,behavior:opts.instant?'auto':'smooth'});
 }
-addEventListener('scroll',spy,{passive:true});
+function activateSection(key,opts={}){
+  if(!SECS.includes(key))return activateProfile(opts);
+  activeSection=key;
+  $('profilePage').classList.add('hidden');
+  SECS.forEach(k=>{const section=$('sec-'+k);if(section)section.classList.toggle('gn-tab-hidden',k!==key);});
+  document.querySelectorAll('#tabs button').forEach(b=>{const on=b.dataset.tab===key;b.classList.toggle('on',on);b.setAttribute('aria-current',on?'page':'false');});
+  if(key==='chat')openChat();
+  if(!opts.keepScroll)window.scrollTo({top:0,behavior:opts.instant?'auto':'smooth'});
+}
+document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>activateSection(b.dataset.tab)));
+function spy(){ /* Navigation is click-driven; each tab is a separate screen. */ }
+activateProfile({instant:true});
 
 function openUpgrade(){
 if(!user){openAuth();return}
@@ -1500,17 +1525,26 @@ $('acct').classList.toggle('hidden',!on);
 $('btnUp').classList.toggle('hidden',pro);
 $('btnAdmin').classList.toggle('hidden',!adm);
 $('btnAddApp').classList.toggle('hidden',!adm);
+$('gnAnnouncementComposer').classList.toggle('hidden',!adm);
 
 if(on){
-$('email').textContent=user.email||'';
+const displayName=names[user.id]?.name||user.user_metadata?.display_name||user.user_metadata?.name||(user.email||'').split('@')[0]||'Thành viên';
+const tierName=adm?'Admin':(pro?'Pro':'Free');
+$('email').textContent=displayName;
+$('acctAvatar').textContent=(displayName.trim()[0]||'G').toUpperCase();
+$('acctFullName').textContent=displayName;
+$('acctFullEmail').textContent=user.email||'';
+$('acctFullTier').textContent='Thành viên '+tierName;
 const t=$('tier');
-t.textContent=adm?'Admin':(pro?'Pro':'Free');
+t.textContent=tierName;
 t.className='tier'+(pro?' pro':'')+(adm?' admin':'');
+$('acctToggle').setAttribute('aria-expanded',String(!$('acctMenu').classList.contains('hidden')));
 }
 
 renderApps();
 renderCompose();
 renderMe();
+loadAnnouncements();
 }
 
 async function initSession(){
@@ -1533,11 +1567,14 @@ user=s?.user||null;
 setTimeout(async()=>{
 try{
 await fetchProfile();
+if(user?.user_metadata?.display_name||user?.user_metadata?.name){
+try{await applySignupDisplayName(user)}catch(nameError){console.warn('GuniOS display-name initialization:',nameError)}
+}
 refreshUI();
 const activeWatchId=new URLSearchParams(location.search).get('watch');
 if(activeWatchId){
- if(user)await initWatchPage(activeWatchId);
- return;
+if(user)await initWatchPage(activeWatchId);
+return;
 }
 const uid=user?.id||null;
 if(uid!==lastUid){
@@ -1579,6 +1616,19 @@ b.append(nm,bt);
 loadNames([user.id]).then(()=>{if(names[user.id]){nm.lastChild.textContent=names[user.id].name}});
 }
 
+async function applySignupDisplayName(authUser,explicitName){
+if(!authUser?.id)return;
+const candidate=String(explicitName||authUser.user_metadata?.display_name||authUser.user_metadata?.name||'').trim().replace(/\s+/g,' ');
+if(!candidate||candidate.length<2||candidate.length>30)return;
+const key='gunios_display_name_initialized_'+authUser.id;
+if(localStorage.getItem(key)==='1')return;
+const {error}=await db.rpc('set_display_name',{p_name:candidate});
+if(error)throw error;
+localStorage.setItem(key,'1');
+delete names[authUser.id];
+await loadNames([authUser.id]);
+}
+
 async function changeName(){
 const v=prompt('Tên hiển thị mới (2–30 ký tự):',names[user.id]?.name||'');
 if(v==null)return;
@@ -1593,7 +1643,9 @@ toast('Đã đổi tên hiển thị.');
 /* ---------- AUTH ---------- */
 function syncAuth(){
 $('btnAuth').textContent=regMode?'Đăng ký':'Đăng nhập';
-$('authTitle').textContent=regMode?'Tạo tài khoản':'Đăng nhập';
+$('authTitle').textContent=regMode?'Tạo tài khoản GuniOS':'Đăng nhập';
+$('inName').classList.toggle('hidden',!regMode);
+$('inName').required=!!regMode;
 $('agree').classList.toggle('hidden',!regMode);
 $('authSw').textContent=regMode?'Đã có tài khoản? Đăng nhập':'Chưa có tài khoản? Đăng ký';
 }
@@ -1601,6 +1653,7 @@ $('authSw').textContent=regMode?'Đã có tài khoản? Đăng nhập':'Chưa c�
 function openAuth(){
 regMode=false;
 syncAuth();
+$('inName').value='';
 $('inEmail').value=$('inPass').value='';
 $('authMsg').textContent='';
 openModal('authModal');
@@ -1611,24 +1664,33 @@ $('authSw').onclick=()=>{regMode=!regMode;syncAuth();$('authMsg').textContent=''
 $('btnAuth').onclick=async()=>{
 const email=$('inEmail').value.trim();
 const pass=$('inPass').value;
+const displayName=$('inName').value.trim().replace(/\s+/g,' ');
 const m=$('authMsg');
 m.className='msg';m.textContent='';
 if(!email||pass.length<6){m.textContent='Nhập email hợp lệ và mật khẩu ít nhất 6 ký tự.';return;}
+if(regMode&&!/^[\p{L}\p{N}_ .-]{2,30}$/u.test(displayName)){
+m.textContent='Tên hiển thị phải có 2–30 ký tự; chỉ dùng chữ, số, dấu cách, dấu chấm, gạch ngang hoặc gạch dưới.';
+return;
+}
 const b=$('btnAuth');b.disabled=true;b.textContent='Đang xử lý...';
 try{
 if(regMode){
-const displayName=$('inName').value.trim();
-if(displayName.length<2||displayName.length>30){m.textContent='Tên hiển thị phải từ 2 đến 30 ký tự.';return;}
-const {data,error}=await db.auth.signUp({email,password:pass,options:{data:{display_name:displayName,name:displayName}}});
+const {data,error}=await db.auth.signUp({
+email,password:pass,
+options:{data:{display_name:displayName,name:displayName}}
+});
 if(error)throw error;
-// Store nickname in auth metadata, then synchronize profile through the existing RPC when a session exists.
 if(data?.session){
-const {error:profileError}=await db.rpc('set_display_name',{p_name:displayName});
-if(profileError)throw profileError;
+user=data.session.user;
+await applySignupDisplayName(user,displayName);
 await fetchProfile();
-closeModal('authModal');toast('Đăng ký và đăng nhập thành công.');
+refreshUI();
+closeModal('authModal');
+toast('Đăng ký và tạo tên hiển thị thành công.');
+}else{
+m.textContent='Đăng ký thành công. Hãy xác nhận email; tên hiển thị đã được lưu cùng thông tin đăng ký.';
+m.className='msg ok';
 }
-else{m.textContent='Đăng ký thành công. Hãy kiểm tra email để xác nhận trước khi đăng nhập.';m.className='msg ok';}
 }else{
 const {data,error}=await db.auth.signInWithPassword({email,password:pass});
 if(error)throw error;
@@ -1644,6 +1706,13 @@ m.className='msg err';
 };
 $('inPass').addEventListener('keydown',e=>{if(e.key==='Enter')$('btnAuth').click()});
 
+$('acctToggle').onclick=()=>{
+  const menu=$('acctMenu'),open=menu.classList.toggle('hidden')===false;
+  $('acctToggle').setAttribute('aria-expanded',String(open));
+};
+document.addEventListener('click',e=>{
+  if(!$('acct').contains(e.target)){ $('acctMenu').classList.add('hidden');$('acctToggle').setAttribute('aria-expanded','false'); }
+});
 $('btnOut').onclick=async()=>{
 await db.auth.signOut();
 go('apps');
@@ -2140,7 +2209,7 @@ const ta=document.createElement('textarea');
 ta.className='fld';
 ta.maxLength=2000;
 ta.rows=2;
-ta.placeholder='Chia sẻ điều bạn đang làm, câu hỏi hoặc mẹo hữu ích…';ta.setAttribute('aria-label','Nội dung bài viết');
+ta.placeholder='Bạn đang nghĩ gì?';
 top.append(ta);
 const pv=document.createElement('img');
 pv.className='preview hidden';
@@ -2167,7 +2236,7 @@ pv.classList.remove('hidden');
 clr.classList.remove('hidden');
 }catch(e){toast(e.message,'err');file.value=''}
 };
-const send=el('button','btn red','Đăng bài  →');
+const send=el('button','btn red','Đăng bài');
 send.onclick=async()=>{
 const text=ta.value.trim();
 if(!text&&!postImg){toast('Nhập nội dung hoặc chọn ảnh.','err');return}
@@ -2406,67 +2475,16 @@ function posterEl(mv){
  if(mv.poster&&isURL(mv.poster)){const i=new Image();i.alt=mv.title||'Poster phim';i.loading='lazy';i.decoding='async';i.src=mv.poster;i.onerror=()=>{i.remove();p.textContent=(mv.title||'?')[0].toUpperCase()};p.append(i)}else p.textContent=(mv.title||'?')[0].toUpperCase();return p;
 }
 function movieCard(mv){
- const c=el('article','mcard movie-card-v2');
- c.append(posterEl(mv));
- if(mv.pro_only)c.append(el('span','badge pro','PRO'));
- const n=(epsBy[mv.id]||[]).length;
- const info=el('div','mi');
- info.append(el('h4','',mv.title||'Phim'),el('small','',[mv.year,n?n+' tập':null,mv.genre].filter(Boolean).join(' · ')));
- c.append(info);
- const actions=el('div','movie-card-actions');
- const open=el('button','movie-open-btn','Xem chi tiết');
- open.type='button';open.onclick=e=>{e.stopPropagation();showMovie(mv)};
- actions.append(open);
- if(isAdmin()){
-   const del=el('button','movie-card-delete','Xóa phim');
-   del.type='button';del.title='Xóa phim này khỏi GuniOS';
-   del.onclick=e=>{e.stopPropagation();deleteMovieById(mv.id,mv.title)};
-   actions.append(del);
- }
- c.append(actions);
- c.setAttribute('aria-label','Phim '+(mv.title||''));
- c.onclick=()=>showMovie(mv);
- return c;
+ const c=el('div','mcard');c.append(posterEl(mv));if(mv.pro_only)c.append(el('span','badge pro','PRO'));
+ const n=(epsBy[mv.id]||[]).length,info=el('div','mi');info.append(el('h4','',mv.title||'Phim'),el('small','',[mv.year,n?n+' tập':null,mv.genre].filter(Boolean).join(' · ')));c.append(info);
+ c.setAttribute('role','button');c.setAttribute('tabindex','0');c.setAttribute('aria-label','Xem chi tiết '+mv.title);c.onclick=()=>showMovie(mv);c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showMovie(mv)}};return c;
 }
 function rail(title,list){if(!list.length)return null;const sec=el('div','rail-sec'),hd=el('div','rail-h');hd.append(el('h3','',title),el('span','note',list.length+' phim'));const r=el('div','rail');list.forEach(m=>r.append(movieCard(m)));sec.append(hd,r);return sec;}
 function renderHero(){
- const box=$('mvHero');
- box.innerHTML='';
- const mv=movies.find(m=>m.poster&&isURL(m.poster))||movies[0];
- if(!mv){box.classList.add('hidden');return}
- box.classList.remove('hidden');
- box.classList.add('mv-hero-v2');
- const bg=el('div','mv-hero-v2-bg');
- bg.style.background=gradFor(mv.title);
- if(mv.poster&&isURL(mv.poster)){
-   const safe=mv.poster.replace(/["\\]/g,'');
-   bg.style.backgroundImage='linear-gradient(90deg,rgba(12,11,30,.94),rgba(12,11,30,.52) 58%,rgba(12,11,30,.18)),url("'+safe+'")';
-   bg.style.backgroundSize='cover';
-   bg.style.backgroundPosition='center 32%';
-   const probe=new Image();
-   probe.onerror=()=>{bg.style.backgroundImage='linear-gradient(120deg,#17152e,#3c204c 58%,#b51c53)'};
-   probe.src=mv.poster;
- }
- box.append(bg);
- const copy=el('div','mv-hero-v2-copy');
- const tags=el('div','tags');
- tags.append(el('span','tag hot','ĐỀ XUẤT'));
- if(mv.genre)tags.append(el('span','tag',mv.genre));
- if(mv.year)tags.append(el('span','tag',String(mv.year)));
- if(mv.pro_only)tags.append(el('span','tag','PRO'));
- copy.append(tags,el('h3','',mv.title||'Phim nổi bật'));
- if(mv.description)copy.append(el('p','',mv.description));
- const actions=el('div','mv-cta');
- const view=el('button','btn play','▶  Xem chi tiết');
- view.type='button';view.onclick=()=>showMovie(mv);
- actions.append(view);
- if(isAdmin()){
-   const del=el('button','btn ghost','Xóa phim');
-   del.type='button';del.onclick=()=>deleteMovieById(mv.id,mv.title);
-   actions.append(del);
- }
- copy.append(actions);
- box.append(copy);
+ const box=$('mvHero');box.innerHTML='';const mv=movies.find(m=>m.poster&&isURL(m.poster))||movies[0];if(!mv){box.classList.add('hidden');return}box.classList.remove('hidden');
+ const bg=el('div','bg');if(mv.poster&&isURL(mv.poster))bg.style.backgroundImage='url("'+mv.poster.replace(/"/g,'%22')+'")';else bg.style.background=gradFor(mv.title);box.append(bg);
+ const pic=el('div','pic');pic.append(posterEl(mv));box.append(pic);const inn=el('div','in'),tags=el('div','tags');tags.append(el('span','tag hot','ĐỀ XUẤT'));if(mv.genre)tags.append(el('span','tag',mv.genre));if(mv.year)tags.append(el('span','tag',String(mv.year)));if(mv.pro_only)tags.append(el('span','tag','PRO'));inn.append(tags,el('h3','',mv.title));if(mv.description)inn.append(el('p','',mv.description));
+ const cta=el('div','mv-cta'),pl=el('button','btn play','▶  Xem ngay'),dt=el('button','btn ghost','Chi tiết');pl.onclick=()=>showMovie(mv,true);dt.onclick=()=>showMovie(mv);cta.append(pl,dt);inn.append(cta);box.append(inn);
 }
 function renderMovies(){
  const st=$('mvStatus'),rows=$('mvRows');rows.innerHTML='';$('mvMore').classList.add('hidden');$('mvCount').textContent=movies.length+' phim';
@@ -2483,49 +2501,38 @@ function showMovie(mv){
  const sec=$('sec-movies');
  sec.classList.add('movie-detail-mode');
  $('mvDetail').classList.remove('hidden');
-
- const title=mv.title||'Phim';
- $('mvTitle').textContent=title;
- $('mvDetailHeading').textContent=title;
- $('mvBannerDescription').textContent=mv.description||'Chọn một tập phim bên dưới để bắt đầu xem.';
+ $('mvTitle').textContent=mv.title||'Phim';
  const banner=$('mvDetailBanner');
- banner.style.backgroundImage='';
- banner.style.backgroundColor='#17152e';
- if(mv.poster&&isURL(mv.poster)){
-   const safe=mv.poster.replace(/["\\]/g,'');
-   banner.style.backgroundImage='linear-gradient(90deg,rgba(12,11,30,.92),rgba(12,11,30,.4)),url("'+safe+'")';
- }
+ banner.innerHTML='';
+ banner.style.backgroundImage=mv.poster&&isURL(mv.poster)
+   ?'linear-gradient(90deg,rgba(15,14,34,.94),rgba(15,14,34,.38)),url("'+mv.poster.replace(/["\\\\]/g,'')+'")'
+   :'linear-gradient(120deg,#211b42,#a31d52)';
+ const bannerLabel=el('div','mv-detail-banner-copy');
+ bannerLabel.append(el('span','mv-detail-eyebrow','GUNIOS MOVIES'),el('strong','',mv.title||'Phim'),el('span','',mv.description||'Chọn một tập bên dưới để bắt đầu xem.'));
+ banner.append(bannerLabel);
  const meta=$('mvMeta');
  meta.innerHTML='';
  const list=epsBy[mv.id]||[];
  [mv.year,mv.genre,list.length?list.length+' tập':null].filter(Boolean).forEach(x=>meta.append(el('span','pill',String(x))));
  meta.append(el('span','pill'+(mv.pro_only?' prop':''),mv.pro_only?'Chỉ gói Pro':'Miễn phí'));
- $('mvEpisodeCount').textContent=list.length+' tập';
  $('mvDesc').textContent=mv.description||'';
  $('mvDesc').classList.toggle('hidden',!mv.description);
  $('mvAdmin').classList.toggle('hidden',!isAdmin());
-
  const box=$('eps');
  box.innerHTML='';
+ box.classList.remove('hidden');
  if(!list.length){
-   box.append(el('div','movie-no-episodes','Phim này chưa có tập nào được đăng tải.'));
+   box.append(el('div','status','Phim hiện chưa có tập nào.'));
  }else{
    list.forEach(ep=>{
-     const card=el('article','episode-card-v2');
-     const num=el('span','episode-number-v2',String(ep.ep_number).padStart(2,'0'));
-     const details=el('div','episode-details-v2');
-     details.append(el('strong','',ep.title||('Tập '+ep.ep_number)),el('small','',title+' · Tập '+ep.ep_number));
-     const actions=el('div','episode-actions-v2');
+     const card=el('article','episode-card');
+     const num=el('span','episode-number',String(ep.ep_number).padStart(2,'0'));
+     const info=el('div','episode-info');
+     info.append(el('strong','',ep.title||('Tập '+ep.ep_number)),el('small','',mv.title||'GuniOS Movies'));
      const watch=el('button','btn red sm','▶ Xem tập');
-     watch.type='button';watch.onclick=()=>playEp(ep);
-     actions.append(watch);
-     if(isAdmin()){
-       const del=el('button','episode-delete-btn','Xóa');
-       del.type='button';del.title='Xóa tập phim này';
-       del.onclick=()=>deleteEpisodeById(ep.id,ep.title||('Tập '+ep.ep_number),mv.id);
-       actions.append(del);
-     }
-     card.append(num,details,actions);
+     watch.type='button';
+     watch.onclick=()=>playEp(ep);
+     card.append(num,info,watch);
      box.append(card);
    });
  }
@@ -2538,57 +2545,34 @@ $('mvBack').onclick=()=>{
  curMovie=null;
  window.scrollTo({top:0,behavior:'smooth'});
 };
-$('mvDel').onclick=()=>{if(curMovie)deleteMovieById(curMovie.id,curMovie.title)};
-async function deleteMovieById(movieId,movieTitle){
- if(!isAdmin()){toast('Tài khoản hiện tại không có quyền Admin.','err');return}
- if(!movieId||!confirm('Xóa phim "'+(movieTitle||'không tên')+'" và toàn bộ tập đã đăng? Thao tác này không thể hoàn tác.'))return;
- const buttons=[...document.querySelectorAll('#mvDel,.movie-card-delete')];
- buttons.forEach(b=>{b.disabled=true});
+$('mvDel').onclick=async()=>{
+ if(!curMovie||!isAdmin())return;
+ if(!confirm('Xóa phim "'+curMovie.title+'" và toàn bộ tập? Không thể hoàn tác.'))return;
+ const b=$('mvDel');b.disabled=true;b.textContent='Đang xóa…';
  try{
-   const {data,error}=await db.rpc('admin_delete_movie',{p_movie_id:String(movieId)});
+   const {data,error}=await db.rpc('admin_delete_movie',{p_movie_id:String(curMovie.id)});
    if(error)throw error;
    if(data&&data.ok===false)throw new Error(data.message||'Máy chủ không xác nhận xóa phim.');
-   toast('Đã xóa phim và toàn bộ tập liên quan.');
-   if(curMovie&&String(curMovie.id)===String(movieId))$('mvBack').click();
+   toast('Đã xóa phim và các tập liên quan.');
+   $('mvBack').click();
    await loadMovies();
  }catch(e){
-   console.error('GuniOS admin movie deletion:',e);
    toast(errMsg(e),'err');
  }finally{
-   buttons.forEach(b=>{b.disabled=false});
+   b.disabled=false;b.textContent='Xóa phim này';
  }
-}
-async function deleteEpisodeById(episodeId,episodeTitle,movieId){
- if(!isAdmin()){toast('Tài khoản hiện tại không có quyền Admin.','err');return}
- if(!episodeId||!confirm('Xóa "'+(episodeTitle||'tập phim')+'" khỏi phim này?'))return;
- const buttons=[...document.querySelectorAll('.episode-delete-btn')];
- buttons.forEach(b=>{b.disabled=true});
- try{
-   const {data,error}=await db.rpc('admin_delete_episode',{p_episode_id:String(episodeId)});
-   if(error)throw error;
-   if(data&&data.ok===false)throw new Error(data.message||'Máy chủ không xác nhận xóa tập phim.');
-   toast('Đã xóa tập phim.');
-   await loadMovies();
-   const updated=movies.find(m=>String(m.id)===String(movieId));
-   if(updated)showMovie(updated);
- }catch(e){
-   console.error('GuniOS admin episode deletion:',e);
-   toast(errMsg(e),'err');
- }finally{
-   buttons.forEach(b=>{b.disabled=false});
- }
-}
+};
 function playEp(ep){
  if(!ep?.id)return;
  if(!user){toast('Đăng nhập để xem phim.','err');openAuth();return}
  if(curMovie?.pro_only&&!isPro()){openUpgrade();return}
  const target=new URL(location.href);
- target.hash='';
  target.search='';
+ target.hash='';
  target.searchParams.set('watch',String(ep.id));
- window.open(target.toString(),'_blank','noopener,noreferrer');
+ const opened=window.open(target.toString(),'_blank');
+ if(opened)opened.opener=null;
 }
-
 function embedInfo(raw){let u;try{u=new URL(String(raw||'').trim())}catch{return null}if(!/^https?:$/.test(u.protocol))return null;const h=u.hostname.replace(/^www\./,'');if(h==='drive.google.com'||h==='docs.google.com'){const m=u.pathname.match(/\/d\/([\w-]+)/);const id=m?m[1]:u.searchParams.get('id');if(id)return{type:'iframe',src:'https://drive.google.com/file/d/'+id+'/preview',provider:'drive',id}}if(h==='youtu.be'||h==='youtube.com'||h==='m.youtube.com'||h==='youtube-nocookie.com'){let id=null;if(h==='youtu.be')id=u.pathname.slice(1);else if(u.pathname==='/watch')id=u.searchParams.get('v');else{const m=u.pathname.match(/\/(?:embed|shorts)\/([\w-]+)/);if(m)id=m[1]}if(id&&/^[\w-]{6,}$/.test(id))return{type:'iframe',src:'https://www.youtube-nocookie.com/embed/'+id}}if(/\.m3u8(\?|$)/i.test(u.pathname+u.search))return{type:'hls',src:raw};return{type:'video',src:raw}}
 let hlsP=null;function loadHls(){if(window.Hls)return Promise.resolve(window.Hls);if(hlsP)return hlsP;hlsP=new Promise(r=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/hls.js@1';s.onload=()=>r(window.Hls||null);s.onerror=()=>r(null);document.head.append(s)});return hlsP;}
 function buildPlayer(url){
@@ -2615,14 +2599,14 @@ function buildPlayer(url){
  if(info.type==='hls'&&!v.canPlayType('application/vnd.apple.mpegurl')){loadHls().then(H=>{if(H&&H.isSupported()){const hh=new H();hh.loadSource(info.src);hh.attachMedia(v);hh.on(H.Events.ERROR,(e,d)=>{if(d.fatal){hh.destroy();v.dispatchEvent(new Event('error'))}})}else{v.src=info.src}})}else v.src=info.src;sync();
 }
 async function initWatchPage(episodeId){
- const title=$('watchTitle'),meta=$('watchMeta'),desc=$('watchDescription'),state=$('watchState'),player=$('player');
- state.innerHTML='';
+ const title=$('watchTitle'),meta=$('watchMeta'),desc=$('watchDescription'),state=$('watchState');
+ const player=$('player');
  if(!user){
    title.textContent='Đăng nhập để xem phim';
-   meta.textContent='Bạn cần đăng nhập vào tài khoản GuniOS để tiếp tục.';
-   player.innerHTML='<div class="pl-ph">Vui lòng đăng nhập để xem tập phim này.</div>';
+   meta.textContent='Phiên xem phim yêu cầu tài khoản GuniOS.';
+   player.innerHTML='<div class="pl-ph">Vui lòng đăng nhập để tiếp tục.</div>';
    const login=el('button','btn red','Đăng nhập');
-   login.type='button';login.onclick=openAuth;
+   login.onclick=openAuth;
    state.append(login);
    return;
  }
@@ -2639,7 +2623,7 @@ async function initWatchPage(episodeId){
      meta.textContent='Tập '+ep.ep_number+' · Nội dung dành cho thành viên Pro';
      player.innerHTML='<div class="pl-ph">Tập phim này yêu cầu gói Pro.</div>';
      const upgrade=el('button','btn red','Nâng cấp Pro');
-     upgrade.type='button';upgrade.onclick=openUpgrade;
+     upgrade.onclick=openUpgrade;
      state.append(upgrade);
      return;
    }
@@ -2651,10 +2635,9 @@ async function initWatchPage(episodeId){
    if(!url)throw new Error('Máy chủ không trả về đường dẫn phát hợp lệ.');
    buildPlayer(url);
  }catch(e){
-   console.error('GuniOS watch page:',e);
    player.innerHTML='';
    player.append(el('div','mv-player-error',errMsg(e)));
-   state.textContent='Không thể mở tập phim. Hãy quay lại danh sách và thử lại.';
+   state.textContent='Không thể mở tập phim. Hãy quay lại danh sách và thử lại hoặc liên hệ Admin.';
  }
 }
 
@@ -2836,6 +2819,67 @@ const nameApp=id=>(apps.find(a=>String(a.id)===String(id))||{}).name||('App '+id
 rows.forEach(r=>box.append(reviewItem(r,nameApp(r.app_id),()=>{loadAdminReviews();loadRatings()})));
 }
 
+
+/* ---------- ADMIN ANNOUNCEMENTS ---------- */
+let announcementBusy=false;
+function announcementMediaUrl(path){
+  if(!path)return '';
+  return db.storage.from('announcements').getPublicUrl(path).data.publicUrl;
+}
+async function loadAnnouncements(){
+  const box=$('gnAnnouncementsList');
+  if(!box)return;
+  box.replaceChildren(el('div','status','Đang tải thông báo...'));
+  const {data,error}=await db.from('site_announcements').select('id,title,body,media_path,media_type,created_at,created_by').order('created_at',{ascending:false}).limit(30);
+  box.replaceChildren();
+  if(error){box.append(el('div','status','Chưa thể tải thông báo. Admin cần cấu hình bảng thông báo trong Supabase.'));console.warn('GuniOS announcements:',error);return;}
+  const rows=data||[];
+  if(!rows.length){box.append(el('div','status','Hiện chưa có thông báo mới.'));return;}
+  rows.forEach(row=>{
+    const card=el('article','gn-ann-card');
+    const top=el('div','gn-ann-card-top');
+    const title=el('h3','',row.title||'Thông báo GuniOS');
+    const date=el('time','',row.created_at?new Date(row.created_at).toLocaleString('vi-VN',{dateStyle:'medium',timeStyle:'short'}):'');
+    top.append(title,date);card.append(top);
+    if(row.body)card.append(el('p','gn-ann-body',row.body));
+    if(row.media_path){
+      const url=announcementMediaUrl(row.media_path);
+      if(row.media_type==='video'){const v=document.createElement('video');v.className='gn-ann-media';v.controls=true;v.playsInline=true;v.preload='metadata';v.src=url;card.append(v);}
+      else if(row.media_type==='image'){const img=document.createElement('img');img.className='gn-ann-media';img.loading='lazy';img.alt=row.title||'Ảnh thông báo';img.src=url;card.append(img);}
+    }
+    if(isAdmin()){const del=el('button','btn sm gn-ann-delete','Xóa thông báo');del.type='button';del.addEventListener('click',()=>deleteAnnouncement(row));card.append(del);}
+    box.append(card);
+  });
+}
+async function deleteAnnouncement(row){
+  if(!isAdmin()||!confirm('Xóa thông báo này?'))return;
+  const {error}=await db.from('site_announcements').delete().eq('id',row.id);
+  if(error){toast(errMsg(error));return;}
+  if(row.media_path)await db.storage.from('announcements').remove([row.media_path]);
+  toast('Đã xóa thông báo.');loadAnnouncements();
+}
+$('gnAnnPublish').addEventListener('click',async()=>{
+  if(!isAdmin()||announcementBusy)return;
+  const title=$('gnAnnTitle').value.trim(),body=$('gnAnnBody').value.trim(),file=$('gnAnnFile').files[0]||null,msg=$('gnAnnMsg'),btn=$('gnAnnPublish');
+  msg.textContent='';
+  if(!title){msg.textContent='Vui lòng nhập tiêu đề.';return;}
+  if(!body&&!file){msg.textContent='Nhập nội dung hoặc chọn ảnh/video.';return;}
+  if(file&&!/^image\//.test(file.type)&&!/^video\/(mp4|webm|quicktime)$/.test(file.type)){msg.textContent='Chỉ hỗ trợ ảnh hoặc video MP4, WebM, MOV.';return;}
+  if(file&&file.size>50*1024*1024){msg.textContent='Tệp tối đa 50 MB.';return;}
+  announcementBusy=true;btn.disabled=true;msg.textContent='Đang đăng...';
+  let mediaPath=null,mediaType=null;
+  try{
+    if(file){const ext=(file.name.split('.').pop()||'bin').toLowerCase().replace(/[^a-z0-9]/g,'');mediaPath=`${user.id}/${Date.now()}-${crypto.randomUUID()}.${ext}`;mediaType=file.type.startsWith('video/')?'video':'image';
+      const up=await db.storage.from('announcements').upload(mediaPath,file,{contentType:file.type,upsert:false});
+      if(up.error)throw up.error;
+    }
+    const {error}=await db.from('site_announcements').insert({title,body:body||null,media_path:mediaPath,media_type:mediaType,created_by:user.id});
+    if(error)throw error;
+    $('gnAnnTitle').value='';$('gnAnnBody').value='';$('gnAnnFile').value='';msg.textContent='';toast('Đã đăng thông báo.');await loadAnnouncements();
+  }catch(e){if(mediaPath)await db.storage.from('announcements').remove([mediaPath]);msg.textContent=errMsg(e);}
+  finally{announcementBusy=false;btn.disabled=false;}
+});
+
 /* ---------- STATS ---------- */
 async function stats(){
 try{
@@ -2907,8 +2951,6 @@ openModal('polModal');
 const watchId=new URLSearchParams(location.search).get('watch');
 if(watchId){
  document.body.classList.add('watch-page-active');
- $('home').classList.add('hidden');
- $('v-plans').classList.add('hidden');
  await initSession();
  await initWatchPage(watchId);
  return;
@@ -2923,265 +2965,4 @@ stats();
 })();
 </script>
 
-
-<style id="gunios-community-refresh">
-/* Community refresh: responsive editorial feed, clear composer hierarchy, premium chat surface */
-#sec-community{padding:8px 0 48px}
-#sec-community>.head{margin-bottom:18px}
-#sec-community .cm-grid{grid-template-columns:minmax(0,1fr) minmax(300px,370px);gap:24px}
-#sec-community .cm-side{top:94px}
-#sec-community .composer-card{border-radius:26px;padding:20px;background:linear-gradient(145deg,#fff,#fff8fb);border:1px solid #eeeaf6;box-shadow:0 12px 34px rgba(46,34,96,.07)}
-#sec-community .cp-top{align-items:flex-start;gap:14px}
-#sec-community .cp-top textarea{min-height:100px;padding:16px 18px;border:1px solid #ece9f5;background:#f8f7fc;border-radius:20px;transition:.2s}
-#sec-community .cp-top textarea:focus{background:#fff;border-color:#ed2345;box-shadow:0 0 0 4px #ed234512}
-#sec-community .cp-bar{padding-top:12px;border-top:1px solid #f0edf6}
-#sec-community .cp-bar .btn{min-height:42px;border-radius:14px}
-#sec-community #feed{gap:20px}
-#sec-community .post{border-radius:26px;border:1px solid #eceaf4;box-shadow:0 10px 30px rgba(40,30,85,.055);transition:transform .18s,box-shadow .18s}
-#sec-community .post:hover{box-shadow:0 15px 38px rgba(40,30,85,.09)}
-#sec-community .post-h{padding:18px 20px 10px}
-#sec-community .post-body{font-size:15.5px;padding:8px 20px 18px;line-height:1.75}
-#sec-community .post img.pimg{max-height:620px;object-fit:contain;background:#f7f6fb}
-#sec-community .post-stats{padding:13px 20px;color:#85839b}
-#sec-community .post-acts button{min-height:48px}
-#sec-community .cbox{background:#faf9fd;padding:12px 20px 18px}
-#sec-community .cm .cb{border-radius:17px;background:#f0eef8;padding:10px 14px}
-#sec-community .chat{height:min(720px,78vh);border-radius:28px;border:1px solid #e9e7f1;box-shadow:0 18px 48px rgba(35,26,84,.10)}
-#sec-community .chat-h{padding:17px 18px;background:linear-gradient(125deg,#fff,#fff3f7)}
-#sec-community .ch-ic{width:44px;height:44px;border-radius:15px}
-#sec-community .msgs{padding:16px;background:linear-gradient(180deg,#faf9fd,#f5f3fa)}
-#sec-community .cmsg{max-width:94%;margin-top:12px}
-#sec-community .bub{padding:10px 13px;border-radius:18px 18px 18px 6px;font-size:14px}
-#sec-community .cmsg.me .bub{border-radius:18px 18px 6px 18px}
-#sec-community .chat-in{padding:13px;background:#fff;gap:10px}
-#sec-community .chat-in .fld{min-height:46px;border:1px solid #eeebf5;background:#f7f6fb}
-#sec-community .send{width:46px;height:46px}
-#sec-community .me{background:#fff;border:1px solid #eceaf4;border-radius:16px;padding:12px 14px}
-#sec-community .me b{color:#d31648}
-@media(max-width:900px){#sec-community .cm-grid{grid-template-columns:1fr}#sec-community .cm-side{order:0;position:static}#sec-community .chat{height:min(540px,70vh)}}
-@media(max-width:600px){
- #sec-community .composer-card{padding:14px;border-radius:22px}
- #sec-community .cp-top{gap:9px}
- #sec-community .cp-top .avatar{width:36px!important;height:36px!important}
- #sec-community .cp-top textarea{min-height:92px;font-size:14px;padding:13px}
- #sec-community .post{border-radius:22px}
- #sec-community .post-h{padding:14px 15px 8px}
- #sec-community .post-body{padding:7px 15px 14px;font-size:14.5px}
- #sec-community .post-stats{padding:10px 15px}
- #sec-community .post-acts button{font-size:13px}
- #sec-community .cbox{padding:10px 15px 15px}
- #sec-community .chat{height:66vh;min-height:420px;border-radius:22px}
-}
-.movie-detail-poster,.movie-empty-state{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:22px;background:#f6f5fa;border:1px solid #e8e6ef;border-radius:20px;color:#676780;margin-bottom:16px;cursor:pointer}
-.movie-detail-poster .poster,.movie-empty-state .poster{width:min(180px,45vw);box-shadow:0 12px 30px #21194420}
-#sec-movies #player.hidden{display:none!important}
-</style>
-
-<script id="gunios-bilingual-ui">
-(() => {
-  'use strict';
-  const VI_EN = {
-    'Ứng dụng':'Apps','Phim':'Movies','Cộng đồng':'Community','Chat':'Chat',
-    'Chat cộng đồng':'Community Chat','Trực tuyến':'Online','Đang kết nối':'Connecting…',
-    'Phòng chat chung':'General Chat','Viết tin nhắn...':'Write a message…',
-    'Học lập trình · Vibe coding · Phát triển tweak & app iOS':'Learn to code · Vibe coding · Develop iOS tweaks & apps',
-    'Đăng nhập':'Log in','Đăng ký':'Sign up','Đăng nhập / Đăng ký':'Log in / Sign up',
-    'Đăng xuất':'Log out','Nâng cấp Pro':'Upgrade to Pro','Quản trị':'Admin',
-    'Giới thiệu':'About','Về website':'About this website',
-    'Học lập trình, vibe coding, phát triển tweak và app iOS.':'Learn programming, vibe coding, and iOS tweak and app development.',
-    'Đây là website chuyên chia sẻ phát triển tweak, app iOS. Mong mọi người ủng hộ.':'A website for sharing iOS tweak and app development. Thank you for your support.',
-    'Lượt truy cập':'Visits','Lượt tải IPA':'IPA Downloads','Nhóm hỗ trợ GuniOS':'GuniOS Support Group',
-    'Tham gia cộng đồng để được hỗ trợ và cập nhật thông tin mới nhất.':'Join the community for support and the latest updates.',
-    'Tham gia →':'Join →','Thêm IPA':'Add IPA','＋ Thêm IPA':'＋ Add IPA',
-    'Đang tải danh sách...':'Loading list…','Chưa có ứng dụng nào.':'No apps available yet.',
-    'Đánh giá':'Review','★ Đánh giá':'★ Review','Tải IPA':'Download IPA','↓  Tải IPA':'↓  Download IPA',
-    'Chưa có':'Unavailable','Cần gói Pro':'Pro required','Sửa':'Edit','✎ Sửa':'✎ Edit',
-    'Tìm phim...':'Search movies…','Đang tải phim...':'Loading movies…','Xem thêm phim':'Load more movies',
-    'Danh sách phim':'Movie list','← Danh sách phim':'← Movie list','THÔNG TIN PHIM':'MOVIE DETAILS',
-    'Danh sách tập':'Episodes','Chọn tập để mở trang xem riêng':'Select an episode to open the player page',
-    'Quản lý nội dung phim':'Movie content management',
-    'Chỉ tài khoản Admin mới nhìn thấy khu vực này.':'Only Admin accounts can see this section.',
-    'Xóa toàn bộ phim':'Delete entire movie','Xóa phim':'Delete movie','Xóa tập':'Delete episode',
-    'Xem chi tiết':'View details','▶  Xem chi tiết':'▶  View details','▶ Xem tập':'▶ Watch episode',
-    'Xem tập':'Watch episode','Xem thêm':'Load more','Đề xuất':'Featured','ĐỀ XUẤT':'FEATURED',
-    'Tất cả':'All','Mới nhất':'Newest','Miễn phí':'Free','Chỉ gói Pro':'Pro only',
-    'Tìm kiếm':'Search','Tìm bài viết...':'Search posts…','Viết bài':'Create post',
-    'Chia sẻ':'Share','Đăng bài':'Publish post','Bình luận':'Comment','Trả lời':'Reply',
-    'Thích':'Like','Đã thích':'Liked','Xóa':'Delete','Lưu':'Save','Hủy':'Cancel','Đóng':'Close',
-    'Xác nhận tải':'Confirm download','Tiếp tục tải':'Continue download',
-    'IPA này do GuniOS phát triển. Nếu gặp lỗi khi sử dụng, hãy bấm “Đánh giá” để báo lỗi cho Admin.':'This IPA is developed by GuniOS. If you encounter an issue, use “Review” to report it to the Admin.',
-    'Đăng nhập để tải IPA.':'Log in to download this IPA.',
-    'Đăng nhập để xem phim.':'Log in to watch this movie.',
-    'Đăng nhập để tiếp tục.':'Log in to continue.',
-    'Nội dung này cần gói Pro.':'This content requires a Pro plan.',
-    'Bạn thao tác quá nhanh, chờ vài giây rồi thử lại.':'You are doing that too quickly. Please wait a moment and try again.',
-    'Bạn không có quyền thực hiện.':'You do not have permission to perform this action.',
-    'Không tìm thấy tài khoản với email này.':'No account was found with this email address.',
-    'Tài khoản này chưa có hồ sơ.':'This account does not have a profile yet.',
-    'Ứng dụng chưa có link IPA.':'This app does not have an IPA link yet.',
-    'Không tìm thấy dữ liệu.':'No data found.',
-    'Tên hiển thị phải từ 2 đến 30 ký tự.':'Display name must be between 2 and 30 characters.',
-    'Có lỗi xảy ra.':'Something went wrong.',
-    'Email':'Email','Mật khẩu (ít nhất 6 ký tự)':'Password (at least 6 characters)',
-    'Tên hiển thị / nickname (2–30 ký tự)':'Display name / nickname (2–30 characters)',
-    'Chưa có tài khoản? Đăng ký':'No account yet? Sign up',
-    'Bằng việc đăng ký, bạn đồng ý với':'By signing up, you agree to the',
-    'Điều khoản sử dụng':'Terms of Service','Chính sách quyền riêng tư':'Privacy Policy',
-    'Quản trị GuniOS':'GuniOS Admin','Cấp gói cho tài khoản':'Manage account plan',
-    'Email tài khoản':'Account email','Số ngày (chỉ cho Pro, bỏ trống = không hết hạn)':'Number of days (Pro only; leave blank for no expiry)',
-    'Cấp gói':'Apply plan','Thêm phim':'Add movie','Tên phim':'Movie title',
-    'Link poster (https://...)':'Poster URL (https://...)','Thể loại (vd: Hành động)':'Genre (e.g. Action)',
-    'Năm':'Year','Mô tả':'Description','Tập':'Episode',
-    'Mới':'New','Đã xem':'Viewed','Đã sửa':'Fixed','Phản hồi cho người dùng':'Reply to user',
-    'Đánh giá của người dùng':'User reviews','Người dùng':'User','Admin':'Admin',
-    'Vị trí quảng cáo':'Ad placement','QUẢNG CÁO':'ADVERTISEMENT',
-    'Đang chuẩn bị trình phát…':'Preparing player…','Đang tải thông tin tập phim…':'Loading episode details…',
-    'Vui lòng đăng nhập để xem tập phim này.':'Please log in to watch this episode.',
-    'Tập phim này yêu cầu gói Pro.':'This episode requires a Pro plan.',
-    'Không tìm thấy tập phim hoặc tập đã bị xóa.':'Episode not found or it has been deleted.',
-    'Không tìm thấy phim chứa tập này.':'The movie for this episode could not be found.',
-    'Máy chủ không trả về đường dẫn phát hợp lệ.':'The server did not return a valid playback URL.',
-    'Không thể mở tập phim. Hãy quay lại danh sách và thử lại.':'Unable to open this episode. Return to the list and try again.',
-    'Đã xóa phim và toàn bộ tập liên quan.':'The movie and all its episodes have been deleted.',
-    'Đã xóa tập phim.':'The episode has been deleted.',
-    'Tài khoản hiện tại không có quyền Admin.':'This account does not have Admin privileges.',
-    'Xóa phim':'Delete movie','Xóa tập phim':'Delete episode',
-    'Đang tải danh sách...':'Loading list…','Đang tải danh sách':'Loading list…',
-    'Tham gia cộng đồng GuniOS':'Join the GuniOS community',
-    'Đăng nhập để chat, thích và bình luận.':'Log in to chat, like and comment.',
-    'Đăng bài dành cho thành viên Pro':'Posting is available to Pro members',
-    'Bạn vẫn có thể xem, thích và bình luận bài viết của mọi người.':'You can still view, like and comment on other members’ posts.',
-    'Chia sẻ điều bạn đang làm, câu hỏi hoặc mẹo hữu ích…':'Share what you are working on, a question, or a useful tip…',
-    '📷 Ảnh':'📷 Photo','✕ Bỏ ảnh':'✕ Remove photo','Đăng bài  →':'Publish post →',
-    'Chỉ nhận ảnh JPG, PNG, WebP.':'Only JPG, PNG, or WebP images are accepted.',
-    'Nhập nội dung hoặc chọn ảnh.':'Enter some text or choose an image.',
-    'Đã đăng bài.':'Post published.','Không xử lý được ảnh.':'Unable to process the image.',
-    'Ảnh không hợp lệ.':'Invalid image.','Nhắn tin cho mọi người...':'Message everyone…',
-    'Đăng nhập để nhắn tin':'Log in to send a message',
-    'Đăng nhập để vào phòng chat.':'Log in to enter the chat room.',
-    'Đang tải tin nhắn...':'Loading messages…','Chưa có tin nhắn. Hãy là người đầu tiên!':'No messages yet. Be the first!',
-    'đang online':'online','Trực tiếp':'Live','Gửi':'Send',
-    'Thư viện chưa có phim.':'There are no movies in the library yet.',
-    'Không tìm thấy phim phù hợp.':'No matching movies found.',
-    'Mới cập nhật':'Recently added','Phim Pro':'Pro Movies','Tất cả':'All',
-    'Chọn một tập phim bên dưới để bắt đầu xem.':'Choose an episode below to start watching.',
-    'Phim này chưa có tập nào được đăng tải.':'No episodes have been uploaded for this movie yet.',
-    'Xóa phim này khỏi GuniOS':'Delete this movie from GuniOS',
-    'Xóa tập phim này':'Delete this episode',
-    'Đang tải...':'Loading…','Không có báo lỗi mới.':'No new reports.',
-    'Nhập email tài khoản.':'Enter the account email.',
-    'Đã cập nhật gói cho':'Plan updated for',
-    'Nhập tên phim.':'Enter a movie title.',
-    'Thêm ít nhất một tập (mỗi dòng một link).':'Add at least one episode (one video link per line).',
-    'Link video không hợp lệ.':'Invalid video link.',
-    'Link poster không hợp lệ.':'Invalid poster link.',
-    'Đã thêm phim':'Movie added',
-    'Không tải được danh sách: ':'Unable to load the list: ',
-    'Không tải được phim: ':'Unable to load movies: ',
-    'Nội dung bài viết':'Post content',
-    'Tên hiển thị':'Display name','Tên gọi':'Display name',
-    'Đổi tên':'Change name','Cập nhật':'Update','Tạo tài khoản':'Create account',
-    'Bạn cần đăng nhập để thực hiện thao tác này.':'You need to log in to perform this action.',
-    'Xác nhận':'Confirm','Bạn có chắc chắn muốn xóa?':'Are you sure you want to delete this?',
-    'Bài viết':'Posts','Bình luận':'Comments','Lượt thích':'Likes',
-    'Không có bài viết nào.':'No posts yet.','Đang tải bài viết...':'Loading posts…',
-    'Chưa có đánh giá nào.':'No reviews yet.','Gửi đánh giá':'Submit review',
-    'Nội dung đánh giá':'Review details','Phản hồi':'Reply',
-    'Không tải được tin nhắn.':'Unable to load messages.',
-    'Bạn chưa có quyền truy cập mục này.':'You do not have access to this section.',
-    'Quay lại':'Go back','← Quay lại GuniOS':'← Back to GuniOS',
-    'GUNIOS CINEMA':'GUNIOS CINEMA','Danh sách phim':'Movie list'
-  };
-  const EN_VI = Object.fromEntries(Object.entries(VI_EN).map(([vi,en])=>[en,vi]));
-  const LANG_KEY = 'gunios-language';
-  let current = 'vi';
-  const trimKeep = (s, translated) => {
-    const lead = (s.match(/^\s*/) || [''])[0];
-    const trail = (s.match(/\s*$/) || [''])[0];
-    return lead + translated + trail;
-  };
-  function translateText(value, lang) {
-    const t = value.trim();
-    if (!t) return value;
-    const dict = lang === 'en' ? VI_EN : EN_VI;
-    if (dict[t]) return trimKeep(value, dict[t]);
-    let m;
-    if (lang === 'en') {
-      if ((m=t.match(/^(\d+)\s+ứng dụng$/))) return m[1]+' apps';
-      if ((m=t.match(/^(\d+)\s+phim$/))) return m[1]+' movies';
-      if ((m=t.match(/^(\d+)\s+tập$/))) return m[1]+' episodes';
-      if ((m=t.match(/^(\d+)\s+lượt tải$/))) return m[1]+' downloads';
-      if ((m=t.match(/^(\d+)\s+bình luận$/))) return m[1]+' comments';
-      if ((m=t.match(/^Tập\s+(\d+)$/))) return 'Episode '+m[1];
-    } else {
-      if ((m=t.match(/^(\d+)\s+apps$/i))) return m[1]+' ứng dụng';
-      if ((m=t.match(/^(\d+)\s+movies$/i))) return m[1]+' phim';
-      if ((m=t.match(/^(\d+)\s+episodes$/i))) return m[1]+' tập';
-      if ((m=t.match(/^(\d+)\s+downloads$/i))) return m[1]+' lượt tải';
-      if ((m=t.match(/^(\d+)\s+comments$/i))) return m[1]+' bình luận';
-      if ((m=t.match(/^Episode\s+(\d+)$/i))) return 'Tập '+m[1];
-    }
-    return value;
-  }
-  function translateNode(node, lang) {
-    if (node.nodeType === Node.TEXT_NODE) {
-      const parent=node.parentElement;
-      if (!parent || parent.closest('script,style,code,pre,[data-user-content="true"]')) return;
-      const next=translateText(node.nodeValue,lang);
-      if (next!==node.nodeValue) node.nodeValue=next;
-      return;
-    }
-    if (node.nodeType !== Node.ELEMENT_NODE) return;
-    if (node.matches('input,textarea')) {
-      for (const attr of ['placeholder','aria-label','title']) {
-        if (node.hasAttribute(attr)) {
-          const v=node.getAttribute(attr), n=translateText(v,lang);
-          if (n!==v) node.setAttribute(attr,n);
-        }
-      }
-    } else {
-      for (const attr of ['title','aria-label']) {
-        if (node.hasAttribute(attr)) {
-          const v=node.getAttribute(attr), n=translateText(v,lang);
-          if (n!==v) node.setAttribute(attr,n);
-        }
-      }
-    }
-    if (node.children.length===0 && node.childNodes.length) {
-      for (const child of node.childNodes) if(child.nodeType===Node.TEXT_NODE) translateNode(child,lang);
-    } else {
-      for (const child of node.childNodes) translateNode(child,lang);
-    }
-  }
-  function applyLanguage(lang) {
-    current = lang === 'en' ? 'en' : 'vi';
-    document.documentElement.lang=current;
-    document.querySelectorAll('body').forEach(b=>translateNode(b,current));
-    document.querySelectorAll('.language-option').forEach(btn=>{
-      const active=btn.dataset.language===current;
-      btn.classList.toggle('active',active);
-      btn.setAttribute('aria-pressed',active?'true':'false');
-    });
-    document.title=current==='en'?'GuniOS — IPA Library, Community & Movies':'GuniOS — Kho IPA, Cộng đồng, Phim';
-    try { localStorage.setItem(LANG_KEY,current); } catch(e) {}
-  }
-  document.addEventListener('click',e=>{
-    const btn=e.target.closest('.language-option');
-    if(btn) applyLanguage(btn.dataset.language);
-  });
-  const observer = new MutationObserver(records=>{
-    if (!document.body) return;
-    for (const record of records) {
-      if (record.type==='characterData' || record.type==='attributes') translateNode(record.target,current);
-      for (const node of record.addedNodes||[]) translateNode(node,current);
-    }
-  });
-  if(document.body) observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['placeholder','title','aria-label']});
-  let preferred='vi';
-  try { preferred=localStorage.getItem(LANG_KEY)||'vi'; } catch(e) {}
-  applyLanguage(preferred);
-})();
-</script>
-
 </body>
-</html>
