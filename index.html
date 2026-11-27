@@ -1089,85 +1089,6 @@ body.movie-page-active #sec-chat{display:none!important}
 .watch-ad .live-ad-empty{min-height:100px;display:grid;place-items:center;color:#9a97aa;font-size:12px}
 </style>
 
-
-<style id="gunios-iphone-chat-wide-review-v2">
-/* iPhone-first chat: use the otherwise-unused side gutters without changing chat behavior. */
-@media (max-width: 760px) {
-  #sec-chat {
-    width: calc(100% + 8.695652vw) !important;
-    margin-left: -4.347826vw !important;
-    padding: 0 0 max(10px, env(safe-area-inset-bottom)) !important;
-    scroll-margin-top: 12px;
-  }
-  #sec-chat > .head,
-  #sec-chat > .gn-chat-intro,
-  #sec-chat > .gn-chat-roombar,
-  #sec-chat > .gn-chat-room-composer,
-  #sec-chat > .gn-chat-join-panel {
-    margin-left: 12px !important;
-    margin-right: 12px !important;
-  }
-  #sec-chat > .head { margin-top: 18px !important; }
-  #sec-chat .gn-chat-intro {
-    padding: 13px 15px !important;
-    margin-bottom: 10px !important;
-    border-radius: 17px !important;
-  }
-  #sec-chat .gn-chat-intro p { max-width: 290px; }
-  #sec-chat .gn-chat-roombar { margin-top: 9px !important; margin-bottom: 10px !important; }
-  #sec-chat .gn-chat-page {
-    width: calc(100% - 16px) !important;
-    margin: 0 8px !important;
-    height: clamp(430px, calc(100svh - 330px), 720px) !important;
-    min-height: 430px !important;
-    max-height: 720px !important;
-    border-radius: 20px !important;
-    box-shadow: 0 12px 30px rgba(44,35,91,.09) !important;
-  }
-  #sec-chat .chat-h { min-height: 62px; padding: 11px 13px !important; }
-  #sec-chat .ch-ic { width: 38px; height: 38px; flex: 0 0 38px; }
-  #sec-chat .msgs {
-    padding: 14px 12px max(14px, env(safe-area-inset-bottom)) !important;
-    gap: 3px !important;
-    -webkit-overflow-scrolling: touch;
-  }
-  #sec-chat .cmsg {
-    width: fit-content;
-    max-width: 91% !important;
-    gap: 7px !important;
-    margin-top: 8px !important;
-  }
-  #sec-chat .cmsg .bub {
-    max-width: min(100%, 34rem) !important;
-    padding: 8px 11px 7px !important;
-    font-size: 13.5px !important;
-    line-height: 1.42 !important;
-    overflow-wrap: anywhere;
-  }
-  #sec-chat .cmsg.me { margin-left: auto; }
-  #sec-chat .chat-in {
-    padding: 10px 11px max(10px, env(safe-area-inset-bottom)) !important;
-    gap: 9px !important;
-  }
-  #sec-chat .chat-in .fld {
-    min-width: 0;
-    min-height: 46px;
-    padding: 11px 15px !important;
-    font-size: 14px;
-  }
-  #sec-chat .send { width: 46px; height: 46px; }
-}
-@media (max-width: 390px) {
-  #sec-chat .gn-chat-page { width: calc(100% - 12px) !important; margin-inline: 6px !important; }
-  #sec-chat .cmsg { max-width: 94% !important; }
-  #sec-chat .chat-h { padding-inline: 11px !important; }
-  #sec-chat .chat-in { padding-inline: 9px !important; }
-}
-@media (min-width: 761px) {
-  #sec-chat .gn-chat-page { width: 100%; }
-}
-</style>
-
 </head>
 
 <body>
@@ -3057,13 +2978,34 @@ function announcementMediaUrl(path){
   if(!path)return '';
   return db.storage.from('announcements').getPublicUrl(path).data.publicUrl;
 }
+function announcementErrorText(e){
+  const raw=String((e&&e.message)||e||'');
+  if(/site_announcements|PGRST205|schema cache|Could not find the table/i.test(raw)){
+    return 'Thiếu bảng public.site_announcements trong Supabase. Admin cần chạy file GuniOS_Announcements_Supabase_Setup.sql trong SQL Editor, sau đó tải lại website.';
+  }
+  if(/bucket.*not found|Bucket not found/i.test(raw)){
+    return 'Thiếu Storage bucket announcements. Hãy chạy file cấu hình Supabase đi kèm rồi thử lại.';
+  }
+  if(/row-level security|violates row-level security|permission denied/i.test(raw)){
+    return 'Supabase đã từ chối thao tác. Kiểm tra tài khoản có tier=admin trong profiles và các RLS policy của announcements.';
+  }
+  return raw||'Có lỗi xảy ra khi xử lý thông báo.';
+}
 async function loadAnnouncements(){
   const box=$('gnAnnouncementsList');
   if(!box)return;
   box.replaceChildren(el('div','status','Đang tải thông báo...'));
-  const {data,error}=await db.from('site_announcements').select('id,title,body,media_path,media_type,created_at,created_by').order('created_at',{ascending:false}).limit(30);
-  box.replaceChildren();
-  if(error){box.append(el('div','status','Chưa thể tải thông báo. Admin cần cấu hình bảng thông báo trong Supabase.'));console.warn('GuniOS announcements:',error);return;}
+  let data=[];
+  try{
+    const result=await db.from('site_announcements').select('id,title,body,media_path,media_type,created_at,created_by').order('created_at',{ascending:false}).limit(30);
+    if(result.error)throw result.error;
+    data=result.data||[];
+    box.replaceChildren();
+  }catch(error){
+    box.replaceChildren(el('div','status err',announcementErrorText(error)));
+    console.warn('GuniOS announcements:',error);
+    return;
+  }
   const rows=data||[];
   if(!rows.length){box.append(el('div','status','Hiện chưa có thông báo mới.'));return;}
   rows.forEach(row=>{
@@ -3107,7 +3049,11 @@ $('gnAnnPublish').addEventListener('click',async()=>{
     const {error}=await db.from('site_announcements').insert({title,body:body||null,media_path:mediaPath,media_type:mediaType,created_by:user.id});
     if(error)throw error;
     $('gnAnnTitle').value='';$('gnAnnBody').value='';$('gnAnnFile').value='';msg.textContent='';toast('Đã đăng thông báo.');await loadAnnouncements();
-  }catch(e){if(mediaPath)await db.storage.from('announcements').remove([mediaPath]);msg.textContent=errMsg(e);}
+  }catch(e){
+    if(mediaPath)await db.storage.from('announcements').remove([mediaPath]);
+    msg.textContent=announcementErrorText(e);
+    console.error('GuniOS announcement publish:',e);
+  }
   finally{announcementBusy=false;btn.disabled=false;}
 });
 
