@@ -31,7 +31,7 @@ overflow-x:hidden
 }
 a{color:var(--red-dark)}
 button{font:inherit;cursor:pointer}
-.wrap{width:min(900px,92%);margin:auto}
+.wrap{width:min(1000px,92%);margin:auto}
 .hidden{display:none!important}
 
 header{
@@ -227,6 +227,7 @@ font-weight:800;font-size:32px;color:#9b58eb;flex:none;overflow:hidden;box-shado
 .meta .p{color:var(--red);font-weight:800}
 .meta .star{color:#e8a100;font-weight:800}
 .row-acts{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:1fr auto;gap:10px}
+.row-acts.adm{grid-template-columns:1fr auto auto}
 .row-acts .btn{min-height:58px;border-radius:18px;font-size:16px}
 .row-acts .btn.sec{padding:0 18px;font-size:14px}
 .row:after{
@@ -271,75 +272,202 @@ textarea.fld,.modal textarea{resize:vertical;min-height:84px;font-size:14.5px}
 .me{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--mute);margin-bottom:12px}
 .me b{color:var(--ink)}
 
-/* CHAT */
-.chat{border-radius:24px;background:var(--glass);box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.95);overflow:hidden}
-.msgs{height:min(58vh,520px);overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
-.msg-b{max-width:84%;padding:9px 13px;border-radius:16px;background:#f1effb;align-self:flex-start;word-break:break-word;white-space:pre-wrap}
-.msg-b.me{align-self:flex-end;background:linear-gradient(110deg,#ff3152,#d20d46);color:#fff}
-.msg-h{font-size:11px;font-weight:700;opacity:.8;margin-bottom:2px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.msg-t{font-size:10px;opacity:.6;margin-left:4px}
-.chat-in{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:rgba(255,255,255,.7)}
-.chat-in .fld{flex:1}
-.mod{display:inline-flex;gap:4px}
-.mod button{border:0;background:rgba(0,0,0,.08);border-radius:7px;font-size:10px;padding:2px 6px;color:inherit}
-
+/* ===== COMMUNITY LAYOUT ===== */
+.cm-grid{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:22px;align-items:start}
+.cm-main{min-width:0}
+.cm-side{position:sticky;top:76px}
 .badge{font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;padding:2px 7px;border-radius:99px;color:#fff;background:#8d93ad}
 .badge.pro{background:linear-gradient(110deg,#f5234b,#c90d48)}
 .badge.admin{background:linear-gradient(110deg,#8429db,#4b1fb8)}
-
-/* FEED */
-#feed{display:grid;gap:16px;margin-top:16px}
-.post-h{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .avatar{
 width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-weight:800;
-background:linear-gradient(145deg,#ff536d,#8429db)
+font-size:16px;box-shadow:0 4px 10px rgba(40,30,90,.15)
 }
-.post-h .who{flex:1;min-width:0}
-.post-h .who b{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.post-h .who span{font-size:11px;color:var(--mute)}
-.post-body{white-space:pre-wrap;word-break:break-word;font-size:15px;line-height:1.6}
-.post img.pimg{width:100%;max-height:520px;object-fit:contain;border-radius:16px;margin-top:12px;background:#f3f2fa;cursor:zoom-in}
-.post-f{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-.cbox{margin-top:12px;display:grid;gap:8px}
-.cm{background:#f6f5fc;border-radius:14px;padding:9px 12px;font-size:13.5px;word-break:break-word}
-.cm b{font-size:12px}.cm small{color:var(--mute);margin-left:6px}
-.cm-in{display:flex;gap:8px}.cm-in .fld{flex:1;padding:9px 12px;font-size:14px}
-.preview{max-width:140px;max-height:140px;border-radius:12px;margin-top:8px;display:block}
-.composer{display:grid;gap:10px}
-.composer-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mod{display:inline-flex;gap:4px;margin-left:6px}
+.mod button{border:0;background:rgba(120,110,170,.16);border-radius:7px;font-size:10px;padding:2px 7px;color:inherit;font-weight:700}
 
-/* MOVIES */
-.mtools{display:grid;gap:10px;margin-bottom:14px}
-.genres{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+/* ===== CHAT ===== */
+.chat{
+display:flex;flex-direction:column;height:min(640px,80vh);border-radius:26px;background:#fff;
+border:1px solid rgba(100,92,150,.12);box-shadow:0 18px 44px rgba(63,53,130,.12);overflow:hidden
+}
+.chat-h{
+display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);
+background:linear-gradient(110deg,#fff 30%,#fff1f5)
+}
+.ch-ic{
+width:40px;height:40px;border-radius:13px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px;
+background:linear-gradient(145deg,#ff536d,#c60043);box-shadow:0 6px 14px rgba(225,20,70,.22)
+}
+.chat-h b{display:block;font-size:15px;line-height:1.25}
+.chat-h small{font-size:11.5px;color:var(--mute);display:flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.18);display:inline-block}
+.msgs{
+flex:1;min-height:0;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;background:#f8f7fd;
+overscroll-behavior:contain;scrollbar-width:thin
+}
+.day{align-self:center;font-size:11px;font-weight:700;color:#7a7f9b;background:#ebe9f6;padding:3px 11px;border-radius:99px;margin:12px 0 4px}
+.cmsg{display:flex;gap:8px;align-items:flex-end;margin-top:10px;max-width:92%}
+.cmsg.same{margin-top:3px}
+.cmsg.me{align-self:flex-end;flex-direction:row-reverse}
+.cmsg .avatar{width:32px;height:32px;font-size:13px;box-shadow:none}
+.cmsg.same .avatar{visibility:hidden}
+.cmsg.me .avatar{display:none}
+.bub{
+padding:8px 12px 6px;border-radius:18px 18px 18px 5px;background:#fff;border:1px solid rgba(100,92,150,.12);
+font-size:14px;line-height:1.45;word-break:break-word;white-space:pre-wrap;min-width:64px;box-shadow:0 2px 6px rgba(63,53,130,.05)
+}
+.cmsg.me .bub{background:linear-gradient(115deg,#ff3152,#d20d46);color:#fff;border:0;border-radius:18px 18px 5px 18px}
+.cmsg.same:not(.me) .bub{border-radius:5px 18px 18px 5px}
+.bub .nm{display:flex;gap:6px;align-items:center;font-size:11.5px;font-weight:800;margin-bottom:2px;color:#4d5273}
+.bub .tm{display:block;font-size:10px;opacity:.5;margin-top:1px;text-align:right}
+.chat-in{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:#fff;align-items:center}
+.chat-in .fld{border-radius:99px;padding:11px 16px;background:#f4f3fb;border-color:transparent}
+.send{
+width:44px;height:44px;border-radius:50%;border:0;color:#fff;flex:none;display:grid;place-items:center;
+background:linear-gradient(110deg,#ff3152,#d20d46);box-shadow:0 7px 16px rgba(216,20,73,.28);transition:transform .15s
+}
+.send:hover{transform:scale(1.06)}
+.send:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+.send svg{width:19px;height:19px}
+
+/* ===== FEED ===== */
+#feed{display:grid;gap:16px;margin-top:16px}
+.composer-card{padding:16px 18px;border-radius:24px}
+.cp-top{display:flex;gap:12px;align-items:flex-start}
+.cp-top textarea{border:0;background:#f4f3fb;border-radius:16px;min-height:66px;margin:0;resize:none}
+.cp-bar{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.cp-bar .btn.red{margin-left:auto;padding:10px 22px}
+.preview{max-width:100%;max-height:220px;border-radius:14px;margin-top:10px;display:block}
+.lock{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.lock .lk-i{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:#fff0f3;color:var(--red);font-size:20px;flex:none}
+.lock .lk-t{font-weight:800;font-size:15px}
+.lock .lk-b{flex:1;min-width:180px}
+.post{padding:0;overflow:hidden;border-radius:24px}
+.post-h{display:flex;align-items:center;gap:12px;padding:16px 18px 8px}
+.post-h .who{flex:1;min-width:0}
+.post-h .who b{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:15px}
+.post-h .who span{font-size:11.5px;color:var(--mute)}
+.post-body{padding:4px 18px 14px;white-space:pre-wrap;word-break:break-word;font-size:15px;line-height:1.6}
+.post img.pimg{width:100%;max-height:600px;object-fit:cover;display:block;cursor:zoom-in;background:#f3f2fa}
+.post-stats{display:flex;justify-content:space-between;padding:11px 18px;font-size:12.5px;color:var(--mute)}
+.post-acts{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.post-acts button{background:none;border:0;padding:12px;font-weight:700;font-size:13.5px;color:#4d5273;transition:background .15s}
+.post-acts button+button{border-left:1px solid var(--line)}
+.post-acts button:hover{background:#faf8ff}
+.post-acts button.liked{color:var(--red)}
+.cbox{padding:8px 18px 16px;border-top:1px solid var(--line);background:#fbfaff}
+.cm{display:flex;gap:9px;margin-top:11px}
+.cm .avatar{width:30px;height:30px;font-size:12px;box-shadow:none}
+.cm .cb{background:#f0eefa;border-radius:16px;padding:8px 13px;min-width:0;font-size:13.5px;word-break:break-word}
+.cm .cb b{font-size:12.5px;display:block}
+.cm .cb small{color:var(--mute);font-size:11px}
+.cm-in{display:flex;gap:8px;margin-top:14px}
+.cm-in .fld{flex:1;padding:10px 14px;font-size:14px;border-radius:99px}
+.skel{border-radius:24px;height:170px;background:linear-gradient(90deg,#eeedf7 25%,#f8f7fd 37%,#eeedf7 63%);background-size:400% 100%;animation:sk 1.4s infinite}
+@keyframes sk{0%{background-position:100% 0}100%{background-position:0 0}}
+
+/* ===== MOVIES ===== */
+.mv-hero{
+position:relative;border-radius:30px;overflow:hidden;min-height:360px;display:flex;align-items:flex-end;color:#fff;
+background:#120d2b;margin-bottom:20px;box-shadow:0 24px 54px rgba(30,15,70,.3)
+}
+.mv-hero .bg{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(26px) saturate(1.2);transform:scale(1.08)}
+.mv-hero:after{
+content:"";position:absolute;inset:0;
+background:linear-gradient(0deg,rgba(14,10,35,.94) 0%,rgba(14,10,35,.45) 55%,rgba(14,10,35,.15) 100%),
+linear-gradient(90deg,rgba(14,10,35,.75),transparent 75%)
+}
+.mv-hero .in{position:relative;z-index:2;padding:30px;max-width:640px}
+.mv-hero .tags{display:flex;gap:8px;flex-wrap:wrap}
+.tag{font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(6px)}
+.tag.hot{background:linear-gradient(110deg,#ff3152,#c90d48);border-color:transparent}
+.mv-hero h3{font-size:clamp(28px,4.6vw,44px);letter-spacing:-1.4px;line-height:1.06;margin:12px 0 8px}
+.mv-hero p{font-size:14.5px;line-height:1.6;opacity:.86;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.mv-cta{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.btn.play{background:#fff;color:#11152d;border:0;padding:12px 24px;font-size:14px;border-radius:14px}
+.btn.ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3);padding:12px 20px;font-size:14px;border-radius:14px;backdrop-filter:blur(6px)}
+.mv-hero .pic{
+position:absolute;z-index:2;right:30px;bottom:26px;height:82%;aspect-ratio:2/3;border-radius:18px;overflow:hidden;
+box-shadow:0 22px 44px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.18)
+}
+.mv-hero .pic .poster{border-radius:0;height:100%;aspect-ratio:auto}
+.mfilter{margin:6px 0 10px}
+.search{position:relative}
+.search svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:#8a90ab;pointer-events:none}
+.search input{padding-left:44px;border-radius:99px;background:#fff;box-shadow:0 6px 16px rgba(63,53,130,.06)}
+.genres{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
 .genres::-webkit-scrollbar{display:none}
 .genres button{
-flex:none;padding:8px 14px;border-radius:99px;border:1px solid rgba(30,30,60,.1);background:rgba(255,255,255,.9);
+flex:none;padding:8px 16px;border-radius:99px;border:1px solid rgba(30,30,60,.1);background:#fff;
 font-size:13px;font-weight:700;color:#4d5273
 }
 .genres button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
-.mcard{
-border-radius:20px;overflow:hidden;background:rgba(255,255,255,.88);box-shadow:var(--shadow);
-border:1px solid rgba(255,255,255,.95);cursor:pointer;transition:transform .2s;position:relative
-}
-.mcard:hover{transform:translateY(-3px)}
+.rail-h{display:flex;justify-content:space-between;align-items:baseline;margin:22px 2px 6px}
+.rail-h h3{font-size:19px;letter-spacing:-.4px}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding:8px 2px 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rail::-webkit-scrollbar{display:none}
+.rail .mcard{flex:none;width:158px;scroll-snap-align:start}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px 14px;margin-top:10px}
+.mcard{position:relative;cursor:pointer;transition:transform .22s}
+.mcard:hover{transform:translateY(-4px)}
 .poster{
-aspect-ratio:2/3;width:100%;display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:850;
-color:rgba(255,255,255,.85);background:linear-gradient(145deg,#ff777d,#8429db);overflow:hidden
+aspect-ratio:2/3;width:100%;border-radius:16px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;
+font-size:44px;font-weight:850;color:rgba(255,255,255,.88);box-shadow:0 12px 26px rgba(40,30,90,.2)
 }
 .poster img{width:100%;height:100%;object-fit:cover}
-.mcard .mi{padding:10px 12px 12px}
-.mcard h4{font-size:14px;line-height:1.3;margin-bottom:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.mcard small{font-size:11.5px;color:var(--mute)}
-.mcard .badge{position:absolute;left:8px;top:8px}
-.player{aspect-ratio:16/9;background:#000;border-radius:18px;overflow:hidden;display:grid;place-items:center;color:#fff;font-size:13px}
-.player iframe,.player video{width:100%;height:100%;border:0;background:#000}
-.mdetail h3{font-size:24px;letter-spacing:-.6px;margin:14px 0 4px}
-.eps{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
-.eps button{
-padding:9px 14px;border-radius:12px;border:1px solid rgba(30,30,60,.12);background:#fff;font-weight:700;font-size:13px
+.mcard .poster:after{
+content:"▶";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:28px;
+background:linear-gradient(0deg,rgba(14,10,35,.7),rgba(14,10,35,.3));opacity:0;transition:opacity .2s
 }
-.eps button.on{background:var(--red);color:#fff;border-color:var(--red)}
+.mcard:hover .poster:after{opacity:1}
+.mcard .mi{padding:9px 2px 0}
+.mcard h4{font-size:13.5px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mcard small{font-size:11.5px;color:var(--mute)}
+.mcard .badge{position:absolute;left:8px;top:8px;z-index:2}
+.theater{
+border-radius:30px;background:#0e0a23;color:#fff;overflow:hidden;box-shadow:0 24px 54px rgba(30,15,70,.34);
+margin-bottom:22px;scroll-margin-top:72px
+}
+.player{aspect-ratio:16/9;background:#000;display:grid;place-items:center;color:#fff;font-size:14px;position:relative}
+.player iframe,.player video{width:100%;height:100%;border:0;background:#000}
+.pl-ph{
+position:absolute;inset:0;display:grid;place-items:center;cursor:pointer;text-align:center;
+background:radial-gradient(ellipse at center,rgba(255,49,82,.25),transparent 60%),#0a0719
+}
+.pl-ph i{
+width:74px;height:74px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:28px;
+background:linear-gradient(110deg,#ff3152,#c90d48);box-shadow:0 12px 30px rgba(216,20,73,.5);margin:0 auto 10px
+}
+.th-body{padding:20px 24px 24px;display:grid;gap:14px}
+.th-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.th-top h3{font-size:24px;letter-spacing:-.7px;line-height:1.2}
+.th-meta{display:flex;flex-wrap:wrap;gap:8px}
+.pill{font-size:12px;padding:4px 11px;border-radius:99px;background:rgba(255,255,255,.1);color:#d7d4ee;font-weight:600}
+.pill.prop{background:linear-gradient(110deg,#f5234b,#c90d48);color:#fff}
+.th-desc{color:#cfcde6;font-size:14px;line-height:1.65}
+.eps{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px}
+.eps button{padding:10px 0;border-radius:11px;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.14);font-weight:700;font-size:13px}
+.eps button:hover{background:rgba(255,255,255,.16)}
+.eps button.on{background:var(--red);border-color:var(--red)}
+.theater .btn.sm{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.2)}
+
+@media(max-width:900px){
+.cm-grid{grid-template-columns:1fr}
+.cm-side{position:static;order:-1}
+.chat{height:min(520px,74vh)}
+}
+@media(max-width:640px){
+.mv-hero{min-height:300px;border-radius:24px}
+.mv-hero .in{padding:22px}
+.mv-hero .pic{display:none}
+.th-body{padding:16px 16px 20px}
+.th-top h3{font-size:20px}
+.rail .mcard{width:134px}
+.post-h,.post-body,.post-stats{padding-left:14px;padding-right:14px}
+.cbox{padding-left:14px;padding-right:14px}
+.theater{border-radius:22px}
+}
 
 /* REVIEWS */
 .stars{color:#e8a100;letter-spacing:1px;white-space:nowrap}
@@ -393,6 +521,10 @@ max-width:calc(100% - 32px);text-align:center
 #toast.show{transform:translate(-50%,0)}
 #toast.err{background:var(--red)}
 #lightbox img{max-width:96vw;max-height:92vh;border-radius:12px}
+
+/* APP EDITOR */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chk{display:flex;align-items:center;margin-bottom:12px}
 
 /* MOBILE */
 @media(max-width:600px){
@@ -570,7 +702,7 @@ max-width:calc(100% - 32px);text-align:center
 
 <!-- APPS -->
 <section id="sec-apps" class="sec">
-  <div class="head"><h2>Ứng dụng</h2><span id="count"></span></div>
+  <div class="head"><h2>Ứng dụng</h2><div style="display:flex;gap:8px;align-items:center"><button id="btnAddApp" class="btn red sm hidden">＋ Thêm IPA</button><span id="count"></span></div></div>
   <div id="status" class="status">Đang tải danh sách...</div>
   <div id="list"></div>
 </section>
@@ -579,21 +711,28 @@ max-width:calc(100% - 32px);text-align:center
 <section id="sec-movies" class="sec">
   <div class="head"><h2>Phim</h2><span id="mvCount"></span></div>
 
-  <div id="mvDetail" class="mdetail card hidden">
-    <div class="mv-bar"><b id="mvTitle"></b><button class="btn sm" id="mvBack">✕ Đóng</button></div>
-    <div id="player" class="player">Chọn một tập để xem</div>
-    <div id="mvMeta" class="note" style="margin-top:10px"></div>
-    <div id="eps" class="eps"></div>
-    <p id="mvDesc" style="color:#4f587b"></p>
-    <div id="mvAdmin" class="hidden" style="margin-top:12px"><button id="mvDel" class="btn sm">Xóa phim này</button></div>
+  <div id="mvDetail" class="theater hidden">
+    <div id="player" class="player"></div>
+    <div class="th-body">
+      <div class="th-top"><h3 id="mvTitle"></h3><button class="btn sm" id="mvBack">✕ Đóng</button></div>
+      <div id="mvMeta" class="th-meta"></div>
+      <div id="eps" class="eps"></div>
+      <p id="mvDesc" class="th-desc"></p>
+      <div id="mvAdmin" class="hidden"><button id="mvDel" class="btn sm">Xóa phim này</button></div>
+    </div>
   </div>
 
-  <div class="mtools">
-    <input id="mvSearch" class="fld" placeholder="Tìm phim..." autocomplete="off">
-    <div id="genres" class="genres"></div>
+  <div id="mvHero" class="mv-hero hidden"></div>
+
+  <div class="mfilter">
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="mvSearch" class="fld" placeholder="Tìm phim..." autocomplete="off">
+    </div>
   </div>
+  <div id="genres" class="genres"></div>
   <div id="mvStatus" class="status">Đang tải phim...</div>
-  <div id="mgrid" class="mgrid"></div>
+  <div id="mvRows"></div>
   <div style="text-align:center;margin-top:16px"><button id="mvMore" class="btn hidden">Xem thêm phim</button></div>
 </section>
 
@@ -602,20 +741,26 @@ max-width:calc(100% - 32px);text-align:center
   <div class="head"><h2>Cộng đồng</h2></div>
   <div id="cmMe" class="me"></div>
 
-  <h3 class="subh">💬 Chat chung</h3>
-  <div class="chat">
-    <div id="msgs" class="msgs"></div>
-    <div class="chat-in">
-      <input id="chatIn" class="fld" maxlength="500" placeholder="Nhắn tin..." autocomplete="off">
-      <button id="chatSend" class="btn red">Gửi</button>
+  <div class="cm-grid">
+    <div class="cm-main">
+      <div id="composer" class="card"></div>
+      <div id="feed"></div>
+      <div style="text-align:center;margin-top:16px"><button id="feedMore" class="btn hidden">Xem thêm</button></div>
     </div>
-  </div>
 
-  <h3 class="subh">📰 Bảng tin</h3>
-  <div id="composer" class="card"></div>
-  <div id="feed"></div>
-  <div style="text-align:center;margin-top:16px">
-    <button id="feedMore" class="btn hidden">Xem thêm</button>
+    <aside class="cm-side">
+      <div class="chat">
+        <div class="chat-h">
+          <div class="ch-ic">#</div>
+          <div><b>Phòng chat chung</b><small><i class="dot"></i><span id="onl">Trực tiếp</span></small></div>
+        </div>
+        <div id="msgs" class="msgs"></div>
+        <div class="chat-in">
+          <input id="chatIn" class="fld" maxlength="500" placeholder="Nhắn tin cho mọi người..." autocomplete="off">
+          <button id="chatSend" class="send" aria-label="Gửi"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4 21 12 3.4 3.6l-.1 6.5L15 12 3.3 13.9z"/></svg></button>
+        </div>
+      </div>
+    </aside>
   </div>
 </section>
 
@@ -763,6 +908,32 @@ và
 </div>
 </div>
 
+<!-- APP EDITOR MODAL -->
+<div id="appModal" class="ov">
+<div class="modal wide">
+<h3 id="apTitle">Thêm ứng dụng</h3>
+<input id="apName" placeholder="Tên ứng dụng" maxlength="80">
+<textarea id="apDesc" placeholder="Mô tả ngắn" maxlength="300"></textarea>
+<div class="two">
+<input id="apVer" placeholder="Phiên bản (vd: 1.0.0)" maxlength="20">
+<input id="apSize" placeholder="Dung lượng (vd: 24 MB)" maxlength="20">
+</div>
+<input id="apIcon" placeholder="Link icon (https://...)">
+<label class="note chk"><input id="apPro" type="checkbox">Chỉ gói Pro được tải</label>
+<h4>File IPA</h4>
+<input id="apFile" type="file" accept=".ipa,application/octet-stream">
+<div class="note" style="margin:-4px 0 10px">Chọn file .ipa để tải lên kho riêng của GuniOS (người dùng chỉ nhận link tạm 2 phút khi bấm tải). Gói Supabase Free giới hạn 50MB mỗi file. Hoặc dán link IPA ở dưới.</div>
+<input id="apUrl" placeholder="Hoặc dán link IPA (https://...)">
+<div id="apCur" class="note" style="margin-bottom:6px"></div>
+<div id="apMsg" class="msg"></div>
+<div class="acts">
+<button id="apDel" class="btn hidden">Xóa app</button>
+<button id="apSave" class="btn red">Lưu ứng dụng</button>
+</div>
+<div class="acts"><button class="btn" onclick="closeModal('appModal')">Đóng</button></div>
+</div>
+</div>
+
 <!-- POLICY MODAL -->
 <div id="polModal" class="ov">
 <div class="modal wide">
@@ -885,6 +1056,7 @@ $('heroLogin').classList.toggle('hidden',on);
 $('acct').classList.toggle('hidden',!on);
 $('btnUp').classList.toggle('hidden',pro);
 $('btnAdmin').classList.toggle('hidden',!adm);
+$('btnAddApp').classList.toggle('hidden',!adm);
 
 if(on){
 $('email').textContent=user.email||'';
@@ -1103,6 +1275,7 @@ const rb=el('button','btn sec','★ Đánh giá');
 rb.onclick=()=>openReviews(a);
 
 acts.append(b,rb);
+if(isAdmin()){acts.classList.add('adm');const eb=el('button','btn sec','✎ Sửa');eb.onclick=()=>openAppEditor(a);acts.append(eb)}
 r.append(ic,inf,acts);
 return r;
 }
@@ -1147,11 +1320,18 @@ if(String(error.message).includes('pro_required'))openUpgrade();
 toast(errMsg(error),'err');
 return;
 }
-if(!isURL(data)){toast('Link IPA không hợp lệ.','err');return}
+let url=data;
+if(typeof data==='string'&&data.startsWith('ipa:')){
+const fname=String(a.name||'app').replace(/[^\w.-]+/g,'_')+'.ipa';
+const s=await db.storage.from('ipa').createSignedUrl(data.slice(4),120,{download:fname});
+if(s.error){toast(errMsg(s.error),'err');return}
+url=s.data.signedUrl;
+}
+if(!isURL(url)){toast('Link IPA không hợp lệ.','err');return}
 
 a.downloads=(a.downloads||0)+1;
 renderApps();
-location.assign(data);
+location.assign(url);
 };
 
 /* ---------- REVIEWS ---------- */
@@ -1292,7 +1472,25 @@ f.append(pick,ios,ta,msg,sub);
 }
 
 /* ---------- COMMUNITY ---------- */
-let chatCh=null,chatLoaded=false;
+let chatCh=null,chatLoaded=false,chatSeq=0,lastC={uid:null,ts:0,day:''};
+
+function relTime(s){
+const d=(Date.now()-new Date(s).getTime())/1000;
+if(d<45)return 'Vừa xong';
+if(d<3600)return Math.floor(d/60)+' phút trước';
+if(d<86400)return Math.floor(d/3600)+' giờ trước';
+if(d<604800)return Math.floor(d/86400)+' ngày trước';
+return new Date(s).toLocaleDateString('vi-VN');
+}
+function hue(str){let h=0;for(const c of String(str))h=(h*31+c.charCodeAt(0))%360;return h}
+function gradFor(t){const h=hue(t||'x');return 'linear-gradient(145deg,hsl('+h+' 70% 58%),hsl('+((h+60)%360)+' 65% 32%))'}
+function avatarEl(id,size,nameOverride){
+const n=nameOverride||nameOf(id),hh=hue(id||n);
+const a=el('div','avatar',(n[0]||'?').toUpperCase());
+a.style.background='linear-gradient(145deg,hsl('+hh+' 78% 62%),hsl('+((hh+45)%360)+' 70% 46%))';
+if(size){a.style.width=a.style.height=size+'px';a.style.fontSize=Math.round(size*.4)+'px'}
+return a;
+}
 
 function loginPrompt(box,text){
 box.innerHTML='';
@@ -1309,7 +1507,7 @@ const w=el('span','mod');
 const d=el('button','','Xóa');
 d.onclick=del;
 w.append(d);
-if(uid!==user.id){
+if(user&&uid!==user.id){
 const b=el('button','','Cấm');
 b.onclick=async()=>{
 if(!confirm('Cấm tài khoản này đăng bài, chat, bình luận?'))return;
@@ -1321,63 +1519,105 @@ w.append(b);
 return w;
 }
 
-/* chat */
+/* ----- chat ----- */
+const dayKey=s=>new Date(s).toDateString();
+function dayLabel(s){
+const d=new Date(s),t=new Date(),y=new Date(t);
+y.setDate(t.getDate()-1);
+if(d.toDateString()===t.toDateString())return 'Hôm nay';
+if(d.toDateString()===y.toDateString())return 'Hôm qua';
+return d.toLocaleDateString('vi-VN');
+}
+
 function stopChat(){
 if(chatCh){db.removeChannel(chatCh);chatCh=null}
 chatLoaded=false;
+chatSeq++;
+$('onl').textContent='Trực tiếp';
 }
 
-function addMsg(m,stick){
+function addMsg(m){
 const box=$('msgs');
 if($('m-'+m.id))return;
-const mine=user&&m.user_id===user.id;
-const b=el('div','msg-b'+(mine?' me':''));
-b.id='m-'+m.id;
-const h=el('div','msg-h');
-h.append(el('span','',nameOf(m.user_id)));
+const emp=box.querySelector('.status');
+if(emp)emp.remove();
+const near=box.scrollHeight-box.scrollTop-box.clientHeight<140;
+const dk=dayKey(m.created_at);
+if(dk!==lastC.day){
+box.append(el('div','day',dayLabel(m.created_at)));
+lastC={uid:null,ts:0,day:dk};
+}
+const mine=!!user&&m.user_id===user.id;
+const ts=new Date(m.created_at).getTime();
+const same=lastC.uid===m.user_id&&ts-lastC.ts<300000;
+const row=el('div','cmsg'+(mine?' me':'')+(same?' same':''));
+row.id='m-'+m.id;
+row.append(avatarEl(m.user_id,32));
+const b=el('div','bub');
+if(!mine&&!same){
+const nm=el('div','nm');
+nm.append(el('span','',nameOf(m.user_id)));
 const bd=badgeEl(m.user_id);
-if(bd)h.append(bd);
-h.append(el('span','msg-t',fmtTime(m.created_at)));
+if(bd)nm.append(bd);
 const mt=modTools(m.user_id,async()=>{
 const {error}=await db.from('chat_messages').delete().eq('id',m.id);
-if(error)toast(errMsg(error),'err');else b.remove();
+if(error)toast(errMsg(error),'err');else row.remove();
 });
-if(mt)h.append(mt);
-b.append(h,el('div','',m.content));
-const near=box.scrollHeight-box.scrollTop-box.clientHeight<120;
-box.append(b);
-if(stick||near||mine)box.scrollTop=box.scrollHeight;
+if(mt)nm.append(mt);
+b.append(nm);
+}
+b.append(el('span','',m.content));
+b.append(el('span','tm',new Date(m.created_at).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})));
+row.append(b);
+box.append(row);
+lastC={uid:m.user_id,ts,day:dk};
+if(near||mine)box.scrollTop=box.scrollHeight;
 }
 
 async function openChat(){
-const box=$('msgs');
-if(!user){stopChat();loginPrompt(box,'Đăng nhập để vào chat chung.');return}
+const box=$('msgs'),inp=$('chatIn');
+inp.disabled=!user;
+$('chatSend').disabled=!user;
+inp.placeholder=user?'Nhắn tin cho mọi người...':'Đăng nhập để nhắn tin';
+if(!user){
+if(chatCh){db.removeChannel(chatCh);chatCh=null}
+chatLoaded=false;chatSeq++;
+box.innerHTML='';
+loginPrompt(box,'Đăng nhập để vào phòng chat.');
+return;
+}
 if(chatLoaded&&chatCh)return;
+const my=++chatSeq;
 box.innerHTML='';
 box.append(el('div','status','Đang tải tin nhắn...'));
 const {data,error}=await db.from('chat_messages').select('*').order('created_at',{ascending:false}).limit(60);
+if(my!==chatSeq)return;
 box.innerHTML='';
+lastC={uid:null,ts:0,day:''};
 if(error){box.append(el('div','status err',errMsg(error)));return}
 const rows=(data||[]).reverse();
 await loadNames(rows.map(r=>r.user_id));
+if(my!==chatSeq)return;
 if(!rows.length)box.append(el('div','status','Chưa có tin nhắn. Hãy là người đầu tiên!'));
-rows.forEach(r=>addMsg(r,true));
+rows.forEach(addMsg);
 box.scrollTop=box.scrollHeight;
 chatLoaded=true;
 
 if(!chatCh){
-chatCh=db.channel('guni-chat')
+chatCh=db.channel('guni-chat',{config:{presence:{key:user.id}}})
 .on('postgres_changes',{event:'INSERT',schema:'public',table:'chat_messages'},async p=>{
 await loadNames([p.new.user_id]);
-const empty=box.querySelector('.status');
-if(empty)empty.remove();
-addMsg(p.new,false);
+addMsg(p.new);
 })
 .on('postgres_changes',{event:'DELETE',schema:'public',table:'chat_messages'},p=>{
 const x=$('m-'+p.old.id);
 if(x)x.remove();
 })
-.subscribe();
+.on('presence',{event:'sync'},()=>{
+const n=Object.keys(chatCh.presenceState()).length;
+$('onl').textContent=n>0?(n+' đang online'):'Trực tiếp';
+})
+.subscribe(st=>{if(st==='SUBSCRIBED')chatCh.track({t:Date.now()})});
 }
 }
 
@@ -1396,9 +1636,8 @@ toast(errMsg(error),'err');
 }else{
 inp.value='';
 await loadNames([user.id]);
-const empty=$('msgs').querySelector('.status');
-if(empty)empty.remove();
-addMsg(data,true);
+addMsg(data);
+$('msgs').scrollTop=$('msgs').scrollHeight;
 }
 setTimeout(()=>{chatBusy=false},1500);
 inp.focus();
@@ -1406,30 +1645,48 @@ inp.focus();
 $('chatSend').onclick=sendChat;
 $('chatIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();sendChat()}});
 
-/* feed */
+/* ----- feed ----- */
 const PAGE=10;
-let feedPage=0,feedBusy=false,postImg=null;
+let feedPage=0,feedBusy=false,feedSeq=0,postImg=null;
 
 function renderCompose(){
 const c=$('composer');
 if(!c)return;
 c.innerHTML='';
+c.className='card composer-card';
 postImg=null;
-if(!user){loginPrompt(c,'Đăng nhập để xem và tương tác.');return}
-if(!isPro()){
-const p=el('div','note','Chỉ thành viên gói Pro mới được đăng bài và hình ảnh. Bạn vẫn có thể xem, thích và bình luận. ');
-const b=el('button','btn red sm','Nâng cấp Pro');
-b.onclick=openUpgrade;
-p.append(b);
-c.append(p);
+
+if(!user){
+const w=el('div','lock');
+w.append(el('div','lk-i','👋'));
+const t=el('div','lk-b');
+t.append(el('div','lk-t','Tham gia cộng đồng GuniOS'),el('div','note','Đăng nhập để chat, thích và bình luận.'));
+const b=el('button','btn red','Đăng nhập');
+b.onclick=openAuth;
+w.append(t,b);
+c.append(w);
 return;
 }
-const w=el('div','composer');
+if(!isPro()){
+const w=el('div','lock');
+w.append(el('div','lk-i','🔒'));
+const t=el('div','lk-b');
+t.append(el('div','lk-t','Đăng bài dành cho thành viên Pro'),el('div','note','Bạn vẫn có thể xem, thích và bình luận bài viết của mọi người.'));
+const b=el('button','btn red','Nâng cấp Pro');
+b.onclick=openUpgrade;
+w.append(t,b);
+c.append(w);
+return;
+}
+
+const top=el('div','cp-top');
+top.append(avatarEl(user.id,42,(user.email||'?').split('@')[0]));
 const ta=document.createElement('textarea');
 ta.className='fld';
 ta.maxLength=2000;
+ta.rows=2;
 ta.placeholder='Bạn đang nghĩ gì?';
-ta.rows=3;
+top.append(ta);
 const pv=document.createElement('img');
 pv.className='preview hidden';
 pv.alt='';
@@ -1437,12 +1694,13 @@ const file=document.createElement('input');
 file.type='file';
 file.accept='image/jpeg,image/png,image/webp';
 file.className='hidden';
-const pick=el('button','btn sm','📷 Thêm ảnh');
+const pick=el('button','btn sm','📷 Ảnh');
 pick.type='button';
 pick.onclick=()=>file.click();
-const clr=el('button','btn sm hidden','Bỏ ảnh');
+const clr=el('button','btn sm hidden','✕ Bỏ ảnh');
 clr.type='button';
-clr.onclick=()=>{postImg=null;file.value='';pv.classList.add('hidden');clr.classList.add('hidden')};
+const reset=()=>{postImg=null;file.value='';pv.classList.add('hidden');clr.classList.add('hidden')};
+clr.onclick=reset;
 file.onchange=async()=>{
 const f=file.files[0];
 if(!f)return;
@@ -1455,7 +1713,6 @@ clr.classList.remove('hidden');
 }catch(e){toast(e.message,'err');file.value=''}
 };
 const send=el('button','btn red','Đăng bài');
-send.style.marginLeft='auto';
 send.onclick=async()=>{
 const text=ta.value.trim();
 if(!text&&!postImg){toast('Nhập nội dung hoặc chọn ảnh.','err');return}
@@ -1473,7 +1730,7 @@ if(path)await db.storage.from('community').remove([path]);
 throw error;
 }
 ta.value='';
-clr.onclick();
+reset();
 toast('Đã đăng bài.');
 await loadFeed(true);
 }catch(e){
@@ -1482,10 +1739,9 @@ toast(errMsg(e),'err');
 send.disabled=false;
 }
 };
-const row=el('div','composer-row');
-row.append(pick,clr,send);
-w.append(ta,pv,file,row);
-c.append(w);
+const bar=el('div','cp-bar');
+bar.append(pick,clr,send);
+c.append(top,pv,file,bar);
 }
 
 function compress(file){
@@ -1512,13 +1768,16 @@ img.src=u;
 });
 }
 
-let feedSeq=0;
 async function loadFeed(reset){
 if(feedBusy&&!reset)return;
 const my=++feedSeq;
 feedBusy=true;
 const box=$('feed');
-if(reset){feedPage=0;box.innerHTML='';box.append(el('div','status','Đang tải bài viết...'))}
+if(reset){
+feedPage=0;
+box.innerHTML='';
+for(let i=0;i<2;i++)box.append(el('div','skel'));
+}
 const from=feedPage*PAGE;
 const {data,error}=await db.from('posts')
 .select('*,likes(count),comments(count)')
@@ -1536,7 +1795,7 @@ const {data:lk}=await db.from('likes').select('post_id').eq('user_id',user.id).i
 liked=new Set((lk||[]).map(x=>x.post_id));
 }
 if(my!==feedSeq)return;
-if(reset&&!rows.length)box.append(el('div','status','Chưa có bài viết nào.'));
+if(reset&&!rows.length)box.append(el('div','status','Chưa có bài viết nào. Thành viên Pro hãy là người đăng bài đầu tiên!'));
 rows.forEach(p=>box.append(postEl(p,liked.has(p.id))));
 $('feedMore').classList.toggle('hidden',rows.length<PAGE);
 feedPage++;
@@ -1546,32 +1805,32 @@ $('feedMore').onclick=()=>loadFeed(false);
 function postEl(p,liked){
 const d=el('article','card post');
 const h=el('div','post-h');
-h.append(el('div','avatar',(nameOf(p.user_id)[0]||'?').toUpperCase()));
+h.append(avatarEl(p.user_id,42));
 const who=el('div','who');
-const b=el('b','',nameOf(p.user_id));
+const nb=el('b','',nameOf(p.user_id));
 const bd=badgeEl(p.user_id);
-if(bd)b.append(bd);
-who.append(b,el('span','',fmtTime(p.created_at)));
+if(bd)nb.append(bd);
+who.append(nb,el('span','',relTime(p.created_at)));
 h.append(who);
-const mt=user?modTools(p.user_id,async()=>{
-const {error}=await db.from('posts').delete().eq('id',p.id);
-if(error){toast(errMsg(error),'err');return}
-if(p.image_path)await db.storage.from('community').remove([p.image_path]);
-d.remove();
-}):null;
-if(mt)h.append(mt);
-else if(user&&p.user_id===user.id){
-const x=el('button','btn sm','Xóa');
-x.onclick=async()=>{
+
+const delPost=async()=>{
 if(!confirm('Xóa bài viết này?'))return;
 const {error}=await db.from('posts').delete().eq('id',p.id);
 if(error){toast(errMsg(error),'err');return}
 if(p.image_path)await db.storage.from('community').remove([p.image_path]);
 d.remove();
 };
+if(user){
+const mt=modTools(p.user_id,delPost);
+if(mt)h.append(mt);
+else if(p.user_id===user.id){
+const x=el('button','btn sm','Xóa');
+x.onclick=delPost;
 h.append(x);
 }
+}
 d.append(h);
+
 if(p.content)d.append(el('div','post-body',p.content));
 if(p.image_path){
 const url=db.storage.from('community').getPublicUrl(p.image_path).data.publicUrl;
@@ -1585,9 +1844,16 @@ d.append(im);
 }
 
 let lc=p.likes?.[0]?.count||0,cc=p.comments?.[0]?.count||0,isLiked=liked;
-const f=el('div','post-f');
-const lb=el('button','btn sm');
-const paintL=()=>{lb.textContent=(isLiked?'♥ ':'♡ ')+lc;lb.style.color=isLiked?'#ed2345':''};
+const stats=el('div','post-stats');
+const lcEl=el('span'),ccEl=el('span');
+stats.append(lcEl,ccEl);
+const paintStats=()=>{lcEl.textContent='♥ '+lc+' lượt thích';ccEl.textContent=cc+' bình luận'};
+paintStats();
+d.append(stats);
+
+const acts=el('div','post-acts');
+const lb=el('button','');
+const paintL=()=>{lb.textContent=(isLiked?'♥ Đã thích':'♡ Thích');lb.classList.toggle('liked',isLiked)};
 paintL();
 lb.onclick=async()=>{
 if(!user){openAuth();return}
@@ -1597,11 +1863,11 @@ const res=isLiked
 :await db.from('likes').insert({post_id:p.id});
 lb.disabled=false;
 if(res.error){toast(errMsg(res.error),'err');return}
-isLiked=!isLiked;lc+=isLiked?1:-1;paintL();
+isLiked=!isLiked;lc+=isLiked?1:-1;paintL();paintStats();
 };
-const cb=el('button','btn sm','💬 '+cc);
-f.append(lb,cb);
-d.append(f);
+const cb=el('button','','💬 Bình luận');
+acts.append(lb,cb);
+d.append(acts);
 
 const box=el('div','cbox hidden');
 let loaded=false;
@@ -1611,20 +1877,22 @@ const {data,error}=await db.from('comments').select('*').eq('post_id',p.id).orde
 if(error){box.append(el('div','status err',errMsg(error)));return}
 const rows=data||[];
 await loadNames(rows.map(r=>r.user_id));
-cc=rows.length;cb.textContent='💬 '+cc;
+cc=rows.length;paintStats();
 rows.forEach(c=>{
 const x=el('div','cm');
-x.append(el('b','',nameOf(c.user_id)),el('small','',fmtTime(c.created_at)));
-x.append(document.createElement('br'),document.createTextNode(c.content));
+x.append(avatarEl(c.user_id,30));
+const bb=el('div','cb');
+bb.append(el('b','',nameOf(c.user_id)),document.createTextNode(c.content),document.createElement('br'),el('small','',relTime(c.created_at)));
 if(user&&(isAdmin()||c.user_id===user.id)){
-const del=el('button','link','  xóa');
+const del=el('button','link','xóa');
 del.style.cssText='font-size:11px;margin-left:8px;color:#c8173c';
 del.onclick=async()=>{
 const {error:e2}=await db.from('comments').delete().eq('id',c.id);
 if(e2)toast(errMsg(e2),'err');else loadC();
 };
-x.append(del);
+bb.append(del);
 }
+x.append(bb);
 box.append(x);
 });
 if(user){
@@ -1647,6 +1915,7 @@ inw.append(inp,sd);
 box.append(inw);
 }else{
 const l=el('button','link','Đăng nhập để bình luận');
+l.style.marginTop='10px';
 l.onclick=openAuth;
 box.append(l);
 }
@@ -1660,9 +1929,7 @@ return d;
 }
 
 /* ---------- MOVIES ---------- */
-let movies=[],epsBy={},mvGenre='Tất cả',mvLoaded=false,curMovie=null,curEp=null;
-
-let mvShown=12;
+let movies=[],epsBy={},mvGenre='Tất cả',mvLoaded=false,curMovie=null,mvShown=12;
 $('mvSearch').addEventListener('input',()=>{mvShown=12;renderMovies()});
 $('mvMore').onclick=()=>{mvShown+=12;renderMovies()};
 
@@ -1687,10 +1954,77 @@ mvLoaded=true;
 renderMovies();
 }
 
+function posterEl(mv){
+const p=el('div','poster');
+const ch=(mv.title||'?')[0].toUpperCase();
+p.style.background=gradFor(mv.title);
+if(mv.poster&&isURL(mv.poster)){
+const i=new Image();
+i.src=mv.poster;i.alt='';i.loading='lazy';
+i.onerror=()=>{i.remove();p.textContent=ch};
+p.append(i);
+}else p.textContent=ch;
+return p;
+}
+
+function movieCard(mv){
+const c=el('div','mcard');
+c.append(posterEl(mv));
+if(mv.pro_only)c.append(el('span','badge pro','Pro'));
+const n=(epsBy[mv.id]||[]).length;
+const info=el('div','mi');
+info.append(el('h4','',mv.title),el('small','',[mv.year,n>1?n+' tập':null,mv.genre].filter(Boolean).join(' · ')));
+c.append(info);
+c.onclick=()=>showMovie(mv);
+return c;
+}
+
+function rail(title,list){
+const sec=el('div','rail-sec');
+const hd=el('div','rail-h');
+hd.append(el('h3','',title),el('span','note',list.length+' phim'));
+const r=el('div','rail');
+list.forEach(m=>r.append(movieCard(m)));
+sec.append(hd,r);
+return sec;
+}
+
+function renderHero(){
+const box=$('mvHero');
+box.innerHTML='';
+const mv=movies.find(m=>m.poster&&isURL(m.poster))||movies[0];
+if(!mv){box.classList.add('hidden');return}
+box.classList.remove('hidden');
+const bg=el('div','bg');
+if(mv.poster&&isURL(mv.poster))bg.style.backgroundImage='url("'+mv.poster.replace(/"/g,'%22')+'")';
+else bg.style.background=gradFor(mv.title);
+box.append(bg);
+
+const pic=el('div','pic');
+pic.append(posterEl(mv));
+box.append(pic);
+
+const inn=el('div','in');
+const tags=el('div','tags');
+tags.append(el('span','tag hot','Mới nhất'));
+if(mv.genre)tags.append(el('span','tag',mv.genre));
+if(mv.year)tags.append(el('span','tag',String(mv.year)));
+if(mv.pro_only)tags.append(el('span','tag','Pro'));
+inn.append(tags,el('h3','',mv.title));
+if(mv.description)inn.append(el('p','',mv.description));
+const cta=el('div','mv-cta');
+const pl=el('button','btn play','▶  Xem ngay');
+pl.onclick=()=>showMovie(mv,true);
+const dt=el('button','btn ghost','Chi tiết');
+dt.onclick=()=>showMovie(mv);
+cta.append(pl,dt);
+inn.append(cta);
+box.append(inn);
+}
+
 function renderMovies(){
-const st=$('mvStatus');
-const grid=$('mgrid');
-grid.innerHTML='';
+const st=$('mvStatus'),rows=$('mvRows');
+rows.innerHTML='';
 $('mvMore').classList.add('hidden');
 $('mvCount').textContent=movies.length+' phim';
 
@@ -1704,55 +2038,76 @@ b.onclick=()=>{mvGenre=g;mvShown=12;renderMovies()};
 gb.append(b);
 });
 
-const q=$('mvSearch').value.trim().toLowerCase();
-const list=movies.filter(x=>(mvGenre==='Tất cả'||x.genre===mvGenre)&&(!q||(x.title||'').toLowerCase().includes(q)));
+if(!movies.length){
+$('mvHero').classList.add('hidden');
+st.textContent='Chưa có phim nào.';st.className='status';st.classList.remove('hidden');
+return;
+}
 
-if(!movies.length){st.textContent='Chưa có phim nào.';st.className='status';st.classList.remove('hidden');return}
+const q=$('mvSearch').value.trim().toLowerCase();
+const filtering=!!q||mvGenre!=='Tất cả';
+
+if(!filtering){
+st.classList.add('hidden');
+renderHero();
+rows.append(rail('Mới cập nhật',movies.slice(0,14)));
+const byG={};
+movies.forEach(m=>{const g=(m.genre||'').trim();if(g)(byG[g]=byG[g]||[]).push(m)});
+Object.keys(byG).slice(0,5).forEach(g=>rows.append(rail(g,byG[g])));
+const pro=movies.filter(m=>m.pro_only);
+if(pro.length)rows.append(rail('Dành riêng cho Pro',pro));
+return;
+}
+
+$('mvHero').classList.add('hidden');
+const list=movies.filter(x=>(mvGenre==='Tất cả'||(x.genre||'').trim()===mvGenre)&&(!q||(x.title||'').toLowerCase().includes(q)));
 if(!list.length){st.textContent='Không tìm thấy phim phù hợp.';st.className='status';st.classList.remove('hidden');return}
 st.classList.add('hidden');
-
-list.slice(0,mvShown).forEach(mv=>{
-const c=el('div','mcard');
-const p=el('div','poster');
-const ch=(mv.title||'?')[0].toUpperCase();
-if(mv.poster&&isURL(mv.poster)){
-const i=new Image();
-i.src=mv.poster;i.alt='';i.loading='lazy';
-i.onerror=()=>{i.remove();p.textContent=ch};
-p.append(i);
-}else p.textContent=ch;
-const info=el('div','mi');
-const n=(epsBy[mv.id]||[]).length;
-info.append(el('h4','',mv.title),el('small','',[mv.year,n>1?n+' tập':null,mv.genre].filter(Boolean).join(' · ')));
-c.append(p,info);
-if(mv.pro_only)c.append(el('span','badge pro','Pro'));
-c.onclick=()=>showMovie(mv);
-grid.append(c);
-});
+const grid=el('div','mgrid');
+list.slice(0,mvShown).forEach(mv=>grid.append(movieCard(mv)));
+rows.append(grid);
 $('mvMore').classList.toggle('hidden',list.length<=mvShown);
 }
 
-function showMovie(mv){
-curMovie=mv;curEp=null;
+function showMovie(mv,auto){
+curMovie=mv;
 $('mvDetail').classList.remove('hidden');
 $('mvTitle').textContent=mv.title;
-$('mvMeta').textContent=[mv.year,mv.genre,mv.pro_only?'Chỉ gói Pro':'Miễn phí'].filter(Boolean).join(' · ');
+const meta=$('mvMeta');
+meta.innerHTML='';
+const list=epsBy[mv.id]||[];
+[mv.year,mv.genre,list.length?list.length+' tập':null].filter(Boolean).forEach(x=>meta.append(el('span','pill',String(x))));
+meta.append(el('span','pill'+(mv.pro_only?' prop':''),mv.pro_only?'Chỉ gói Pro':'Miễn phí'));
 $('mvDesc').textContent=mv.description||'';
 $('mvAdmin').classList.toggle('hidden',!isAdmin());
+
 const p=$('player');
 p.innerHTML='';
-p.textContent='Chọn một tập để xem';
 const box=$('eps');
 box.innerHTML='';
-const list=epsBy[mv.id]||[];
-if(!list.length){box.append(el('div','note','Phim chưa có tập nào.'))}
-list.forEach(ep=>{
-const b=el('button','',ep.title||('Tập '+ep.ep_number));
-b.onclick=()=>{box.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');playEp(ep)};
-box.append(b);
+box.classList.toggle('hidden',list.length<2);
+const btns=[];
+list.forEach((ep,i)=>{
+const b=el('button','',String(ep.ep_number));
+b.title=ep.title||('Tập '+ep.ep_number);
+b.onclick=()=>{btns.forEach(x=>x.classList.remove('on'));b.classList.add('on');playEp(ep)};
+btns.push(b);box.append(b);
 });
+
+if(!list.length){
+p.textContent='Phim chưa có tập nào.';
+}else if(list.length===1||auto){
+btns[0].click();
+}else{
+const ph=el('div','pl-ph');
+const inner=el('div');
+const ic=el('i','', '▶');
+inner.append(ic,el('div','','Chọn tập để bắt đầu xem'));
+ph.append(inner);
+ph.onclick=()=>btns[0].click();
+p.append(ph);
+}
 $('mvDetail').scrollIntoView({behavior:'smooth',block:'start'});
-if(list.length===1)box.firstChild.click();
 }
 
 $('mvBack').onclick=()=>{
@@ -1840,13 +2195,109 @@ v.preload='metadata';
 box.append(v);
 if(info.type==='hls'&&!v.canPlayType('application/vnd.apple.mpegurl')){
 loadHls().then(H=>{
-if(H&&H.isSupported()){const h=new H();h.loadSource(info.src);h.attachMedia(v)}
+if(H&&H.isSupported()){const hh=new H();hh.loadSource(info.src);hh.attachMedia(v)}
 else box.textContent='Trình duyệt không hỗ trợ phát HLS.';
 });
 }else{
 v.src=info.src;
 }
 }
+
+/* ---------- ADMIN: APPS ---------- */
+let editApp=null;
+const fmtSize=b=>b>=1073741824?(b/1073741824).toFixed(2)+' GB':(b/1048576).toFixed(1)+' MB';
+
+async function openAppEditor(a){
+if(!isAdmin())return;
+editApp=null;
+['apName','apDesc','apVer','apSize','apIcon','apUrl'].forEach(i=>$(i).value='');
+$('apPro').checked=false;
+$('apFile').value='';
+$('apCur').textContent='';
+$('apMsg').className='msg';
+$('apMsg').textContent='';
+$('apTitle').textContent=a?'Sửa ứng dụng':'Thêm ứng dụng';
+$('apDel').classList.toggle('hidden',!a);
+openModal('appModal');
+if(!a)return;
+$('apMsg').textContent='Đang tải...';
+const {data,error}=await db.rpc('admin_list_apps');
+$('apMsg').textContent='';
+if(error){$('apMsg').textContent=errMsg(error);return}
+const full=(data||[]).find(x=>String(x.id)===String(a.id))||a;
+editApp=full;
+$('apName').value=full.name||'';
+$('apDesc').value=full.desc||full.description||'';
+$('apVer').value=full.version||'';
+$('apSize').value=full.size||'';
+$('apIcon').value=full.icon||'';
+$('apPro').checked=!!full.pro_only;
+const cur=full.ipa?String(full.ipa):'';
+$('apCur').textContent=cur
+?('IPA hiện tại: '+(cur.startsWith('ipa:')?'file đã tải lên kho GuniOS':cur)+'. Để trống nếu giữ nguyên.')
+:'App này chưa có IPA.';
+}
+$('btnAddApp').onclick=()=>openAppEditor(null);
+
+$('apSave').onclick=async()=>{
+const m=$('apMsg');
+m.className='msg';
+m.textContent='';
+const name=$('apName').value.trim();
+if(!name){m.textContent='Nhập tên ứng dụng.';return}
+const url=$('apUrl').value.trim();
+const icon=$('apIcon').value.trim();
+const file=$('apFile').files[0];
+if(url&&!isURL(url)){m.textContent='Link IPA không hợp lệ.';return}
+if(icon&&!isURL(icon)){m.textContent='Link icon không hợp lệ.';return}
+if(file&&!/\.ipa$/i.test(file.name)){m.textContent='Chỉ chọn file .ipa.';return}
+
+const b=$('apSave');
+b.disabled=true;
+let uploaded=null,ipaVal=null,size=$('apSize').value.trim();
+try{
+if(file){
+m.textContent='Đang tải file lên ('+fmtSize(file.size)+'), vui lòng không đóng trang...';
+const path=(crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2))+'.ipa';
+const up=await db.storage.from('ipa').upload(path,file,{contentType:'application/octet-stream',upsert:false});
+if(up.error)throw up.error;
+uploaded=path;
+ipaVal='ipa:'+path;
+if(!size)size=fmtSize(file.size);
+}else if(url){
+ipaVal=url;
+}
+const desc=$('apDesc').value.trim();
+const payload={name,desc,description:desc,version:$('apVer').value.trim(),size,icon,pro_only:$('apPro').checked};
+if(editApp)payload.id=String(editApp.id);
+if(ipaVal)payload.ipa=ipaVal;
+const {error}=await db.rpc('admin_save_app',{p:payload});
+if(error)throw error;
+
+const old=editApp&&editApp.ipa?String(editApp.ipa):'';
+if(ipaVal&&old.startsWith('ipa:')&&old!==ipaVal)await db.storage.from('ipa').remove([old.slice(4)]);
+
+closeModal('appModal');
+toast(editApp?'Đã cập nhật ứng dụng.':'Đã thêm ứng dụng.');
+await loadApps();
+}catch(e){
+if(uploaded)await db.storage.from('ipa').remove([uploaded]);
+m.textContent=errMsg(e);
+}finally{
+b.disabled=false;
+}
+};
+
+$('apDel').onclick=async()=>{
+if(!editApp||!confirm('Xóa ứng dụng "'+editApp.name+'"? Không thể hoàn tác.'))return;
+const {error}=await db.rpc('admin_delete_app',{p_id:String(editApp.id)});
+if(error){$('apMsg').textContent=errMsg(error);return}
+const cur=editApp.ipa?String(editApp.ipa):'';
+if(cur.startsWith('ipa:'))await db.storage.from('ipa').remove([cur.slice(4)]);
+closeModal('appModal');
+toast('Đã xóa ứng dụng.');
+await loadApps();
+};
 
 /* ---------- ADMIN ---------- */
 function openAdmin(){
