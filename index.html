@@ -1,6 +1,5 @@
 
 
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -1045,6 +1044,51 @@ body.movie-page-active #sec-chat{display:none!important}
 }
 </style>
 
+
+
+<style id="gunios-v7-movie-chat-ads-polish">
+/* Movies: replace narrow horizontal rails with a balanced responsive poster grid. */
+#sec-movies .rail-sec{margin:22px 0 30px}
+#sec-movies .rail-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 13px}
+#sec-movies .rail{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;overflow:visible!important;padding:0!important}
+#sec-movies .rail .mcard{width:auto!important;min-width:0!important;max-width:none!important}
+#sec-movies .mcard{position:relative;overflow:hidden;border-radius:19px!important}
+#sec-movies .mcard .poster{aspect-ratio:2/3!important;height:auto!important;min-height:0!important}
+#sec-movies .mcard .mi{padding:11px 12px 13px!important}
+#sec-movies .mcard .mi h4{font-size:14px!important;line-height:1.3}
+#sec-movies .mcard .mi small{font-size:11px!important}
+#sec-movies .mcard .mv-card-admin-delete{position:absolute;right:9px;top:9px;z-index:5;border:0;border-radius:999px;background:rgba(20,20,35,.86);color:#fff;padding:7px 10px;font-size:11px;font-weight:800;box-shadow:0 4px 14px #0002}
+#sec-movies .mcard .mv-card-admin-delete:active{transform:scale(.96)}
+#sec-movies .mv-hero{margin-bottom:22px}
+@media(min-width:700px){#sec-movies .rail{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:18px!important}#sec-movies .mgrid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(max-width:390px){#sec-movies .rail{gap:10px!important}#sec-movies .mcard .mi{padding:9px!important}#sec-movies .mcard .mi h4{font-size:13px!important}}
+/* Chat: use more of the viewport and keep message bubbles compact. */
+#sec-chat .gn-chat-page{height:min(720px,calc(100dvh - 220px))!important;min-height:470px!important}
+#sec-chat .msgs{padding:16px 14px!important;gap:3px}
+#sec-chat .cmsg{max-width:82%!important;gap:7px!important;margin-top:8px!important}
+#sec-chat .bub{max-width:100%;padding:7px 10px 6px!important;font-size:13px!important;line-height:1.38!important;min-width:0!important;border-radius:15px 15px 15px 5px!important}
+#sec-chat .cmsg.me .bub{border-radius:15px 15px 5px 15px!important}
+#sec-chat .bub .nm{font-size:10.5px!important;margin-bottom:3px!important}
+#sec-chat .bub .tm{font-size:9px!important}
+#sec-chat .chat-h{padding:12px 15px!important}
+#sec-chat .chat-in{padding:10px 12px!important}
+@media(max-width:760px){#sec-chat .gn-chat-page{height:calc(100dvh - 215px)!important;min-height:480px!important;max-height:760px}#sec-chat .cmsg{max-width:84%!important}}
+/* Ad management and live placements. */
+.ad-manage-list{display:grid;gap:9px;margin:14px 0}
+.ad-manage-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px;border:1px solid var(--line);border-radius:14px;background:#faf9ff}
+.ad-manage-item strong{display:block;font-size:13px}
+.ad-manage-item small{display:block;color:var(--mute);font-size:11px}
+.ad-manage-actions{display:flex;gap:6px;flex:none;flex-wrap:wrap}
+.ad-manage-actions button{font-size:11px!important;padding:7px 9px!important}
+.watch-ad.has-ad{display:block;min-height:0;padding:13px;border-style:solid;border-color:#ece8f2;text-align:left;color:var(--ink);overflow:hidden}
+.watch-ad .live-ad-title{font-size:15px;font-weight:850;line-height:1.35;margin:9px 0 5px}
+.watch-ad .live-ad-body{font-size:13px;line-height:1.5;color:#62647b;white-space:pre-wrap}
+.watch-ad .live-ad-media{display:block;width:100%;max-height:260px;object-fit:contain;border-radius:12px;background:#f3f2f8;margin:8px 0}
+.watch-ad .live-ad-cta{display:inline-flex;margin-top:10px;padding:8px 13px;border-radius:999px;background:linear-gradient(110deg,#ed2345,#bd1237);color:#fff;text-decoration:none;font-weight:800;font-size:12px}
+.watch-ad .live-ad-sponsored{font-size:9px;font-weight:900;letter-spacing:1.1px;color:#a09bad}
+.watch-ad .live-ad-empty{min-height:100px;display:grid;place-items:center;color:#9a97aa;font-size:12px}
+</style>
+
 </head>
 
 <body>
@@ -1423,6 +1467,17 @@ và
 <label class="note" style="display:flex;align-items:center;margin-bottom:10px"><input id="mvfPro" type="checkbox">Chỉ gói Pro được xem</label>
 <div id="mvfMsg" class="msg"></div>
 <button id="mvfBtn" class="btn red" style="width:100%">Thêm phim</button>
+
+<h4>Quản lý quảng cáo phim</h4>
+<p class="note" style="margin:0 0 10px">Quảng cáo xuất hiện tại 2 vị trí bên cạnh trình phát phim. Chọn vị trí, tải ảnh/video hoặc tạo quảng cáo dạng bài viết.</p>
+<select id="adSlot"><option value="top">Vị trí quảng cáo 1</option><option value="bottom">Vị trí quảng cáo 2</option></select>
+<input id="adTitle" maxlength="140" placeholder="Tiêu đề quảng cáo">
+<textarea id="adBody" maxlength="3000" placeholder="Nội dung / mô tả quảng cáo"></textarea>
+<input id="adTargetUrl" type="url" placeholder="Link khi người xem nhấn (https://...)">
+<label class="note" style="display:flex;align-items:center;margin:8px 0">Ảnh hoặc video quảng cáo <input id="adMediaFile" type="file" accept="image/*,video/mp4,video/webm,video/quicktime"></label>
+<div id="adMsg" class="msg"></div>
+<button id="adPublish" class="btn red" style="width:100%" type="button">Đăng quảng cáo</button>
+<div id="adList" class="ad-manage-list"><div class="status">Đang tải quảng cáo...</div></div>
 
 <h4>Báo lỗi mới chưa xử lý</h4>
 <div id="adReviews"></div>
@@ -2563,7 +2618,8 @@ function posterEl(mv){
 function movieCard(mv){
  const c=el('div','mcard');c.append(posterEl(mv));if(mv.pro_only)c.append(el('span','badge pro','PRO'));
  const n=(epsBy[mv.id]||[]).length,info=el('div','mi');info.append(el('h4','',mv.title||'Phim'),el('small','',[mv.year,n?n+' tập':null,mv.genre].filter(Boolean).join(' · ')));c.append(info);
- c.setAttribute('role','button');c.setAttribute('tabindex','0');c.setAttribute('aria-label','Xem chi tiết '+mv.title);c.onclick=()=>showMovie(mv);c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showMovie(mv)}};return c;
+ if(isAdmin()){const del=el('button','mv-card-admin-delete','Xóa');del.type='button';del.setAttribute('aria-label','Xóa phim '+(mv.title||''));del.onclick=e=>{e.stopPropagation();deleteMovie(mv)};c.append(del);}
+ c.setAttribute('role','button');c.setAttribute('tabindex','0');c.setAttribute('aria-label','Xem chi tiết '+mv.title);c.onclick=()=>showMovie(mv);c.onkeydown=e=>{if(e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();showMovie(mv)}};return c;
 }
 function rail(title,list){if(!list.length)return null;const sec=el('div','rail-sec'),hd=el('div','rail-h');hd.append(el('h3','',title),el('span','note',list.length+' phim'));const r=el('div','rail');list.forEach(m=>r.append(movieCard(m)));sec.append(hd,r);return sec;}
 function renderHero(){
@@ -2573,13 +2629,25 @@ function renderHero(){
  const cta=el('div','mv-cta'),pl=el('button','btn play','▶  Xem ngay'),dt=el('button','btn ghost','Chi tiết');pl.onclick=()=>showMovie(mv,true);dt.onclick=()=>showMovie(mv);cta.append(pl,dt);inn.append(cta);box.append(inn);
 }
 function renderMovies(){
- const st=$('mvStatus'),rows=$('mvRows');rows.innerHTML='';$('mvMore').classList.add('hidden');$('mvCount').textContent=movies.length+' phim';
- const gs=['Tất cả',...new Set(movies.map(x=>(x.genre||'').trim()).filter(Boolean))];if(!gs.includes(mvGenre))mvGenre='Tất cả';const gb=$('genres');gb.innerHTML='';gs.forEach(g=>{const b=el('button',g===mvGenre?'on':'',g);b.onclick=()=>{mvGenre=g;mvShown=12;renderMovies()};gb.append(b)});
- if(!movies.length){$('mvHero').classList.add('hidden');st.textContent='Thư viện chưa có phim.';st.className='status';st.classList.remove('hidden');return}
- const q=$('mvSearch').value.trim().toLocaleLowerCase('vi'),filtering=!!q||mvGenre!=='Tất cả';
- if(!filtering){st.classList.add('hidden');renderHero();const fresh=rail('Mới cập nhật',movies.slice(0,16));if(fresh)rows.append(fresh);const byG={};movies.forEach(m=>{const g=(m.genre||'').trim();if(g)(byG[g]=byG[g]||[]).push(m)});Object.keys(byG).slice(0,8).forEach(g=>{const sec=rail(g,byG[g]);if(sec)rows.append(sec)});const pro=rail('Phim Pro',movies.filter(m=>m.pro_only));if(pro)rows.append(pro);return}
- $('mvHero').classList.add('hidden');const list=movies.filter(x=>(mvGenre==='Tất cả'||(x.genre||'').trim()===mvGenre)&&(!q||[x.title,x.genre,x.description,String(x.year||'')].some(v=>(v||'').toLocaleLowerCase('vi').includes(q))));
- if(!list.length){st.textContent='Không tìm thấy phim phù hợp.';st.className='status';st.classList.remove('hidden');return}st.classList.add('hidden');const grid=el('div','mgrid');list.slice(0,mvShown).forEach(mv=>grid.append(movieCard(mv)));rows.append(grid);$('mvMore').classList.toggle('hidden',list.length<=mvShown);
+ const st=$('mvStatus'),rows=$('mvRows');
+ rows.innerHTML='';$('mvMore').classList.add('hidden');$('mvCount').textContent=movies.length+' phim';
+ const gs=['Tất cả',...new Set(movies.map(x=>(x.genre||'').trim()).filter(Boolean))];
+ if(!gs.includes(mvGenre))mvGenre='Tất cả';
+ const gb=$('genres');gb.innerHTML='';
+ gs.forEach(g=>{const b=el('button',g===mvGenre?'on':'',g);b.onclick=()=>{mvGenre=g;mvShown=12;renderMovies()};gb.append(b)});
+ if(!movies.length){
+  $('mvHero').classList.add('hidden');st.textContent='Thư viện chưa có phim.';st.className='status';st.classList.remove('hidden');return;
+ }
+ const q=$('mvSearch').value.trim().toLocaleLowerCase('vi');
+ const list=movies.filter(x=>(mvGenre==='Tất cả'||(x.genre||'').trim()===mvGenre)&&(!q||[x.title,x.genre,x.description,String(x.year||'')].some(v=>(v||'').toLocaleLowerCase('vi').includes(q))));
+ if(!list.length){
+  $('mvHero').classList.add('hidden');st.textContent='Không tìm thấy phim phù hợp.';st.className='status';st.classList.remove('hidden');return;
+ }
+ st.classList.add('hidden');
+ if(!q&&mvGenre==='Tất cả')renderHero();else $('mvHero').classList.add('hidden');
+ const label=el('div','rail-h');label.append(el('h3','',q||mvGenre!=='Tất cả'?'Kết quả phim':'Tất cả phim'),el('span','note',list.length+' phim'));rows.append(label);
+ const grid=el('div','mgrid');list.slice(0,mvShown).forEach(mv=>grid.append(movieCard(mv)));rows.append(grid);
+ $('mvMore').classList.toggle('hidden',list.length<=mvShown);
 }
 function showMovie(mv){
  curMovie=mv;
@@ -2631,23 +2699,21 @@ $('mvBack').onclick=()=>{
  curMovie=null;
  window.scrollTo({top:0,behavior:'smooth'});
 };
-$('mvDel').onclick=async()=>{
- if(!curMovie||!isAdmin())return;
- if(!confirm('Xóa phim "'+curMovie.title+'" và toàn bộ tập? Không thể hoàn tác.'))return;
- const b=$('mvDel');b.disabled=true;b.textContent='Đang xóa…';
+async function deleteMovie(mv){
+ if(!mv||!isAdmin())return;
+ if(!confirm('Xóa phim "'+(mv.title||'')+'" và toàn bộ tập? Không thể hoàn tác.'))return;
+ const b=$('mvDel');if(b){b.disabled=true;b.textContent='Đang xóa…'}
  try{
-   const {data,error}=await db.rpc('admin_delete_movie',{p_movie_id:String(curMovie.id)});
+   const {data,error}=await db.rpc('admin_delete_movie',{p_movie_id:String(mv.id)});
    if(error)throw error;
    if(data&&data.ok===false)throw new Error(data.message||'Máy chủ không xác nhận xóa phim.');
    toast('Đã xóa phim và các tập liên quan.');
-   $('mvBack').click();
+   if(curMovie&&String(curMovie.id)===String(mv.id))$('mvBack').click();
    await loadMovies();
- }catch(e){
-   toast(errMsg(e),'err');
- }finally{
-   b.disabled=false;b.textContent='Xóa phim này';
- }
-};
+ }catch(e){toast(errMsg(e),'err');}
+ finally{if(b){b.disabled=false;b.textContent='Xóa phim này'}}
+}
+$('mvDel').onclick=()=>deleteMovie(curMovie);
 function playEp(ep){
  if(!ep?.id)return;
  if(!user){toast('Đăng nhập để xem phim.','err');openAuth();return}
@@ -2828,7 +2894,7 @@ function openAdmin(){
 if(!isAdmin())return;
 $('adTierMsg').textContent='';
 $('mvfMsg').textContent='';
-openModal('adModal');
+openModal('adModal');loadAdminAds();
 loadAdminReviews();
 }
 
@@ -2966,6 +3032,73 @@ $('gnAnnPublish').addEventListener('click',async()=>{
   finally{announcementBusy=false;btn.disabled=false;}
 });
 
+/* ---------- MOVIE ADS: ADMIN PUBLISHING + PUBLIC RENDERING ---------- */
+let adBusy=false;
+function adPublicUrl(path){return path?db.storage.from('site-ads').getPublicUrl(path).data.publicUrl:''}
+function safeAdLink(raw){try{const u=new URL(String(raw||''));return /^https?:$/.test(u.protocol)?u.href:''}catch{return ''}}
+function renderOneAd(slot,row){
+ const box=$(slot==='top'?'watchAdTop':'watchAdBottom');
+ if(!box)return;
+ const host=box.parentElement;host.classList.remove('has-ad');
+ box.replaceChildren();
+ if(!row){box.append(el('div','live-ad-empty','Vị trí quảng cáo'));return;}
+ host.classList.add('has-ad');
+ const wrap=el('div','live-ad-content');
+ wrap.append(el('div','live-ad-sponsored','QUẢNG CÁO'));
+ if(row.title)wrap.append(el('div','live-ad-title',row.title));
+ if(row.media_path){
+  const url=adPublicUrl(row.media_path);
+  if(row.media_type==='video'){const v=document.createElement('video');v.className='live-ad-media';v.src=url;v.controls=true;v.playsInline=true;v.preload='metadata';wrap.append(v);}
+  else if(row.media_type==='image'){const img=document.createElement('img');img.className='live-ad-media';img.src=url;img.alt=row.title||'Quảng cáo';img.loading='lazy';wrap.append(img);}
+ }
+ if(row.body)wrap.append(el('p','live-ad-body',row.body));
+ const link=safeAdLink(row.target_url);
+ if(link){const a=el('a','live-ad-cta','Tìm hiểu thêm');a.href=link;a.target='_blank';a.rel='noopener noreferrer';wrap.append(a);}
+ box.append(wrap);
+}
+async function loadWatchAds(){
+ const {data,error}=await db.from('site_ads').select('id,slot,title,body,media_path,media_type,target_url,starts_at,ends_at,is_active').eq('is_active',true).order('created_at',{ascending:false}).limit(50);
+ if(error){console.warn('GuniOS ads:',error);renderOneAd('top',null);renderOneAd('bottom',null);return;}
+ const now=Date.now(),rows=(data||[]).filter(x=>(!x.starts_at||new Date(x.starts_at).getTime()<=now)&&(!x.ends_at||new Date(x.ends_at).getTime()>now));
+ renderOneAd('top',rows.find(x=>x.slot==='top')||null);
+ renderOneAd('bottom',rows.find(x=>x.slot==='bottom')||null);
+}
+async function loadAdminAds(){
+ const box=$('adList');if(!box)return;
+ box.replaceChildren(el('div','status','Đang tải quảng cáo...'));
+ const {data,error}=await db.from('site_ads').select('*').order('created_at',{ascending:false}).limit(50);
+ box.replaceChildren();
+ if(error){box.append(el('div','status err','Không tải được quảng cáo. Hãy chạy SQL migration v7.'));return;}
+ const rows=data||[];
+ if(!rows.length){box.append(el('div','status','Chưa có quảng cáo nào.'));return;}
+ rows.forEach(row=>{
+  const item=el('div','ad-manage-item'),info=el('div','');
+  info.append(el('strong','',row.title||'Quảng cáo không tiêu đề'),el('small','',(row.slot==='top'?'Vị trí 1':'Vị trí 2')+' · '+(row.is_active?'Đang bật':'Đã tắt')+' · '+(row.media_type||'Bài viết')));
+  const actions=el('div','ad-manage-actions');
+  const toggle=el('button','btn sm',row.is_active?'Tắt':'Bật');toggle.type='button';toggle.onclick=async()=>{const {error:e}=await db.from('site_ads').update({is_active:!row.is_active}).eq('id',row.id);if(e)toast(errMsg(e),'err');else{toast('Đã cập nhật quảng cáo.');loadAdminAds();}};
+  const del=el('button','btn sm','Xóa');del.type='button';del.onclick=async()=>{if(!confirm('Xóa quảng cáo này?'))return;const {error:e}=await db.from('site_ads').delete().eq('id',row.id);if(e){toast(errMsg(e),'err');return;}if(row.media_path)await db.storage.from('site-ads').remove([row.media_path]);toast('Đã xóa quảng cáo.');loadAdminAds();};
+  actions.append(toggle,del);item.append(info,actions);box.append(item);
+ });
+}
+$('adPublish').addEventListener('click',async()=>{
+ if(!isAdmin()||adBusy)return;
+ const title=$('adTitle').value.trim(),body=$('adBody').value.trim(),target=safeAdLink($('adTargetUrl').value.trim()),file=$('adMediaFile').files[0]||null,msg=$('adMsg'),btn=$('adPublish'),slot=$('adSlot').value;
+ msg.textContent='';
+ if(!title&&!body&&!file){msg.textContent='Nhập tiêu đề, nội dung hoặc chọn ảnh/video.';return;}
+ if($('adTargetUrl').value.trim()&&!target){msg.textContent='Link quảng cáo phải bắt đầu bằng https:// hoặc http://.';return;}
+ if(file&&!(/^image\//.test(file.type)||/^video\/(mp4|webm|quicktime)$/.test(file.type))){msg.textContent='Chỉ hỗ trợ ảnh hoặc video MP4, WebM, MOV.';return;}
+ if(file&&file.size>80*1024*1024){msg.textContent='Tệp quảng cáo tối đa 80 MB.';return;}
+ adBusy=true;btn.disabled=true;msg.textContent='Đang tải và đăng quảng cáo...';let mediaPath=null;
+ try{
+  let mediaType=null;
+  if(file){const ext=(file.name.split('.').pop()||'bin').toLowerCase().replace(/[^a-z0-9]/g,'');mediaPath=user.id+'/'+Date.now()+'-'+crypto.randomUUID()+'.'+ext;mediaType=file.type.startsWith('video/')?'video':'image';const up=await db.storage.from('site-ads').upload(mediaPath,file,{contentType:file.type,upsert:false});if(up.error)throw up.error;}
+  const {error}=await db.from('site_ads').insert({slot,title:title||null,body:body||null,target_url:target||null,media_path:mediaPath,media_type:mediaType,created_by:user.id,is_active:true});
+  if(error)throw error;
+  $('adTitle').value='';$('adBody').value='';$('adTargetUrl').value='';$('adMediaFile').value='';msg.textContent='';toast('Đã đăng quảng cáo.');await loadAdminAds();
+ }catch(e){if(mediaPath)await db.storage.from('site-ads').remove([mediaPath]);msg.textContent=errMsg(e);}
+ finally{adBusy=false;btn.disabled=false;}
+});
+
 /* ---------- STATS ---------- */
 async function stats(){
 try{
@@ -3038,6 +3171,7 @@ const watchId=new URLSearchParams(location.search).get('watch');
 if(watchId){
  document.body.classList.add('watch-page-active');
  await initSession();
+ await loadWatchAds();
  await initWatchPage(watchId);
  return;
 }
