@@ -1,5 +1,6 @@
 
 
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -990,6 +991,60 @@ body.movie-page-active #sec-chat{display:none!important}
  .gn-ann-card time{white-space:normal}
 }
 </style>
+
+<style id="gunios-phase2-compact-chat-movies">
+/* Compact IPA cards: reduce visual weight while preserving every action. */
+#sec-apps #list{gap:12px}
+#sec-apps .row{grid-template-columns:76px minmax(0,1fr) 34px;gap:9px 13px;padding:15px 16px 13px;border-radius:22px}
+#sec-apps .ico{width:76px;height:76px;border-radius:18px}
+#sec-apps .rinfo h3{font-size:19px;margin-bottom:3px}
+#sec-apps .rinfo p{font-size:13px;line-height:1.4}
+#sec-apps .meta{font-size:11px;margin-top:5px;gap:4px}
+#sec-apps .row:after{width:34px;height:34px;font-size:25px}
+#sec-apps .row-acts{gap:8px;grid-template-columns:minmax(0,1fr) auto auto}
+#sec-apps .row-acts .btn{min-height:43px;padding:0 13px;border-radius:13px;font-size:13px}
+#sec-apps .row-acts .btn.sec{padding:0 12px;font-size:12px}
+@media(max-width:600px){
+ #sec-apps .row{grid-template-columns:64px minmax(0,1fr) 30px;padding:13px;gap:8px 11px;border-radius:19px}
+ #sec-apps .ico{width:64px;height:64px;border-radius:15px}
+ #sec-apps .rinfo h3{font-size:17px}
+ #sec-apps .rinfo p{font-size:12px}
+ #sec-apps .row:after{width:30px;height:30px;font-size:22px}
+ #sec-apps .row-acts{grid-template-columns:minmax(0,1fr) auto auto;gap:6px}
+ #sec-apps .row-acts .btn{min-height:40px;padding:0 9px;font-size:12px;border-radius:12px}
+ #sec-apps .row-acts .btn.sec{padding:0 9px;font-size:11px;white-space:nowrap}
+}
+/* Chat rooms toolbar and author labels */
+.gn-chat-roombar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:12px 0}
+.gn-chat-roombar select{min-width:0;flex:1;padding:11px 13px;border:1px solid #e7e5ef;border-radius:13px;background:#fff;color:var(--ink);font:inherit;font-size:13px}
+.gn-chat-room-actions{display:flex;gap:7px;flex-wrap:wrap}
+.gn-chat-room-composer,.gn-chat-join-panel{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin:10px 0 14px;padding:13px;border:1px solid #ece8f3;border-radius:17px;background:rgba(255,255,255,.88)}
+.gn-chat-room-composer input,.gn-chat-join-panel input{min-width:0;width:100%;padding:10px 11px;border:1px solid #e4e1ed;border-radius:11px;background:#fff;font:inherit;font-size:13px}
+.gn-chat-room-help{grid-column:1/-1;color:var(--mute);font-size:11px;line-height:1.5}
+.gn-chat-room-composer .btn,.gn-chat-join-panel .btn{white-space:nowrap}
+#sec-chat .chat-h>div:nth-child(2){min-width:0}
+#sec-chat #chatRoomTitle{display:block;overflow-wrap:anywhere}
+#sec-chat .bub .nm{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px;font-size:11px;font-weight:850;color:#55516f}
+#sec-chat .bub .nm .mod{margin-left:auto}
+#sec-chat .cmsg.me .bub .nm{color:#fff8fb}
+#sec-chat .cmsg.me .bub .nm .badge{background:rgba(255,255,255,.24)}
+#sec-chat .cmsg .bub{max-width:min(82%,620px)}
+#sec-chat .gn-chat-room-tag{white-space:nowrap}
+/* Movie catalogue never reserves an empty player area. The player exists only on the dedicated watch page. */
+#sec-movies:not(.movie-detail-mode) #mvDetail{display:none!important}
+#sec-movies #mvDetail #player,#sec-movies #mvDetail .player{display:none!important}
+#sec-movies .mv-hero:empty{display:none!important}
+#sec-movies #mvHero.hidden{display:none!important}
+@media(max-width:600px){
+ .gn-chat-roombar{align-items:stretch}
+ .gn-chat-room-actions{width:100%}
+ .gn-chat-room-actions .btn{flex:1}
+ .gn-chat-room-composer,.gn-chat-join-panel{grid-template-columns:1fr}
+ .gn-chat-room-help{grid-column:auto}
+ #sec-chat .cmsg .bub{max-width:88%}
+}
+</style>
+
 </head>
 
 <body>
@@ -1177,12 +1232,28 @@ body.movie-page-active #sec-chat{display:none!important}
 <!-- CHAT: separated from community, existing realtime chat IDs and handlers preserved -->
 <section id="sec-chat" class="sec gn-tab-hidden" aria-labelledby="chatTitle">
   <div class="head"><h2 id="chatTitle">Chat cộng đồng</h2><span>Trao đổi trực tiếp</span></div>
-  <div class="gn-chat-intro"><div><span class="gn-kicker">GUNIOS MESSENGER</span><h3>Kết nối cùng thành viên</h3><p>Trò chuyện nhanh trong phòng chat chung của GuniOS.</p></div><div class="gn-online-pill"><i class="dot"></i><span id="onl">Trực tiếp</span></div></div>
+  <div class="gn-chat-intro"><div><span class="gn-kicker">GUNIOS MESSENGER</span><h3>Kết nối cùng thành viên</h3><p>Trò chuyện trong phòng chung hoặc tạo phòng riêng có mật khẩu.</p></div><div class="gn-online-pill"><i class="dot"></i><span id="onl">Trực tiếp</span></div></div>
+  <div class="gn-chat-roombar">
+    <select id="chatRoomSelect" aria-label="Chọn phòng chat"><option value=""># Phòng chat chung</option></select>
+    <div class="gn-chat-room-actions"><button id="chatCreateRoomToggle" class="btn red sm" type="button">＋ Tạo phòng riêng</button></div>
+  </div>
+  <div id="chatRoomComposer" class="gn-chat-room-composer hidden">
+    <input id="chatRoomName" maxlength="60" placeholder="Tên phòng chat">
+    <input id="chatRoomPassword" type="password" minlength="6" maxlength="72" placeholder="Mật khẩu (ít nhất 6 ký tự)" autocomplete="new-password">
+    <button id="chatCreateRoom" class="btn red sm" type="button">Tạo phòng</button>
+    <small class="gn-chat-room-help">Chỉ thành viên có mật khẩu mới vào được. Admin có quyền truy cập phòng mà không cần mật khẩu.</small>
+  </div>
+  <div id="chatJoinPanel" class="gn-chat-join-panel hidden">
+    <input id="chatJoinPassword" type="password" maxlength="72" placeholder="Nhập mật khẩu phòng" autocomplete="current-password">
+    <button id="chatJoinRoom" class="btn red sm" type="button">Vào phòng</button>
+    <button id="chatCancelJoin" class="btn sm" type="button">Hủy</button>
+    <small class="gn-chat-room-help">Phòng riêng được bảo vệ bằng mật khẩu. Admin có thể vào trực tiếp.</small>
+  </div>
   <div class="chat gn-chat-page">
     <div class="chat-h">
       <div class="ch-ic">#</div>
-      <div><b>Phòng chat chung</b><small><i class="dot"></i> Thành viên GuniOS</small></div>
-      <span class="gn-chat-room-tag">PHÒNG CÔNG KHAI</span>
+      <div><b id="chatRoomTitle">Phòng chat chung</b><small><i class="dot"></i> <span id="chatRoomSubtitle">Thành viên GuniOS</span></small></div>
+      <span class="gn-chat-room-tag" id="chatRoomTag">PHÒNG CÔNG KHAI</span>
     </div>
     <div id="msgs" class="msgs" aria-live="polite"></div>
     <div class="chat-in">
@@ -1427,7 +1498,13 @@ user_not_found:'Không tìm thấy tài khoản với email này.',
 profile_missing:'Tài khoản này chưa có hồ sơ.',
 no_ipa:'Ứng dụng chưa có link IPA.',
 not_found:'Không tìm thấy dữ liệu.',
-bad_name:'Tên hiển thị phải từ 2 đến 30 ký tự.'
+bad_name:'Tên hiển thị phải từ 2 đến 30 ký tự.',
+room_password_invalid:'Mật khẩu phòng không đúng.',
+room_not_found:'Không tìm thấy phòng chat.',
+bad_room_name:'Tên phòng cần từ 3 đến 60 ký tự.',
+bad_room_password:'Mật khẩu phòng cần từ 6 đến 100 ký tự.',
+chat_content_blocked:'Tin nhắn bị bộ lọc an toàn chặn vì có dấu hiệu nội dung vi phạm.',
+chat_message_length_invalid:'Tin nhắn phải có từ 1 đến 500 ký tự.'
 };
 function errMsg(e){
 const m=(e&&e.message)||'';
@@ -2043,131 +2120,140 @@ w.append(b);
 return w;
 }
 
-/* ----- chat ----- */
+/* ----- chat: public room + password-protected private rooms ----- */
 const dayKey=s=>new Date(s).toDateString();
 function dayLabel(s){
-const d=new Date(s),t=new Date(),y=new Date(t);
-y.setDate(t.getDate()-1);
+const d=new Date(s),t=new Date(),y=new Date(t);y.setDate(t.getDate()-1);
 if(d.toDateString()===t.toDateString())return 'Hôm nay';
 if(d.toDateString()===y.toDateString())return 'Hôm qua';
 return d.toLocaleDateString('vi-VN');
 }
-
-function stopChat(){
-if(chatCh){db.removeChannel(chatCh);chatCh=null}
-chatLoaded=false;
-chatSeq++;
-$('onl').textContent='Trực tiếp';
+let activeChatRoomId=null,activeChatRoomName='Phòng chat chung',chatRooms=[],pendingJoinRoom=null;
+function stopChat(){if(chatCh){db.removeChannel(chatCh);chatCh=null}chatLoaded=false;chatSeq++;$('onl').textContent='Trực tiếp';}
+function renderChatRoomHeader(){
+ $('chatRoomTitle').textContent=activeChatRoomName;
+ $('chatRoomSubtitle').textContent=activeChatRoomId?'Phòng riêng · Thành viên được cấp quyền':'Thành viên GuniOS';
+ $('chatRoomTag').textContent=activeChatRoomId?'PHÒNG RIÊNG':'PHÒNG CÔNG KHAI';
 }
-
+async function loadChatRooms(){
+ const sel=$('chatRoomSelect');
+ const {data,error}=await db.rpc('list_chat_rooms');
+ sel.replaceChildren();
+ const pub=document.createElement('option');pub.value='';pub.textContent='# Phòng chat chung';sel.append(pub);
+ if(error){console.warn('GuniOS chat rooms:',error);$('chatCreateRoomToggle').disabled=true;$('chatCreateRoomToggle').title='Cần chạy SQL nâng cấp chat';const n=$('chatRoomSubtitle');if(n)n.textContent='Cần cấu hình SQL phòng chat';return;}
+ $('chatCreateRoomToggle').disabled=!user;
+ chatRooms=data||[];
+ chatRooms.forEach(r=>{const o=document.createElement('option');o.value=r.id;o.textContent='🔒 '+r.name+' · '+Number(r.member_count||0)+' thành viên';sel.append(o)});
+ sel.value=activeChatRoomId||'';
+}
 function addMsg(m){
-const box=$('msgs');
-if($('m-'+m.id))return;
-const emp=box.querySelector('.status');
-if(emp)emp.remove();
-const near=box.scrollHeight-box.scrollTop-box.clientHeight<140;
-const dk=dayKey(m.created_at);
-if(dk!==lastC.day){
-box.append(el('div','day',dayLabel(m.created_at)));
-lastC={uid:null,ts:0,day:dk};
+ const box=$('msgs');if($('m-'+m.id))return;
+ const emp=box.querySelector('.status');if(emp)emp.remove();
+ const near=box.scrollHeight-box.scrollTop-box.clientHeight<140;
+ const dk=dayKey(m.created_at);if(dk!==lastC.day){box.append(el('div','day',dayLabel(m.created_at)));lastC={uid:null,ts:0,day:dk};}
+ const mine=!!user&&m.user_id===user.id,ts=new Date(m.created_at).getTime();
+ const same=lastC.uid===m.user_id&&ts-lastC.ts<300000;
+ const row=el('div','cmsg'+(mine?' me':'')+(same?' same':''));row.id='m-'+m.id;
+ row.append(avatarEl(m.user_id,32));
+ const b=el('div','bub'),nm=el('div','nm');
+ nm.append(el('span','',nameOf(m.user_id)));
+ const bd=badgeEl(m.user_id);if(bd)nm.append(bd);
+ // Admin moderation controls are shown for every message, including the admin's own messages.
+ const mt=modTools(m.user_id,async()=>{
+   if(!isAdmin())return;
+   if(!confirm('Xóa tin nhắn này khỏi phòng chat?'))return;
+   const {error}=await db.from('chat_messages').delete().eq('id',m.id);
+   if(error)toast(errMsg(error),'err');else{row.remove();toast('Đã xóa tin nhắn.');}
+ });
+ if(mt)nm.append(mt);
+ b.append(nm,el('span','',m.content),el('span','tm',new Date(m.created_at).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})));
+ row.append(b);box.append(row);lastC={uid:m.user_id,ts,day:dk};if(near||mine)box.scrollTop=box.scrollHeight;
 }
-const mine=!!user&&m.user_id===user.id;
-const ts=new Date(m.created_at).getTime();
-const same=lastC.uid===m.user_id&&ts-lastC.ts<300000;
-const row=el('div','cmsg'+(mine?' me':'')+(same?' same':''));
-row.id='m-'+m.id;
-row.append(avatarEl(m.user_id,32));
-const b=el('div','bub');
-if(!mine&&!same){
-const nm=el('div','nm');
-nm.append(el('span','',nameOf(m.user_id)));
-const bd=badgeEl(m.user_id);
-if(bd)nm.append(bd);
-const mt=modTools(m.user_id,async()=>{
-const {error}=await db.from('chat_messages').delete().eq('id',m.id);
-if(error)toast(errMsg(error),'err');else row.remove();
-});
-if(mt)nm.append(mt);
-b.append(nm);
+async function switchChatRoom(room){
+ if(!user){openAuth();return}
+ if(room){
+   const meta=chatRooms.find(x=>x.id===room);
+   if(!meta)return;
+   if(!meta.is_member&&!isAdmin()){pendingJoinRoom=meta;$('chatJoinPanel').classList.remove('hidden');$('chatJoinPassword').value='';$('chatJoinPassword').focus();return;}
+   if(isAdmin()&&!meta.is_member){const {error}=await db.rpc('join_chat_room',{p_room_id:room,p_password:null});if(error){toast(errMsg(error),'err');return;}meta.is_member=true;}
+   activeChatRoomId=room;activeChatRoomName=meta.name;
+ }else{activeChatRoomId=null;activeChatRoomName='Phòng chat chung';}
+ $('chatJoinPanel').classList.add('hidden');$('chatRoomSelect').value=activeChatRoomId||'';renderChatRoomHeader();stopChat();await openChat();
 }
-b.append(el('span','',m.content));
-b.append(el('span','tm',new Date(m.created_at).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})));
-row.append(b);
-box.append(row);
-lastC={uid:m.user_id,ts,day:dk};
-if(near||mine)box.scrollTop=box.scrollHeight;
-}
-
 async function openChat(){
-const box=$('msgs'),inp=$('chatIn');
-inp.disabled=!user;
-$('chatSend').disabled=!user;
-inp.placeholder=user?'Nhắn tin cho mọi người...':'Đăng nhập để nhắn tin';
-if(!user){
-if(chatCh){db.removeChannel(chatCh);chatCh=null}
-chatLoaded=false;chatSeq++;
-box.innerHTML='';
-loginPrompt(box,'Đăng nhập để vào phòng chat.');
-return;
+ const box=$('msgs'),inp=$('chatIn');inp.disabled=!user;$('chatSend').disabled=!user;
+ inp.placeholder=user?'Nhắn tin cho '+activeChatRoomName+'...':'Đăng nhập để nhắn tin';
+ if(!user){if(chatCh){db.removeChannel(chatCh);chatCh=null}chatLoaded=false;chatSeq++;box.innerHTML='';loginPrompt(box,'Đăng nhập để vào phòng chat.');return;}
+ if(chatLoaded&&chatCh)return;
+ await loadChatRooms();renderChatRoomHeader();
+ const my=++chatSeq;box.innerHTML='';box.append(el('div','status','Đang tải tin nhắn...'));
+ let query=db.from('chat_messages').select('*').order('created_at',{ascending:false}).limit(60);
+ query=activeChatRoomId?query.eq('room_id',activeChatRoomId):query.is('room_id',null);
+ const {data,error}=await query;
+ if(my!==chatSeq)return;box.innerHTML='';lastC={uid:null,ts:0,day:''};
+ if(error){box.append(el('div','status err',errMsg(error)));return;}
+ const rows=(data||[]).reverse();await loadNames(rows.map(r=>r.user_id));if(my!==chatSeq)return;
+ if(!rows.length)box.append(el('div','status','Chưa có tin nhắn. Hãy là người đầu tiên!'));
+ rows.forEach(addMsg);box.scrollTop=box.scrollHeight;chatLoaded=true;
+ if(!chatCh){
+  const roomKey=activeChatRoomId||'public';
+  chatCh=db.channel('guni-chat-'+roomKey,{config:{presence:{key:user.id}}})
+   .on('postgres_changes',{event:'INSERT',schema:'public',table:'chat_messages'},async p=>{
+     if((p.new.room_id||null)!==(activeChatRoomId||null))return;
+     await loadNames([p.new.user_id]);addMsg(p.new);
+   })
+   .on('postgres_changes',{event:'DELETE',schema:'public',table:'chat_messages'},p=>{
+     if((p.old.room_id||null)!==(activeChatRoomId||null))return;
+     const x=$('m-'+p.old.id);if(x)x.remove();
+   })
+   .on('presence',{event:'sync'},()=>{const n=Object.keys(chatCh.presenceState()).length;$('onl').textContent=n>0?(n+' đang online'):'Trực tiếp';})
+   .subscribe(st=>{if(st==='SUBSCRIBED')chatCh.track({t:Date.now(),room:roomKey})});
+ }
 }
-if(chatLoaded&&chatCh)return;
-const my=++chatSeq;
-box.innerHTML='';
-box.append(el('div','status','Đang tải tin nhắn...'));
-const {data,error}=await db.from('chat_messages').select('*').order('created_at',{ascending:false}).limit(60);
-if(my!==chatSeq)return;
-box.innerHTML='';
-lastC={uid:null,ts:0,day:''};
-if(error){box.append(el('div','status err',errMsg(error)));return}
-const rows=(data||[]).reverse();
-await loadNames(rows.map(r=>r.user_id));
-if(my!==chatSeq)return;
-if(!rows.length)box.append(el('div','status','Chưa có tin nhắn. Hãy là người đầu tiên!'));
-rows.forEach(addMsg);
-box.scrollTop=box.scrollHeight;
-chatLoaded=true;
-
-if(!chatCh){
-chatCh=db.channel('guni-chat',{config:{presence:{key:user.id}}})
-.on('postgres_changes',{event:'INSERT',schema:'public',table:'chat_messages'},async p=>{
-await loadNames([p.new.user_id]);
-addMsg(p.new);
-})
-.on('postgres_changes',{event:'DELETE',schema:'public',table:'chat_messages'},p=>{
-const x=$('m-'+p.old.id);
-if(x)x.remove();
-})
-.on('presence',{event:'sync'},()=>{
-const n=Object.keys(chatCh.presenceState()).length;
-$('onl').textContent=n>0?(n+' đang online'):'Trực tiếp';
-})
-.subscribe(st=>{if(st==='SUBSCRIBED')chatCh.track({t:Date.now()})});
-}
-}
-
 let chatBusy=false;
-async function sendChat(){
-if(!user){openAuth();return}
-const inp=$('chatIn');
-const text=inp.value.trim();
-if(!text||chatBusy)return;
-chatBusy=true;
-$('chatSend').disabled=true;
-const {data,error}=await db.from('chat_messages').insert({content:text}).select().single();
-$('chatSend').disabled=false;
-if(error){
-toast(errMsg(error),'err');
-}else{
-inp.value='';
-await loadNames([user.id]);
-addMsg(data);
-$('msgs').scrollTop=$('msgs').scrollHeight;
+function chatModerationMessage(text){
+ const rules=[
+  [/\b(mua|bán|rao bán|cung cấp)\b.{0,35}\b(ma túy|heroin|cocaine|meth|súng|đạn|lựu đạn|vũ khí trái phép|giấy tờ giả|cccd giả|dữ liệu đánh cắp)\b/i,'Nội dung chào bán hàng hóa/dịch vụ bất hợp pháp không được phép đăng.'],
+  [/\b(phát tán|bán|chia sẻ)\b.{0,35}\b(ransomware|keylogger|stealer|mã độc đánh cắp|malware builder)\b/i,'Không cho phép phát tán hoặc mua bán mã độc.'],
+  [/\b(gửi|cho|xin)\b.{0,25}\b(otp|mật khẩu|password|private key|seed phrase)\b/i,'Không yêu cầu hoặc chia sẻ mã OTP, mật khẩu hay khóa bí mật.'],
+  [/\b(tao sẽ|tôi sẽ|mày sẽ)\b.{0,35}\b(giết|đâm|bắn|đánh chết)\b/i,'Nội dung đe dọa bạo lực không được phép đăng.']
+ ];
+ for(const [re,msg] of rules)if(re.test(text))return msg;
+ return '';
 }
-setTimeout(()=>{chatBusy=false},1500);
-inp.focus();
+async function sendChat(){
+ if(!user){openAuth();return;}const inp=$('chatIn'),text=inp.value.trim();if(!text||chatBusy)return;
+ const blocked=chatModerationMessage(text);if(blocked){toast(blocked,'err');return;}
+ chatBusy=true;$('chatSend').disabled=true;
+ const payload={content:text};if(activeChatRoomId)payload.room_id=activeChatRoomId;
+ const {data,error}=await db.from('chat_messages').insert(payload).select().single();
+ $('chatSend').disabled=false;
+ if(error){toast(errMsg(error),'err');}else{inp.value='';await loadNames([user.id]);addMsg(data);$('msgs').scrollTop=$('msgs').scrollHeight;}
+ chatBusy=false;inp.focus();
 }
 $('chatSend').onclick=sendChat;
 $('chatIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();sendChat()}});
+$('chatRoomSelect').addEventListener('change',e=>switchChatRoom(e.target.value||null));
+$('chatCreateRoomToggle').onclick=()=>{if(!user){openAuth();return;}$('chatRoomComposer').classList.toggle('hidden');$('chatRoomName').focus();};
+$('chatCreateRoom').onclick=async()=>{
+ if(!user){openAuth();return;}const name=$('chatRoomName').value.trim(),password=$('chatRoomPassword').value;
+ if(name.length<3||name.length>60){toast('Tên phòng cần từ 3 đến 60 ký tự.','err');return;}
+ if(password.length<6||new TextEncoder().encode(password).length>72){toast('Mật khẩu phòng cần từ 6 ký tự và tối đa 72 byte UTF-8.','err');return;}
+ const b=$('chatCreateRoom');b.disabled=true;
+ const {data,error}=await db.rpc('create_chat_room',{p_name:name,p_password:password});b.disabled=false;
+ if(error){toast(errMsg(error),'err');return;}
+ $('chatRoomName').value='';$('chatRoomPassword').value='';$('chatRoomComposer').classList.add('hidden');
+ await loadChatRooms();await switchChatRoom(data);toast('Đã tạo phòng chat riêng.');
+};
+$('chatJoinRoom').onclick=async()=>{
+ if(!pendingJoinRoom)return;const password=$('chatJoinPassword').value;
+ if(!password){toast('Nhập mật khẩu phòng để tiếp tục.','err');return;}
+ const b=$('chatJoinRoom');b.disabled=true;
+ const {data,error}=await db.rpc('join_chat_room',{p_room_id:pendingJoinRoom.id,p_password:password});b.disabled=false;
+ if(error||data!==true){toast(error?errMsg(error):'Mật khẩu không đúng.','err');return;}
+ const id=pendingJoinRoom.id;pendingJoinRoom=null;await loadChatRooms();await switchChatRoom(id);toast('Đã vào phòng chat.');
+};
+$('chatCancelJoin').onclick=()=>{$('chatJoinPanel').classList.add('hidden');pendingJoinRoom=null;$('chatRoomSelect').value=activeChatRoomId||'';};
 
 /* ----- feed ----- */
 const PAGE=10;
@@ -2481,8 +2567,8 @@ function movieCard(mv){
 }
 function rail(title,list){if(!list.length)return null;const sec=el('div','rail-sec'),hd=el('div','rail-h');hd.append(el('h3','',title),el('span','note',list.length+' phim'));const r=el('div','rail');list.forEach(m=>r.append(movieCard(m)));sec.append(hd,r);return sec;}
 function renderHero(){
- const box=$('mvHero');box.innerHTML='';const mv=movies.find(m=>m.poster&&isURL(m.poster))||movies[0];if(!mv){box.classList.add('hidden');return}box.classList.remove('hidden');
- const bg=el('div','bg');if(mv.poster&&isURL(mv.poster))bg.style.backgroundImage='url("'+mv.poster.replace(/"/g,'%22')+'")';else bg.style.background=gradFor(mv.title);box.append(bg);
+ const box=$('mvHero');box.innerHTML='';const mv=movies.find(m=>m.poster&&isURL(m.poster));if(!mv){box.classList.add('hidden');return}box.classList.remove('hidden');
+ const bg=el('div','bg');bg.style.backgroundImage='url("'+mv.poster.replace(/"/g,'%22')+'")';box.append(bg);
  const pic=el('div','pic');pic.append(posterEl(mv));box.append(pic);const inn=el('div','in'),tags=el('div','tags');tags.append(el('span','tag hot','ĐỀ XUẤT'));if(mv.genre)tags.append(el('span','tag',mv.genre));if(mv.year)tags.append(el('span','tag',String(mv.year)));if(mv.pro_only)tags.append(el('span','tag','PRO'));inn.append(tags,el('h3','',mv.title));if(mv.description)inn.append(el('p','',mv.description));
  const cta=el('div','mv-cta'),pl=el('button','btn play','▶  Xem ngay'),dt=el('button','btn ghost','Chi tiết');pl.onclick=()=>showMovie(mv,true);dt.onclick=()=>showMovie(mv);cta.append(pl,dt);inn.append(cta);box.append(inn);
 }
@@ -2529,7 +2615,7 @@ function showMovie(mv){
      const num=el('span','episode-number',String(ep.ep_number).padStart(2,'0'));
      const info=el('div','episode-info');
      info.append(el('strong','',ep.title||('Tập '+ep.ep_number)),el('small','',mv.title||'GuniOS Movies'));
-     const watch=el('button','btn red sm','▶ Xem tập');
+     const watch=el('button','btn red sm','▶ Xem phim');
      watch.type='button';
      watch.onclick=()=>playEp(ep);
      card.append(num,info,watch);
@@ -2966,3 +3052,4 @@ stats();
 </script>
 
 </body>
+</html>
