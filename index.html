@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -673,6 +674,53 @@ max-width:calc(100% - 32px);text-align:center
 @keyframes mvspin{to{transform:rotate(360deg)}}
 @media(max-width:640px){#sec-movies .mv-hero{min-height:320px;border-radius:22px}#sec-movies .mv-hero .pic{right:5%;width:32%;top:12%;bottom:12%;max-width:145px}#sec-movies .mv-hero .in{max-width:75%;padding:22px 18px}#sec-movies .mv-hero h3{font-size:28px}#sec-movies .mv-hero p{font-size:12px;-webkit-line-clamp:2}#sec-movies .mv-cta .btn{padding:10px 13px;font-size:12px}#sec-movies .rail .mcard{width:135px}#sec-movies .mgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 11px}#sec-movies .poster{border-radius:14px}#sec-movies .mcard h4{font-size:13px}#sec-movies .th-body{padding:16px}#sec-movies .th-top h3{font-size:19px}}
 @media(min-width:900px){#sec-movies .mgrid{grid-template-columns:repeat(auto-fill,minmax(175px,1fr))}}
+</style>
+<style id="gunios-movie-pro-ui">
+/* Scoped streaming/player polish */
+#sec-movies{color:#17182a}
+#sec-movies .theater{display:block!important;background:#fff!important;color:#17182a!important;border:1px solid #e8e8ef!important;border-radius:26px!important;overflow:hidden!important;margin:0 0 26px!important;box-shadow:0 18px 48px rgba(24,22,55,.12)!important}
+#sec-movies .player{aspect-ratio:16/9!important;min-height:0!important;background:#080910!important;position:relative!important;display:block!important;overflow:hidden!important}
+#sec-movies .player iframe,#sec-movies .player video{width:100%!important;height:100%!important;display:block!important;object-fit:contain!important;background:#080910!important}
+#sec-movies .th-body{padding:22px clamp(16px,4vw,34px) 28px!important;background:#fff!important;color:#17182a!important}
+#sec-movies .th-top{display:flex;align-items:center;justify-content:space-between;gap:12px!important;flex-wrap:wrap}
+#sec-movies .th-top h3{font-size:clamp(22px,4vw,34px)!important;letter-spacing:-.7px!important;color:#151528!important}
+#sec-movies .th-top .btn{border:1px solid #e5e5ec!important;background:#f6f6fa!important;color:#35354c!important;border-radius:12px!important}
+#sec-movies .th-meta{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 16px}
+#sec-movies .th-meta .pill{background:#f1f1f6!important;color:#50516b!important;border:1px solid #e5e5ed!important;border-radius:999px!important;padding:7px 12px!important}
+#sec-movies .th-desc{color:#62637a!important;font-size:15px!important;line-height:1.7!important;margin-top:18px!important}
+#sec-movies .eps{display:flex!important;gap:9px!important;flex-wrap:wrap!important;margin:18px 0!important}
+#sec-movies .eps button{min-width:48px!important;border-radius:12px!important;padding:10px 14px!important;background:#f4f4f8!important;color:#383950!important;border:1px solid #e5e5ee!important;font-weight:700!important}
+#sec-movies .eps button.on{background:linear-gradient(135deg,#ed2345,#bb1252)!important;color:white!important;border-color:transparent!important}
+#sec-movies .pl-ph{border-radius:14px!important;background:#f4f4f8!important;color:#4e506b!important;min-height:100px!important}
+#sec-movies .mv-hero{border-radius:26px!important;box-shadow:0 18px 42px rgba(22,20,50,.12)!important}
+#sec-movies .mcard{background:#fff!important;border:1px solid #e8e8ef!important;border-radius:18px!important;overflow:hidden!important;box-shadow:0 6px 18px rgba(25,20,60,.06)!important;transition:transform .2s,box-shadow .2s!important}
+#sec-movies .mcard:active{transform:scale(.98)}
+#sec-movies .poster{border-radius:0!important}
+#sec-movies .mi{padding:12px 13px 15px!important}
+#sec-movies .mi h4{color:#202036!important;font-size:15px!important}
+#sec-movies .mi small{color:#72738a!important}
+#sec-movies .rail{padding:4px 2px 12px!important;gap:14px!important}
+#sec-movies .rail .mcard{min-width:155px!important;width:155px!important}
+#sec-movies .mfilter .search{border:1px solid #e8e8ef!important;background:#fff!important;border-radius:16px!important;box-shadow:0 6px 20px rgba(22,20,50,.04)!important}
+#sec-movies .genres button.on{background:#ed2345!important;color:white!important;border-color:#ed2345!important}
+#sec-movies .mv-player-error{padding:24px;color:white;text-align:center;background:#11121c}
+@media(max-width:600px){#sec-movies .theater{border-radius:20px!important}#sec-movies .th-body{padding:16px!important}#sec-movies .player{aspect-ratio:16/9!important}#sec-movies .mv-hero{min-height:320px!important}#sec-movies .mv-hero .in{max-width:100%!important;padding:22px!important}#sec-movies .mv-hero .pic{display:none!important}#sec-movies .rail .mcard{min-width:138px!important;width:138px!important}}
+</style>
+
+<style id="movie-detail-page">
+#sec-movies.movie-detail-mode>.head,body.movie-page-active #tabs,#sec-movies.movie-detail-mode>#mvHero,#sec-movies.movie-detail-mode>.mfilter,#sec-movies.movie-detail-mode>#genres,#sec-movies.movie-detail-mode>#mvStatus,#sec-movies.movie-detail-mode>#mvRows,#sec-movies.movie-detail-mode>#mvMore{display:none!important}
+#sec-movies.movie-detail-mode>#mvDetail{display:block!important;position:relative;margin:0!important;border-radius:0!important;border:0!important;box-shadow:none!important;background:transparent!important}
+#sec-movies #mvDetail .player{width:100%;aspect-ratio:16/9;background:#070710;border-radius:18px;overflow:hidden}
+#sec-movies #mvDetail .th-body{padding:22px 0!important;background:transparent!important}
+#sec-movies #mvDetail .th-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#sec-movies #mvDetail .th-top h3{font-size:clamp(26px,5vw,38px);font-weight:850}
+#sec-movies #mvDetail .th-meta .pill{display:inline-flex;padding:7px 13px;border-radius:100px;background:#f1f1f7;color:#45455d;border:1px solid #e5e5ec}
+#sec-movies #mvDetail .th-desc{line-height:1.8;color:#65657a;margin:16px 0}
+#sec-movies #mvDetail .eps{display:flex;flex-wrap:wrap;gap:10px}
+#sec-movies #mvDetail .eps button{min-width:54px;padding:12px;border-radius:12px;background:#f1f1f6;border:1px solid #e4e4eb;color:#33344a;font-weight:750}
+#sec-movies #mvDetail .eps button.on{background:#ed2345;color:#fff;border-color:#ed2345}
+#sec-movies #mvDetail .pl-ph{padding:24px;border-radius:16px;background:#f4f4f8;color:#43445b;display:flex;justify-content:center;align-items:center;cursor:pointer}
+@media(max-width:600px){#sec-movies #mvDetail .player{border-radius:12px;margin:0 -1px}#sec-movies #mvDetail .th-body{padding:16px 0!important}}
 </style>
 </head>
 
@@ -2038,18 +2086,29 @@ function renderMovies(){
  if(!list.length){st.textContent='Không tìm thấy phim phù hợp.';st.className='status';st.classList.remove('hidden');return}st.classList.add('hidden');const grid=el('div','mgrid');list.slice(0,mvShown).forEach(mv=>grid.append(movieCard(mv)));rows.append(grid);$('mvMore').classList.toggle('hidden',list.length<=mvShown);
 }
 function showMovie(mv,auto){
- curMovie=mv;$('mvDetail').classList.remove('hidden');$('mvTitle').textContent=mv.title;const meta=$('mvMeta');meta.innerHTML='';const list=epsBy[mv.id]||[];[mv.year,mv.genre,list.length?list.length+' tập':null].filter(Boolean).forEach(x=>meta.append(el('span','pill',String(x))));meta.append(el('span','pill'+(mv.pro_only?' prop':''),mv.pro_only?'Chỉ gói Pro':'Miễn phí'));
- $('mvDesc').textContent=mv.description||'';$('mvAdmin').classList.toggle('hidden',!isAdmin());const p=$('player');p.innerHTML='';const box=$('eps');box.innerHTML='';box.classList.toggle('hidden',list.length<2);const btns=[];
+ curMovie=mv;document.body.classList.add('movie-page-active');const sec=$('sec-movies');sec.classList.add('movie-detail-mode');$('mvDetail').classList.remove('hidden');$('mvTitle').textContent=mv.title||'Phim';
+ const meta=$('mvMeta');meta.innerHTML='';const list=epsBy[mv.id]||[];[mv.year,mv.genre,list.length?list.length+' tập':null].filter(Boolean).forEach(x=>meta.append(el('span','pill',String(x))));meta.append(el('span','pill'+(mv.pro_only?' prop':''),mv.pro_only?'Chỉ gói Pro':'Miễn phí'));
+ $('mvDesc').textContent=mv.description||'Chưa có mô tả cho phim này.';$('mvAdmin').classList.toggle('hidden',!isAdmin());const p=$('player');p.innerHTML='';const box=$('eps');box.innerHTML='';box.classList.toggle('hidden',list.length<2);const btns=[];
  list.forEach(ep=>{const b=el('button','',String(ep.ep_number));b.title=ep.title||('Tập '+ep.ep_number);b.onclick=()=>{btns.forEach(x=>x.classList.remove('on'));b.classList.add('on');playEp(ep)};btns.push(b);box.append(b)});
- if(!list.length)p.textContent='Phim chưa có tập nào.';else if(list.length===1||auto)btns[0].click();else{const ph=el('div','pl-ph'),inner=el('div'),ic=el('i','','▶');inner.append(ic,el('div','','Chọn tập để bắt đầu xem'));ph.append(inner);ph.onclick=()=>btns[0].click();p.append(ph)}$('mvDetail').scrollIntoView({behavior:'smooth',block:'start'});
+ if(!list.length){p.innerHTML='<div class="pl-ph">Phim chưa có tập nào.</div>'}else if(auto||list.length===1){btns[0].click()}else{const ph=el('div','pl-ph'),inner=el('div'),ic=el('i','','▶');inner.append(ic,el('div','','Chọn tập để bắt đầu xem'));ph.append(inner);ph.onclick=()=>btns[0].click();p.append(ph)}
+ window.scrollTo({top:0,behavior:'smooth'});
 }
-$('mvBack').onclick=()=>{$('player').innerHTML='';$('mvDetail').classList.add('hidden');curMovie=null;$('mvHero').scrollIntoView({behavior:'smooth',block:'start'})};
+$('mvBack').onclick=()=>{ $('player').innerHTML='';$('mvDetail').classList.add('hidden');$('sec-movies').classList.remove('movie-detail-mode');document.body.classList.remove('movie-page-active');curMovie=null;window.scrollTo({top:0,behavior:'smooth'});};
 $('mvDel').onclick=async()=>{if(!curMovie||!confirm('Xóa phim "'+curMovie.title+'" và toàn bộ tập?'))return;const {error}=await db.from('movies').delete().eq('id',curMovie.id);if(error){toast(errMsg(error),'err');return}toast('Đã xóa phim.');$('mvBack').click();loadMovies();};
 async function playEp(ep){if(!user){toast('Đăng nhập để xem phim.','err');openAuth();return}if(curMovie.pro_only&&!isPro()){openUpgrade();return}const p=$('player');p.innerHTML='';p.innerHTML='<div class="mv-loading"><span class="mv-spinner"></span><span>Đang lấy đường dẫn phát…</span></div>';const {data,error}=await db.rpc('get_episode_url',{p_episode_id:ep.id});if(error){p.textContent=errMsg(error);if(String(error.message).includes('pro_required'))openUpgrade();return}buildPlayer(data);}
-function embedInfo(raw){let u;try{u=new URL(raw)}catch{return null}if(!/^https?:$/.test(u.protocol))return null;const h=u.hostname.replace(/^www\./,'');if(h==='drive.google.com'||h==='docs.google.com'){const m=u.pathname.match(/\/d\/([\w-]+)/);const id=m?m[1]:u.searchParams.get('id');if(id)return{type:'iframe',src:'https://drive.google.com/file/d/'+id+'/preview'}}if(h==='youtu.be'||h==='youtube.com'||h==='m.youtube.com'||h==='youtube-nocookie.com'){let id=null;if(h==='youtu.be')id=u.pathname.slice(1);else if(u.pathname==='/watch')id=u.searchParams.get('v');else{const m=u.pathname.match(/\/(?:embed|shorts)\/([\w-]+)/);if(m)id=m[1]}if(id&&/^[\w-]{6,}$/.test(id))return{type:'iframe',src:'https://www.youtube-nocookie.com/embed/'+id}}if(/\.m3u8(\?|$)/i.test(u.pathname+u.search))return{type:'hls',src:raw};return{type:'video',src:raw}}
+function embedInfo(raw){let u;try{u=new URL(String(raw||'').trim())}catch{return null}if(!/^https?:$/.test(u.protocol))return null;const h=u.hostname.replace(/^www\./,'');if(h==='drive.google.com'||h==='docs.google.com'){const m=u.pathname.match(/\/d\/([\w-]+)/);const id=m?m[1]:u.searchParams.get('id');if(id)return{type:'iframe',src:'https://drive.google.com/file/d/'+id+'/preview',provider:'drive',id}}if(h==='youtu.be'||h==='youtube.com'||h==='m.youtube.com'||h==='youtube-nocookie.com'){let id=null;if(h==='youtu.be')id=u.pathname.slice(1);else if(u.pathname==='/watch')id=u.searchParams.get('v');else{const m=u.pathname.match(/\/(?:embed|shorts)\/([\w-]+)/);if(m)id=m[1]}if(id&&/^[\w-]{6,}$/.test(id))return{type:'iframe',src:'https://www.youtube-nocookie.com/embed/'+id}}if(/\.m3u8(\?|$)/i.test(u.pathname+u.search))return{type:'hls',src:raw};return{type:'video',src:raw}}
 let hlsP=null;function loadHls(){if(window.Hls)return Promise.resolve(window.Hls);if(hlsP)return hlsP;hlsP=new Promise(r=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/hls.js@1';s.onload=()=>r(window.Hls||null);s.onerror=()=>r(null);document.head.append(s)});return hlsP;}
-function buildPlayer(url){const box=$('player');box.innerHTML='';const info=embedInfo(url);if(!info){box.textContent='Link video không hợp lệ.';return}if(info.type==='iframe'){const f=document.createElement('iframe');f.src=info.src;f.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='no-referrer';box.append(f);return}const v=document.createElement('video');v.controls=true;v.playsInline=true;v.preload='metadata';box.append(v);if(info.type==='hls'&&!v.canPlayType('application/vnd.apple.mpegurl')){loadHls().then(H=>{if(H&&H.isSupported()){const hh=new H();hh.loadSource(info.src);hh.attachMedia(v)}else box.textContent='Trình duyệt không hỗ trợ phát HLS.'})}else v.src=info.src;}
-
+function buildPlayer(url){
+ const box=$('player');box.innerHTML='';
+ const info=embedInfo(url);
+ if(!info){box.innerHTML='<div class=\"mv-player-error\">Đường dẫn video không hợp lệ.</div>';return}
+ if(info.type==='iframe'){
+  const f=document.createElement('iframe');f.src=info.src;f.title='Trình phát phim';f.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.loading='lazy';f.referrerPolicy='strict-origin-when-cross-origin';f.style.cssText='display:block;width:100%;height:100%;border:0;background:#000';box.append(f);return
+ }
+ const v=document.createElement('video');v.controls=true;v.playsInline=true;v.preload='metadata';v.setAttribute('controlsList','nodownload');box.append(v);
+ v.onerror=()=>{if(!box.querySelector('.mv-player-error')){const msg=document.createElement('div');msg.className='mv-player-error';msg.textContent='Không thể phát nguồn video này. Hãy kiểm tra URL, quyền truy cập hoặc định dạng video.';box.append(msg)}};
+ if(info.type==='hls'&&!v.canPlayType('application/vnd.apple.mpegurl')){loadHls().then(H=>{if(H&&H.isSupported()){const hh=new H();hh.loadSource(info.src);hh.attachMedia(v);hh.on(H.Events.ERROR,(e,d)=>{if(d.fatal){hh.destroy();v.dispatchEvent(new Event('error'))}})}else{v.src=info.src}})}else v.src=info.src
+}
 /* ---------- ADMIN: APPS ---------- */
 let editApp=null;
 const fmtSize=b=>b>=1073741824?(b/1073741824).toFixed(2)+' GB':(b/1048576).toFixed(1)+' MB';
@@ -2241,70 +2300,3 @@ if(r.key==='visits')$('stV').textContent=fmt(r.value);
 if(r.key==='downloads')$('stD').textContent=fmt(r.value);
 });
 }catch(e){}
-}
-
-/* ---------- POLICIES ---------- */
-const POL={
-privacy:[
-'Chính sách quyền riêng tư',
-'<p>Cập nhật: 26/11/2026</p>'+
-'<h4>Thông tin được xử lý</h4>'+
-'<p>GuniOS dùng Supabase Auth để quản lý tài khoản. Email và dữ liệu xác thực được xử lý qua Supabase, GuniOS không lưu mật khẩu trực tiếp.</p>'+
-'<h4>Nội dung bạn đăng</h4>'+
-'<p>Tin nhắn chat, bài viết, hình ảnh, bình luận và đánh giá bạn gửi được lưu trên Supabase và hiển thị cho người dùng khác cùng với tên hiển thị của bạn (mặc định là phần trước dấu @ của email, bạn có thể đổi trong mục Cộng đồng).</p>'+
-'<h4>Mục đích</h4>'+
-'<ul>'+
-'<li>Đăng ký, đăng nhập</li>'+
-'<li>Kiểm soát quyền tải ứng dụng, xem phim, đăng bài</li>'+
-'<li>Phân biệt gói Free, Pro và Admin</li>'+
-'<li>Tiếp nhận báo lỗi để khắc phục ứng dụng</li>'+
-'<li>Thống kê số lượt truy cập và lượt tải (không gắn với thông tin cá nhân)</li>'+
-'</ul>'+
-'<h4>Chia sẻ</h4>'+
-'<p>GuniOS không bán thông tin cá nhân.</p>'+
-'<h4>Liên hệ</h4>'+
-'<p>Admin: <a href="https://t.me/gunparh" target="_blank" rel="noopener">@gunparh</a></p>'
-],
-terms:[
-'Điều khoản sử dụng',
-'<p>Cập nhật: 26/11/2026</p>'+
-'<h4>Phạm vi</h4>'+
-'<p>GuniOS phân phối ứng dụng IPA, phim và nội dung do GuniOS phát triển hoặc được phép phân phối.</p>'+
-'<h4>Trách nhiệm người dùng</h4>'+
-'<ul>'+
-'<li>Sử dụng đúng mục đích, không trái pháp luật</li>'+
-'<li>Không khai thác hoặc phá hoại hệ thống</li>'+
-'<li>Không đăng nội dung vi phạm pháp luật, xúc phạm, quảng cáo rác hoặc lừa đảo</li>'+
-'<li>Kiểm tra thiết bị tương thích trước khi cài</li>'+
-'</ul>'+
-'<h4>Kiểm duyệt</h4>'+
-'<p>Admin có quyền xóa nội dung vi phạm và hạn chế tài khoản vi phạm mà không cần báo trước.</p>'+
-'<h4>Gói Pro và hoàn tiền</h4>'+
-'<p>Thanh toán qua Admin. Không hoàn tiền sau khi đã kích hoạt, trừ trường hợp lỗi từ phía GuniOS.</p>'+
-'<h4>Giới hạn trách nhiệm</h4>'+
-'<p>GuniOS không chịu trách nhiệm với thiệt hại do dùng sai mục đích hoặc thiết bị không tương thích.</p>'+
-'<h4>Liên hệ</h4>'+
-'<p>Admin: <a href="https://t.me/gunparh" target="_blank" rel="noopener">@gunparh</a></p>'
-]
-};
-
-function openPolicy(k){
-$('polTitle').textContent=POL[k][0];
-$('polBody').innerHTML=POL[k][1];
-openModal('polModal');
-}
-
-/* ---------- INIT ---------- */
-(async()=>{
-route();
-await initSession();
-loadApps();
-loadMovies();
-openChat();
-loadFeed(true);
-stats();
-})();
-</script>
-
-</body>
-</html>
