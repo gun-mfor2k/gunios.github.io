@@ -1,10 +1,17 @@
 
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fff7fa">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="GuniOS">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/gunios-192.png">
 <meta name="description" content="GuniOS — học lập trình, vibe coding, phát triển tweak và app iOS. Kho IPA, cộng đồng và phim.">
 <title>GuniOS — Kho IPA, Cộng đồng, Phim</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -1190,6 +1197,57 @@ body.movie-page-active #sec-chat{display:none!important}
 }
 </style>
 
+
+<style id="gunios-chat-final-iphone-pwa-v6">
+/* Chat-only viewport layout: flex children can shrink; message list owns scrolling. */
+#sec-chat{min-width:0}
+#sec-chat .gn-chat-page{
+  display:flex!important;flex-direction:column!important;min-height:0!important;
+  height:clamp(360px,calc(100dvh - 310px),740px)!important;
+  max-height:none!important;overflow:hidden!important;
+}
+#sec-chat .msgs{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#sec-chat .chat-in{flex:0 0 auto!important;position:relative;z-index:1;padding-bottom:max(9px,env(safe-area-inset-bottom))!important;background:#fff}
+#sec-chat .cmsg{max-width:82%!important;min-width:0}
+#sec-chat .cmsg .bub{max-width:100%!important;min-width:0;overflow-wrap:anywhere;word-break:break-word}
+#sec-chat .bub .nm{max-width:100%;align-items:center;flex-wrap:wrap}
+#sec-chat .bub .nm .mod{margin-left:0;flex-wrap:wrap}
+#chatDeleteRoom{background:#fff1f3;border-color:#ffd1da;color:#bd1237}
+#chatDeleteRoom:disabled{opacity:.6;cursor:wait}
+#toast{
+  z-index:5000!important;bottom:24px!important;left:50%!important;
+  transform:translate(-50%,14px)!important;opacity:0;
+  transition:transform .22s ease,opacity .22s ease!important;
+  max-width:min(440px,calc(100vw - 28px))!important;
+  white-space:normal!important;overflow-wrap:anywhere!important;
+  padding:11px 16px!important;border-radius:16px!important;
+  box-shadow:0 10px 28px rgba(24,16,45,.24)!important;
+}
+#toast.show{transform:translate(-50%,0)!important;opacity:1}
+body.gn-chat-active footer{margin-top:12px;padding-bottom:calc(26px + env(safe-area-inset-bottom))}
+@media(max-width:760px){
+  #sec-chat{padding-bottom:0!important}
+  #sec-chat>.head{margin-top:4px!important;margin-bottom:8px!important}
+  #sec-chat .gn-chat-roombar{margin-bottom:8px!important}
+  #sec-chat .gn-chat-page{height:clamp(180px,calc(var(--gn-visual-height,100dvh) - 310px),740px)!important;border-radius:18px!important}
+  #sec-chat .chat-h{min-height:54px!important;padding:8px 11px!important}
+  #sec-chat .msgs{padding:10px 9px!important}
+  #sec-chat .cmsg{max-width:82%!important;gap:6px!important}
+  #sec-chat .cmsg .bub{max-width:100%!important;padding:7px 9px 6px!important;font-size:12.5px!important}
+  #sec-chat .chat-in{padding:8px 9px max(8px,env(safe-area-inset-bottom))!important}
+  #sec-chat .chat-in .fld{flex:1 1 auto!important;width:0!important;min-width:0!important;height:44px!important}
+  #sec-chat .send{flex:0 0 44px!important;width:44px!important;height:44px!important}
+  #toast{bottom:calc(70px + env(safe-area-inset-bottom) + 14px)!important}
+  body.gn-chat-active footer{margin-top:10px;padding:6px 0 calc(18px + env(safe-area-inset-bottom))}
+}
+@media(max-width:380px){
+  #sec-chat .gn-chat-roombar{gap:6px!important}
+  #sec-chat .gn-chat-room-actions .btn{padding-inline:7px!important;font-size:10px!important}
+  #sec-chat .cmsg{max-width:82%!important}
+}
+@media(prefers-reduced-motion:reduce){#toast{transition:none!important}}
+</style>
+
 </head>
 
 <body>
@@ -1380,7 +1438,7 @@ body.movie-page-active #sec-chat{display:none!important}
   <div class="gn-chat-intro"><div><span class="gn-kicker">GUNIOS MESSENGER</span><h3>Kết nối cùng thành viên</h3><p>Trò chuyện trong phòng chung hoặc tạo phòng riêng có mật khẩu.</p></div><div class="gn-online-pill"><i class="dot"></i><span id="onl">Trực tiếp</span></div></div>
   <div class="gn-chat-roombar">
     <select id="chatRoomSelect" aria-label="Chọn phòng chat"><option value=""># Phòng chat chung</option></select>
-    <div class="gn-chat-room-actions"><button id="chatCreateRoomToggle" class="btn red sm" type="button">＋ Tạo phòng riêng</button></div>
+    <div class="gn-chat-room-actions"><button id="chatCreateRoomToggle" class="btn red sm" type="button">＋ Tạo phòng riêng</button><button id="chatDeleteRoom" class="btn sm hidden" type="button" aria-label="Xóa phòng chat">Xóa phòng</button></div>
   </div>
   <div id="chatRoomComposer" class="gn-chat-room-composer hidden" role="dialog" aria-modal="true" aria-labelledby="chatRoomDialogTitle">
     <div class="gn-chat-room-dialog">
@@ -1687,13 +1745,31 @@ const t=profile?.tier,e=profile?.tier_expires_at;
 return t==='admin'||(t==='pro'&&(!e||new Date(e)>new Date()));
 }
 
-function toast(m,t=''){
-const e=$('toast');
-e.textContent=m;
-e.className='show '+t;
-clearTimeout(tt);
-tt=setTimeout(()=>e.className='',2800);
+function clearToast(){
+ clearTimeout(tt);tt=null;
+ const e=$('toast');if(e){e.className='';e.textContent='';}
 }
+function toast(m,t=''){
+ const e=$('toast');
+ clearTimeout(tt);tt=null;
+ e.textContent=String(m??'');
+ e.className='';
+ // Restart the transition even when consecutive notifications share a type.
+ void e.offsetWidth;
+ e.className='show '+(t==='err'?'err':'');
+ tt=setTimeout(()=>{e.className='';tt=null;},2500);
+}
+function syncChatVisualViewport(){
+ const h=window.visualViewport?.height;
+ if(h&&Number.isFinite(h))document.documentElement.style.setProperty('--gn-visual-height',h+'px');
+}
+if(window.visualViewport){
+ syncChatVisualViewport();
+ window.visualViewport.addEventListener('resize',syncChatVisualViewport,{passive:true});
+ window.visualViewport.addEventListener('scroll',syncChatVisualViewport,{passive:true});
+}
+window.addEventListener('resize',syncChatVisualViewport,{passive:true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)clearToast();});
 
 const openModal=id=>$(id).classList.add('show');
 const closeModal=id=>$(id).classList.remove('show');
@@ -1714,6 +1790,8 @@ if(location.hash===target)route();else location.hash=target;
 }
 function route(){
 const plans=location.hash==='#plans';
+if(plans){document.body.classList.remove('gn-chat-active');clearToast();}
+else if(activeSection==='chat')document.body.classList.add('gn-chat-active');
 $('home').classList.toggle('hidden',plans);
 $('v-plans').classList.toggle('hidden',!plans);
 if(plans)scrollTo(0,0);
@@ -1723,6 +1801,7 @@ window.addEventListener('hashchange',route);
 const SECS=['apps','movies','community','chat'];
 let activeSection=null;
 function activateProfile(opts={}){
+  clearToast();document.body.classList.remove('gn-chat-active');
   activeSection=null;
   $('profilePage').classList.remove('hidden');
   SECS.forEach(k=>{const section=$('sec-'+k);if(section)section.classList.add('gn-tab-hidden');});
@@ -1732,6 +1811,7 @@ function activateProfile(opts={}){
 function activateSection(key,opts={}){
   if(!SECS.includes(key))return activateProfile(opts);
   activeSection=key;
+  if(key==='chat')document.body.classList.add('gn-chat-active');else{document.body.classList.remove('gn-chat-active');clearToast();}
   $('profilePage').classList.add('hidden');
   SECS.forEach(k=>{const section=$('sec-'+k);if(section)section.classList.toggle('gn-tab-hidden',k!==key);});
   document.querySelectorAll('#tabs button').forEach(b=>{const on=b.dataset.tab===key;b.classList.toggle('on',on);b.setAttribute('aria-current',on?'page':'false');});
@@ -2302,18 +2382,80 @@ function renderChatRoomHeader(){
  $('chatRoomTitle').textContent=activeChatRoomName;
  $('chatRoomSubtitle').textContent=activeChatRoomId?'Phòng riêng · Thành viên được cấp quyền':'Thành viên GuniOS';
  $('chatRoomTag').textContent=activeChatRoomId?'PHÒNG RIÊNG':'PHÒNG CÔNG KHAI';
+ renderChatRoomActions();
 }
 async function loadChatRooms(){
  const sel=$('chatRoomSelect');
  const {data,error}=await db.rpc('list_chat_rooms');
  sel.replaceChildren();
  const pub=document.createElement('option');pub.value='';pub.textContent='# Phòng chat chung';sel.append(pub);
- if(error){console.warn('GuniOS chat rooms:',error);$('chatCreateRoomToggle').disabled=true;$('chatCreateRoomToggle').title='Cần chạy SQL nâng cấp chat';const n=$('chatRoomSubtitle');if(n)n.textContent='Cần cấu hình SQL phòng chat';return;}
+ if(error){chatRooms=[];renderChatRoomActions();console.warn('GuniOS chat rooms:',error);$('chatCreateRoomToggle').disabled=true;$('chatCreateRoomToggle').title='Cần chạy SQL nâng cấp chat';const n=$('chatRoomSubtitle');if(n)n.textContent='Cần cấu hình SQL phòng chat';return;}
  $('chatCreateRoomToggle').disabled=!user;
  chatRooms=data||[];
  chatRooms.forEach(r=>{const o=document.createElement('option');o.value=r.id;o.textContent='🔒 '+r.name+' · '+Number(r.member_count||0)+' thành viên';sel.append(o)});
  sel.value=activeChatRoomId||'';
+ renderChatRoomActions();
 }
+function canDeleteActiveChatRoom(){
+ if(!user||!activeChatRoomId)return false;
+ const room=chatRooms.find(r=>String(r.id)===String(activeChatRoomId));
+ return !!room&&(isAdmin()||String(room.created_by||'')===String(user.id));
+}
+function renderChatRoomActions(){
+ const b=$('chatDeleteRoom');if(!b)return;
+ const allowed=canDeleteActiveChatRoom();
+ b.classList.toggle('hidden',!allowed);
+ b.disabled=!!chatDeleteBusy||!allowed;
+ b.textContent=chatDeleteBusy?'Đang xóa...':'Xóa phòng';
+}
+function chatDeleteRpcError(error){
+ const code=String(error?.code||'');
+ const msg=String(error?.message||error||'');
+ if(/login_required/i.test(msg))return 'Bạn cần đăng nhập để xóa phòng.';
+ if(/room_delete_forbidden|permission denied|not authorized|row-level security/i.test(msg))return 'Bạn không có quyền xóa phòng này.';
+ if(/room_not_found|room not found|no_data_found/i.test(msg))return 'Phòng không còn tồn tại hoặc đã được Admin khác xóa.';
+ if(code==='PGRST202'||/delete_chat_room.*(schema cache|not found)|function.*delete_chat_room.*does not exist/i.test(msg))return 'Không tìm thấy RPC delete_chat_room. Hãy kiểm tra triển khai RPC và làm mới schema cache Supabase.';
+ if(/failed to fetch|network|fetch error|connection|offline/i.test(msg))return 'Mất kết nối mạng. Vui lòng kiểm tra Internet rồi thử lại.';
+ return msg||'Không thể xóa phòng chat. Vui lòng thử lại.';
+}
+let chatDeleteBusy=false;
+async function deleteActiveChatRoom(){
+ if(chatDeleteBusy)return;
+ const roomId=activeChatRoomId;
+ const room=chatRooms.find(r=>String(r.id)===String(roomId));
+ if(!room||!canDeleteActiveChatRoom())return;
+ if(!confirm('Bạn chắc chắn muốn xóa phòng “'+room.name+'”?\nToàn bộ tin nhắn và thành viên của phòng sẽ bị xóa.'))return;
+ chatDeleteBusy=true;renderChatRoomActions();
+ try{
+   const {data,error}=await db.rpc('delete_chat_room',{p_room_id:roomId});
+   if(error)throw error;
+   if(data!==true)throw new Error('room_delete_forbidden: RPC không xác nhận xóa thành công.');
+   // Only mutate the visible room state after the server confirms success.
+   stopChat();
+   chatRooms=chatRooms.filter(r=>String(r.id)!==String(roomId));
+   activeChatRoomId=null;activeChatRoomName='Phòng chat chung';
+   $('chatRoomSelect').value='';$('chatJoinPanel').classList.add('hidden');
+   renderChatRoomHeader();
+   await loadChatRooms();
+   $('chatRoomSelect').value='';
+   await openChat();
+   toast('Đã xóa phòng “'+room.name+'”.');
+ }catch(error){
+   console.error('GuniOS delete chat room:',error);
+   toast(chatDeleteRpcError(error),'err');
+   // If another administrator removed this room, recover the stale view without claiming success.
+   if(/room_not_found|room not found|no_data_found/i.test(String(error?.message||error))){
+     await loadChatRooms();
+     if(!chatRooms.some(r=>String(r.id)===String(roomId))){
+       stopChat();activeChatRoomId=null;activeChatRoomName='Phòng chat chung';
+       $('chatRoomSelect').value='';renderChatRoomHeader();await openChat();
+     }
+   }
+ }finally{
+   chatDeleteBusy=false;renderChatRoomActions();
+ }
+}
+$('chatDeleteRoom').addEventListener('click',deleteActiveChatRoom);
 function addMsg(m){
  const box=$('msgs');if($('m-'+m.id))return;
  const emp=box.querySelector('.status');if(emp)emp.remove();
@@ -2349,6 +2491,7 @@ async function switchChatRoom(room){
  $('chatJoinPanel').classList.add('hidden');$('chatRoomSelect').value=activeChatRoomId||'';renderChatRoomHeader();stopChat();await openChat();
 }
 async function openChat(){
+ renderChatRoomActions();
  const box=$('msgs'),inp=$('chatIn');inp.disabled=!user;$('chatSend').disabled=!user;
  inp.placeholder=user?'Nhắn tin cho '+activeChatRoomName+'...':'Đăng nhập để nhắn tin';
  if(!user){if(chatCh){db.removeChannel(chatCh);chatCh=null}chatLoaded=false;chatSeq++;box.innerHTML='';loginPrompt(box,'Đăng nhập để vào phòng chat.');return;}
@@ -3345,6 +3488,3 @@ loadFeed(true);
 stats();
 })();
 </script>
-
-</body>
-</html>
