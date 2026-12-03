@@ -1248,6 +1248,61 @@ body.gn-chat-active footer{margin-top:12px;padding-bottom:calc(26px + env(safe-a
 @media(prefers-reduced-motion:reduce){#toast{transition:none!important}}
 </style>
 
+
+<style id="gunios-vsmov-onephase">
+#sec-movies .vsmov-shell{margin:0 0 28px;color:#17182a}
+#sec-movies .vsmov-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 16px}
+#sec-movies .vsmov-brand{display:flex;align-items:center;gap:10px}
+#sec-movies .vsmov-mark{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#ff8a00,#ff4b00);color:#fff;font-weight:950;font-style:italic;box-shadow:0 8px 20px #ff6b0028}
+#sec-movies .vsmov-brand strong{display:block;font-size:17px;line-height:1.25}
+#sec-movies .vsmov-brand small{display:block;color:#85849a;font-size:11px;margin-top:3px}
+#sec-movies .vsmov-switch{display:flex;gap:6px;padding:4px;background:#f0eff6;border:1px solid #e7e5ef;border-radius:13px}
+#sec-movies .vsmov-switch button{border:0;background:transparent;color:#6e6b80;border-radius:9px;padding:8px 12px;font-size:12px;font-weight:800}
+#sec-movies .vsmov-switch button.on{background:#fff;color:#d64a18;box-shadow:0 2px 8px #24203b12}
+#sec-movies .vsmov-searchbar{display:flex;gap:9px;margin:0 0 13px}
+#sec-movies .vsmov-searchbar input{flex:1;min-width:0;border:1px solid #e4e2ec;border-radius:13px;padding:12px 14px;background:#fff;color:#242238;outline:none}
+#sec-movies .vsmov-searchbar input:focus{border-color:#ff8a43;box-shadow:0 0 0 3px #ff8a4318}
+#sec-movies .vsmov-searchbar button{white-space:nowrap}
+#sec-movies .vsmov-filters{display:flex;gap:8px;overflow-x:auto;padding:2px 1px 12px;scrollbar-width:none}
+#sec-movies .vsmov-filters button{white-space:nowrap;border:1px solid #e8e6ef;background:#fff;color:#69677d;border-radius:99px;padding:7px 12px;font-size:11px;font-weight:750}
+#sec-movies .vsmov-filters button.on{background:#201d35;color:#fff;border-color:#201d35}
+#sec-movies .vsmov-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:19px 14px}
+#sec-movies .vsmov-card{min-width:0;cursor:pointer;position:relative}
+#sec-movies .vsmov-poster{aspect-ratio:2/3;border-radius:15px;overflow:hidden;background:linear-gradient(145deg,#26243a,#55516b);box-shadow:0 8px 20px #25203b18;position:relative}
+#sec-movies .vsmov-poster img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+#sec-movies .vsmov-card:hover .vsmov-poster img{transform:scale(1.045)}
+#sec-movies .vsmov-quality{position:absolute;left:7px;top:7px;background:#171526d9;color:#fff;border-radius:6px;padding:3px 6px;font-size:9px;font-weight:850}
+#sec-movies .vsmov-card strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;line-height:1.4;margin:8px 1px 3px;color:#27243a}
+#sec-movies .vsmov-card small{display:block;color:#89869b;font-size:10px;margin:0 1px}
+#sec-movies .vsmov-state{padding:25px 14px;text-align:center;color:#858297;background:#faf9fc;border:1px dashed #e4e1ec;border-radius:15px;font-size:13px}
+#sec-movies .vsmov-pager{display:flex;justify-content:center;align-items:center;gap:12px;margin:22px 0 8px}
+#sec-movies .vsmov-pager span{font-size:11px;color:#8a879a}
+#sec-movies .vsmov-detail{border:1px solid #e9e7ef;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 14px 36px #25203b12;margin-bottom:18px}
+#sec-movies .vsmov-detail-hero{min-height:210px;position:relative;display:flex;align-items:flex-end;padding:22px;color:#fff;background:#211d38 center/cover no-repeat}
+#sec-movies .vsmov-detail-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#11101df2,#1714249c 65%,#17142438)}
+#sec-movies .vsmov-detail-copy{position:relative;z-index:1;max-width:760px}
+#sec-movies .vsmov-detail-copy h3{font-size:clamp(21px,4vw,32px);line-height:1.2;margin:6px 0}
+#sec-movies .vsmov-detail-copy p{font-size:12px;color:#e4e1ee;max-width:650px}
+#sec-movies .vsmov-detail-body{padding:18px}
+#sec-movies .vsmov-meta{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+#sec-movies .vsmov-meta span{background:#f2f0f7;color:#5d5971;border-radius:99px;padding:5px 9px;font-size:10px;font-weight:750}
+#sec-movies .vsmov-server{border-top:1px solid #eeedf2;padding:13px 0 3px}
+#sec-movies .vsmov-server h4{font-size:12px;margin:0 0 9px;color:#49465d}
+#sec-movies .vsmov-episodes{display:flex;flex-wrap:wrap;gap:8px}
+#sec-movies .vsmov-episodes button{border:1px solid #e7e4ee;background:#fff;color:#464258;border-radius:9px;padding:8px 11px;font-size:11px;font-weight:750}
+#sec-movies .vsmov-episodes button:hover{border-color:#f27636;color:#d44b16}
+#sec-movies .vsmov-detail-actions{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}
+.vsmov-player-overlay{position:fixed;inset:0;z-index:10050;background:#080811ed;display:flex;align-items:center;justify-content:center;padding:16px}
+.vsmov-player-dialog{width:min(960px,100%);background:#141321;border:1px solid #ffffff20;border-radius:18px;overflow:hidden;color:#fff;box-shadow:0 25px 80px #0009}
+.vsmov-player-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 15px}
+.vsmov-player-head strong{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vsmov-player-head button{border:1px solid #ffffff25;background:#ffffff12;color:#fff;border-radius:9px;padding:6px 11px}
+.vsmov-player-screen{aspect-ratio:16/9;background:#000;position:relative}
+.vsmov-player-screen iframe,.vsmov-player-screen video{width:100%;height:100%;border:0;display:block;object-fit:contain;background:#000}
+.vsmov-player-note{padding:9px 14px;color:#aaa7bb;font-size:10px}
+@media(max-width:640px){#sec-movies .vsmov-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 11px}#sec-movies .vsmov-detail-hero{min-height:190px;padding:17px}#sec-movies .vsmov-detail-body{padding:14px}#sec-movies .vsmov-switch button{padding:8px 9px;font-size:10px}.vsmov-player-overlay{padding:8px}.vsmov-player-dialog{border-radius:12px}}
+</style>
+
 </head>
 
 <body>
@@ -1374,6 +1429,21 @@ body.gn-chat-active footer{margin-top:12px;padding-bottom:calc(26px + env(safe-a
 <section id="sec-movies" class="sec gn-tab-hidden">
   <div class="head"><h2>Phim</h2><span id="mvCount"></span></div>
 
+  <div class="vsmov-shell" id="vsmovShell">
+    <div class="vsmov-top">
+      <div class="vsmov-brand"><span class="vsmov-mark">VS</span><div><strong>Kho phim VSMOV</strong><small>Dữ liệu cập nhật từ API VSMOV · Không lưu trữ video tại GuniOS</small></div></div>
+      <div class="vsmov-switch" role="group" aria-label="Nguồn thư viện phim"><button id="vsmovSourceBtn" class="on" type="button">VSMOV</button><button id="guniosSourceBtn" type="button">Thư viện GuniOS</button></div>
+    </div>
+    <div id="vsmovBrowse">
+      <form class="vsmov-searchbar" id="vsmovSearchForm"><input id="vsmovSearch" type="search" placeholder="Tìm tên phim, diễn viên..." autocomplete="off"><button class="btn red" type="submit">Tìm phim</button></form>
+      <div id="vsmovGenres" class="vsmov-filters"><button class="on" type="button" data-vsmov-filter="latest">Mới cập nhật</button><button type="button" data-vsmov-filter="all">Tất cả phim</button></div>
+      <div id="vsmovState" class="vsmov-state">Đang kết nối kho phim VSMOV...</div>
+      <div id="vsmovGrid" class="vsmov-grid"></div>
+      <div id="vsmovPager" class="vsmov-pager hidden"><button id="vsmovPrev" class="btn sm" type="button">← Trước</button><span id="vsmovPageLabel">Trang 1</span><button id="vsmovNext" class="btn sm" type="button">Tiếp →</button></div>
+    </div>
+    <div id="vsmovDetail" class="vsmov-detail hidden"></div>
+  </div>
+  <div id="mvLegacy" class="hidden">
   <div id="mvDetail" class="theater hidden">
     <div id="mvDetailBanner" class="mv-detail-banner"></div>
     <div class="th-body">
@@ -1397,6 +1467,7 @@ body.gn-chat-active footer{margin-top:12px;padding-bottom:calc(26px + env(safe-a
   <div id="mvStatus" class="status">Đang tải phim...</div>
   <div id="mvRows"></div>
   <div style="text-align:center;margin-top:16px"><button id="mvMore" class="btn hidden">Xem thêm phim</button></div>
+  </div><!-- /mvLegacy -->
 </section>
 
 <!-- COMMUNITY -->
@@ -2897,6 +2968,164 @@ d.append(box);
 return d;
 }
 
+
+/* ---------- VSMOV ONE-PHASE INTEGRATION ---------- */
+const VSMOV_API='https://vsmov.com/api';
+let vsmovPage=1,vsmovMode='latest',vsmovKeyword='',vsmovItems=[],vsmovActiveDetail=null,vsmovGenres=[],vsmovBusy=false;
+const vsmovText=v=>String(v??'').trim();
+function vsmovPick(obj,keys,fallback=''){for(const k of keys){const v=obj?.[k];if(v!==undefined&&v!==null&&v!=='')return v;}return fallback;}
+function vsmovArray(payload){
+ if(Array.isArray(payload))return payload;
+ const candidates=[payload?.items,payload?.movies,payload?.results,payload?.list,payload?.data?.items,payload?.data?.movies,payload?.data?.results,payload?.data?.list,payload?.data,payload?.result?.items,payload?.result?.data];
+ return candidates.find(Array.isArray)||[];
+}
+function vsmovMovie(raw){
+ const x=raw?.movie||raw?.item||raw||{};
+ const genres=Array.isArray(x.category)?x.category.map(g=>typeof g==='string'?g:(g.name||g.title)).filter(Boolean):Array.isArray(x.genres)?x.genres.map(g=>typeof g==='string'?g:(g.name||g.title)).filter(Boolean):[];
+ return {raw:x,slug:vsmovText(vsmovPick(x,['slug','movie_slug','id'])),title:vsmovText(vsmovPick(x,['name','title','origin_name','original_name'],'Phim chưa có tên')),poster:vsmovText(vsmovPick(x,['poster_url','thumb_url','poster','thumb','image','cover_url'])),year:vsmovText(vsmovPick(x,['year','release_year','release_date'])).slice(0,4),quality:vsmovText(vsmovPick(x,['quality','lang','episode_current','status'])),genre:genres.join(' · '),description:vsmovText(vsmovPick(x,['content','description','overview','plot'])),episodes:x.episodes||raw?.episodes||[]};
+}
+async function vsmovFetch(path){
+ const url=VSMOV_API+path;
+ const controller=typeof AbortController!=='undefined'?new AbortController():null;
+ const timer=controller?setTimeout(()=>controller.abort(),16000):null;
+ try{
+  const res=await fetch(url,{method:'GET',headers:{Accept:'application/json'},mode:'cors',credentials:'omit',signal:controller?.signal});
+  if(!res.ok)throw new Error('VSMOV trả về HTTP '+res.status+'.');
+  const type=res.headers.get('content-type')||'';
+  if(type&&!type.includes('json'))throw new Error('Phản hồi VSMOV không phải JSON.');
+  return await res.json();
+ }catch(e){
+  if(e.name==='AbortError')throw new Error('Kết nối VSMOV quá thời gian. Vui lòng thử lại.');
+  if(e instanceof TypeError)throw new Error('Không thể kết nối API VSMOV. Có thể trình duyệt đang chặn CORS hoặc mạng không truy cập được vsmov.com.');
+  throw e;
+ }finally{if(timer)clearTimeout(timer);}
+}
+function vsmovSafeUrl(raw){try{const u=new URL(String(raw||''),location.href);return /^https?:$/.test(u.protocol)?u.href:''}catch{return ''}}
+function vsmovImageUrl(raw){return vsmovSafeUrl(raw)}
+function vsmovSetState(message,error=false){const elx=$('vsmovState');if(!elx)return;elx.textContent=message;elx.classList.toggle('err',!!error);elx.classList.remove('hidden');}
+function vsmovRenderCards(items){
+ const grid=$('vsmovGrid');grid.replaceChildren();
+ items.forEach(raw=>{
+  const mv=vsmovMovie(raw);if(!mv.slug)return;
+  const card=el('article','vsmov-card');card.tabIndex=0;card.setAttribute('role','button');card.setAttribute('aria-label','Xem chi tiết '+mv.title);
+  const poster=el('div','vsmov-poster');const image=vsmovImageUrl(mv.poster);
+  if(image){const img=document.createElement('img');img.src=image;img.alt='Poster '+mv.title;img.loading='lazy';img.decoding='async';img.onerror=()=>{img.remove();poster.textContent='VSMOV'};poster.append(img)}else poster.textContent='VSMOV';
+  if(mv.quality){const q=el('span','vsmov-quality',mv.quality);poster.append(q)}
+  card.append(poster,el('strong','',mv.title),el('small','',[mv.year,mv.genre].filter(Boolean).join(' · ')||'VSMOV'));
+  card.onclick=()=>vsmovOpenDetail(mv.slug,mv);card.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();vsmovOpenDetail(mv.slug,mv)}};
+  grid.append(card);
+ });
+ if(!items.length){vsmovSetState(vsmovKeyword?'Không tìm thấy phim phù hợp.':'Kho phim hiện chưa trả dữ liệu.',false);return;}
+ $('vsmovState').classList.add('hidden');
+}
+function vsmovUpdatePager(payload){
+ const meta=payload?.pagination||payload?.meta||payload?.data?.pagination||payload?.data?.meta||{};
+ const current=Number(meta.current_page||meta.page||payload?.current_page||vsmovPage)||vsmovPage;
+ const last=Number(meta.last_page||meta.total_pages||payload?.last_page||0);
+ const hasNext=last?current<last:(meta.has_more??meta.has_next??(vsmovItems.length>=24));
+ $('vsmovPager').classList.toggle('hidden',vsmovPage===1&&!hasNext);
+ $('vsmovPageLabel').textContent='Trang '+vsmovPage+(last?' / '+last:'');
+ $('vsmovPrev').disabled=vsmovPage<=1;$('vsmovNext').disabled=!hasNext;
+}
+async function vsmovLoad(page=1){
+ if(vsmovBusy)return;vsmovBusy=true;vsmovPage=page;$('vsmovGrid').replaceChildren();$('vsmovPager').classList.add('hidden');
+ vsmovSetState('Đang tải kho phim VSMOV...');
+ try{
+  let path;
+  if(vsmovMode==='search'&&vsmovKeyword)path='/tim-kiem?keyword='+encodeURIComponent(vsmovKeyword)+'&page='+page+'&limit=24';
+  else if(vsmovMode==='all')path='/danh-sach?page='+page+'&limit=24';
+  else path='/danh-sach/phim-moi-cap-nhat?page='+page;
+  const payload=await vsmovFetch(path);vsmovItems=vsmovArray(payload);vsmovRenderCards(vsmovItems);vsmovUpdatePager(payload);
+ }catch(e){vsmovItems=[];vsmovSetState((e.message||'Không tải được kho phim.')+' Bạn vẫn có thể chuyển sang Thư viện GuniOS để xem phim đã lưu trên Supabase.',true);}
+ finally{vsmovBusy=false;}
+}
+async function vsmovLoadGenres(){
+ try{
+  const payload=await vsmovFetch('/the-loai');vsmovGenres=vsmovArray(payload);
+  const box=$('vsmovGenres');box.replaceChildren();
+  const add=(label,mode,slug)=>{const b=el('button',(vsmovMode===mode?'on':''),label);b.type='button';b.onclick=()=>{vsmovMode=mode;vsmovKeyword='';$('vsmovSearch').value='';vsmovPage=1;vsmovActiveDetail=null;$('vsmovDetail').classList.add('hidden');$('vsmovBrowse').classList.remove('hidden');vsmovRenderGenreState();if(mode.startsWith('category:'))vsmovLoadCategory(slug,1);else vsmovLoad(1)};b.dataset.vsmovFilter=mode;box.append(b)};
+  add('Mới cập nhật','latest');add('Tất cả phim','all');
+  vsmovGenres.slice(0,18).forEach(g=>{const slug=vsmovText(g.slug||g.category_slug||g.id);const name=vsmovText(g.name||g.title);if(slug&&name)add(name,'category:'+slug,slug)});
+ }catch(e){/* Genre endpoint is optional; core list/search remains available. */}
+}
+function vsmovRenderGenreState(){document.querySelectorAll('#vsmovGenres button').forEach(b=>b.classList.toggle('on',b.dataset.vsmovFilter===vsmovMode||b.dataset.vsmovFilter===('category:'+vsmovMode.split(':')[1])))}
+async function vsmovLoadCategory(slug,page=1){
+ if(vsmovBusy)return;vsmovBusy=true;vsmovPage=page;$('vsmovGrid').replaceChildren();vsmovSetState('Đang tải phim theo thể loại...');
+ try{const payload=await vsmovFetch('/the-loai/'+encodeURIComponent(slug)+'?page='+page+'&limit=24');vsmovItems=vsmovArray(payload);vsmovRenderCards(vsmovItems);vsmovUpdatePager(payload)}catch(e){vsmovSetState(e.message||'Không tải được thể loại.',true)}finally{vsmovBusy=false}
+}
+async function vsmovOpenDetail(slug,summary={}){
+ const box=$('vsmovDetail');box.classList.remove('hidden');$('vsmovBrowse').classList.add('hidden');box.innerHTML='<div class="vsmov-state">Đang tải chi tiết phim và danh sách tập...</div>';vsmovActiveDetail={slug,summary};
+ try{
+  const payload=await vsmovFetch('/phim/'+encodeURIComponent(slug));
+  const movie=payload?.movie||payload?.data?.movie||payload?.data?.item||payload?.data||payload?.item||payload;
+  const detail=vsmovMovie({...summary,...movie,episodes:movie?.episodes||payload?.episodes||payload?.data?.episodes||summary.episodes});
+  const episodes=movie?.episodes||payload?.episodes||payload?.data?.episodes||detail.episodes||[];
+  vsmovActiveDetail={slug,summary:detail,episodes};
+  vsmovRenderDetail(detail,episodes);
+ }catch(e){box.innerHTML='';const msg=el('div','vsmov-state',(e.message||'Không thể tải chi tiết phim.')+' Nếu API đang gián đoạn, bạn có thể mở trang phim trên VSMOV.');const back=el('button','btn sm','← Quay lại kho phim');back.onclick=vsmovBackToBrowse;const external=el('a','btn red sm','Mở trên VSMOV');external.href='https://vsmov.com/phim/'+encodeURIComponent(slug);external.target='_blank';external.rel='noopener noreferrer';box.append(msg,back,external)}
+}
+function vsmovEpisodeGroups(episodes){
+ if(!Array.isArray(episodes))return [];
+ return episodes.map((server,i)=>{
+  if(server?.server_data||server?.episodes||server?.items){return {name:vsmovText(server.server_name||server.name||('Server '+(i+1))),items:server.server_data||server.episodes||server.items||[]}}
+  return {name:'Server '+(i+1),items:[server]};
+ }).filter(g=>g.items.length);
+}
+function vsmovRenderDetail(mv,episodes){
+ const box=$('vsmovDetail');box.replaceChildren();
+ const hero=el('div','vsmov-detail-hero');const poster=vsmovImageUrl(mv.poster);if(poster)hero.style.backgroundImage='linear-gradient(90deg,#11101df2,#1714249c 65%,#17142438),url("'+poster.replace(/["\\]/g,'')+'")';
+ const copy=el('div','vsmov-detail-copy');copy.append(el('span','vsmov-quality','VSMOV MOVIES'),el('h3','',mv.title));if(mv.description)copy.append(el('p','',mv.description));hero.append(copy);box.append(hero);
+ const body=el('div','vsmov-detail-body'),actions=el('div','vsmov-detail-actions');const back=el('button','btn sm','← Danh sách phim');back.onclick=vsmovBackToBrowse;actions.append(back);const source=el('a','btn sm','Trang nguồn VSMOV');source.href='https://vsmov.com/phim/'+encodeURIComponent(mv.slug||vsmovActiveDetail?.slug||'');source.target='_blank';source.rel='noopener noreferrer';actions.append(source);body.append(actions);
+ const meta=el('div','vsmov-meta');[mv.year,mv.quality,mv.genre].filter(Boolean).forEach(x=>meta.append(el('span','',x)));body.append(meta);
+ const groups=vsmovEpisodeGroups(episodes);
+ if(!groups.length)body.append(el('div','vsmov-state','API chưa cung cấp danh sách tập hoặc server phát cho phim này. Bạn có thể mở trang nguồn VSMOV để kiểm tra.'));
+ groups.forEach(group=>{const section=el('div','vsmov-server');section.append(el('h4','',group.name));const list=el('div','vsmov-episodes');group.items.forEach((ep,i)=>{const label=vsmovText(vsmovPick(ep,['name','title','episode_name'], 'Tập '+(i+1)));const btn=el('button','',label);btn.type='button';btn.onclick=()=>vsmovPlayEpisode(ep,mv.title,label);list.append(btn)});section.append(list);body.append(section)});
+ box.append(body);window.scrollTo({top:0,behavior:'smooth'});
+}
+function vsmovBackToBrowse(){$('vsmovDetail').classList.add('hidden');$('vsmovBrowse').classList.remove('hidden');vsmovActiveDetail=null;window.scrollTo({top:0,behavior:'smooth'})}
+function vsmovPlayEpisode(ep,movieTitle,episodeTitle){
+ if(!user){toast('Đăng nhập GuniOS để mở trình phát phim.','err');openAuth();return}
+ const candidates=[];
+ const add=(url,kind,label)=>{const safe=vsmovSafeUrl(url);if(safe&&!candidates.some(x=>x.url===safe))candidates.push({url:safe,kind,label})};
+ add(ep?.link_m3u8,'hls','HLS');add(ep?.link_embed,'embed','Embed');add(ep?.link,'auto','Nguồn');add(ep?.url,'auto','Video');add(ep?.file,'auto','File');
+ if(Array.isArray(ep?.sources))ep.sources.forEach((x,i)=>add(x?.link_m3u8||x?.url||x?.link_embed||x?.link,'auto',x?.name||('Nguồn '+(i+1))));
+ if(!candidates.length){toast('Tập này chưa có liên kết phát hợp lệ từ API.','err');return}
+ vsmovShowPlayer(candidates[0],movieTitle+' · '+episodeTitle,candidates);
+}
+function vsmovShowPlayer(source,title,sources=[]){
+ const old=document.querySelector('.vsmov-player-overlay');if(old)old.remove();
+ const overlay=document.createElement('div');overlay.className='vsmov-player-overlay';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-label','Trình phát phim');
+ const dialog=el('div','vsmov-player-dialog'),head=el('div','vsmov-player-head'),name=el('strong','',title),close=el('button','','Đóng ×');close.type='button';head.append(name,close);
+ const screen=el('div','vsmov-player-screen');screen.id='vsmovPlayerScreen';const note=el('div','vsmov-player-note','Nguồn phát được cung cấp bởi bên thứ ba. GuniOS không lưu trữ hoặc tải lại video. Khả năng phát phụ thuộc vào quyền truy cập và chính sách nhúng của máy chủ.');dialog.append(head,screen,note);
+ if(sources.length>1){const controls=el('div','vsmov-player-head');controls.style.justifyContent='flex-start';sources.forEach(src=>{const b=el('button','',src.label);b.type='button';b.onclick=()=>vsmovMountSource(screen,src);controls.append(b)});dialog.insertBefore(controls,note)}
+ overlay.append(dialog);document.body.append(overlay);
+ const shut=()=>{screen.replaceChildren();overlay.remove();document.removeEventListener('keydown',esc)};const esc=e=>{if(e.key==='Escape')shut()};close.onclick=shut;overlay.addEventListener('click',e=>{if(e.target===overlay)shut()});document.addEventListener('keydown',esc);
+ vsmovMountSource(screen,source);
+}
+function vsmovMountSource(screen,source){
+ screen.replaceChildren();const u=source?.url;if(!u)return;
+ if(source.kind==='embed'){
+  const frame=document.createElement('iframe');frame.src=u;frame.title='Trình phát VSMOV';frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';frame.loading='eager';screen.append(frame);return;
+ }
+ const info=embedInfo(u);
+ if(info?.type==='iframe'){
+  const frame=document.createElement('iframe');frame.src=info.src;frame.title='Trình phát phim';frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';screen.append(frame);return;
+ }
+ if(info?.type==='video'||info?.type==='hls'){
+  const video=document.createElement('video');video.controls=true;video.playsInline=true;video.setAttribute('playsinline','');video.preload='metadata';video.src=u;screen.append(video);
+  if(info.type==='hls'&&!video.canPlayType('application/vnd.apple.mpegurl'))loadHls().then(H=>{if(H&&H.isSupported()){const h=new H();h.loadSource(u);h.attachMedia(video)}else video.src=u});
+  const play=video.play();if(play?.catch)play.catch(()=>{});return;
+ }
+ const frame=document.createElement('iframe');frame.src=u;frame.title='Nguồn phát phim';frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';screen.append(frame);
+}
+function vsmovSwitchSource(which){
+ const external=which==='vsmov';$('vsmovShell').classList.toggle('hidden',!external);$('mvLegacy').classList.toggle('hidden',external);$('vsmovSourceBtn').classList.toggle('on',external);$('guniosSourceBtn').classList.toggle('on',!external);
+}
+$('vsmovSourceBtn').onclick=()=>vsmovSwitchSource('vsmov');$('guniosSourceBtn').onclick=()=>vsmovSwitchSource('gunios');
+$('vsmovSearchForm').addEventListener('submit',e=>{e.preventDefault();vsmovKeyword=$('vsmovSearch').value.trim();vsmovMode=vsmovKeyword?'search':'latest';vsmovRenderGenreState();vsmovBackToBrowse();vsmovLoad(1)});
+$('vsmovPrev').onclick=()=>{if(vsmovPage>1){if(vsmovMode.startsWith('category:'))vsmovLoadCategory(vsmovMode.split(':')[1],vsmovPage-1);else vsmovLoad(vsmovPage-1)}};
+$('vsmovNext').onclick=()=>{if(vsmovMode.startsWith('category:'))vsmovLoadCategory(vsmovMode.split(':')[1],vsmovPage+1);else vsmovLoad(vsmovPage+1)};
+
 /* ---------- MOVIES ---------- */
 let movies=[],epsBy={},mvGenre='Tất cả',mvLoaded=false,curMovie=null,mvShown=12;
 $('mvSearch').addEventListener('input',()=>{mvShown=12;renderMovies()});
@@ -3483,6 +3712,8 @@ route();
 await initSession();
 loadApps();
 loadMovies();
+vsmovLoad(1);
+vsmovLoadGenres();
 openChat();
 loadFeed(true);
 stats();
