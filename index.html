@@ -1344,6 +1344,21 @@ body.gn-chat-active footer{margin-top:12px;padding-bottom:calc(26px + env(safe-a
 @media(min-width:641px){.gn-player-v2 .gn-player-screen{max-height:70vh}}
 </style>
 
+
+<style id="gunios-country-search-v4">
+#sec-movies .gn-country-search{display:flex;align-items:center;gap:8px;margin:0 0 9px;padding:0 12px;height:42px;border:1px solid #e7e5ee;border-radius:13px;background:rgba(255,255,255,.88);box-shadow:0 3px 12px rgba(30,20,60,.035)}
+#sec-movies .gn-country-search input{flex:1;min-width:0;width:100%;border:0!important;outline:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;color:#262337;font-size:13px}
+#sec-movies .gn-country-search input::placeholder{color:#aaa6b6}
+#sec-movies .gn-country-search button{width:25px;height:25px;border:0;border-radius:50%;background:#f0eef5;color:#777286;font-size:18px;line-height:1}
+#sec-movies .vsmov-countries{padding-bottom:11px;gap:7px}
+#sec-movies .vsmov-countries button{font-size:11px;padding:8px 12px}
+#sec-movies .gn-country-heading small{font-size:10px;white-space:nowrap}
+@media(max-width:600px){
+ #sec-movies .gn-country-search{height:40px;border-radius:12px}
+ #sec-movies .gn-country-heading{margin-top:10px}
+}
+</style>
+
 </head>
 
 <body>
@@ -1478,7 +1493,9 @@ body.gn-chat-active footer{margin-top:12px;padding-bottom:calc(26px + env(safe-a
     <div id="vsmovBrowse">
       <form class="vsmov-searchbar" id="vsmovSearchForm"><input id="vsmovSearch" type="search" placeholder="Tìm tên phim, diễn viên..." autocomplete="off"><button class="btn red" type="submit">Tìm phim</button></form>
       <div id="vsmovGenres" class="vsmov-filters"><button class="on" type="button" data-vsmov-filter="latest">Mới cập nhật</button><button type="button" data-vsmov-filter="all">Tất cả phim</button></div>
-      <div class="gn-country-heading"><span>Khám phá theo quốc gia</span><small>Chọn quốc gia để lọc phim</small></div><div id="vsmovCountries" class="vsmov-countries" aria-label="Lọc phim theo quốc gia"><span class="gn-country-loading">Đang tải quốc gia…</span></div>
+      <div class="gn-country-heading"><span>Khám phá theo quốc gia</span><small id="gnCountryHint">Quốc gia có nhiều phim trong kho</small></div>
+      <div class="gn-country-search"><input id="gnCountrySearch" type="search" autocomplete="off" placeholder="Tìm quốc gia..." aria-label="Tìm quốc gia"><button id="gnCountryClear" type="button" aria-label="Xóa tìm kiếm quốc gia">×</button></div>
+      <div id="vsmovCountries" class="vsmov-countries" aria-label="Các quốc gia có nhiều phim"><span class="gn-country-loading">Đang kiểm tra số lượng phim…</span></div>
       <div id="vsmovState" class="vsmov-state">Đang kết nối thư viện phim...</div>
       <div id="vsmovGrid" class="vsmov-grid"></div>
       <div id="vsmovPager" class="vsmov-pager hidden"><button id="vsmovPrev" class="btn sm" type="button">← Trước</button><span id="vsmovPageLabel">Trang 1</span><button id="vsmovNext" class="btn sm" type="button">Tiếp →</button></div>
@@ -3094,31 +3111,100 @@ async function vsmovLoadGenres(){
  }catch(e){/* Genre endpoint is optional; core list/search remains available. */}
 }
 
+
+const GN_COUNTRY_MIN_MOVIES=5;
+const GN_COUNTRY_MAX_FEATURED=14;
+let gnCountrySearchTerm='';
+let gnFeaturedCountries=[];
+let gnCountryLoadToken=0;
+function gnCountryNormalize(value){
+ return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/đ/g,'d').replace(/[^a-z0-9]+/g,' ').trim();
+}
+function gnCountryTotal(payload,items){
+ const nodes=[payload?.pagination,payload?.meta,payload?.data?.pagination,payload?.data?.meta,payload?.data,payload?.result?.pagination,payload?.result?.meta,payload?.result];
+ for(const node of nodes){
+  if(!node||typeof node!=='object')continue;
+  for(const key of ['total','total_items','totalItems','total_count','totalCount','count','total_records','totalRecords']){
+   const n=Number(node[key]);if(Number.isFinite(n)&&n>=0)return n;
+  }
+ }
+ return items.length;
+}
+function gnCountryRender(){
+ const box=$('vsmovCountries');if(!box)return;
+ const term=gnCountryNormalize(gnCountrySearchTerm);
+ const filtered=gnFeaturedCountries.filter(c=>!term||gnCountryNormalize(c.name).includes(term));
+ box.replaceChildren();
+ const all=document.createElement('button');
+ all.type='button';all.className=(vsmovMode==='latest'?'on':'');
+ all.textContent='Tất cả phim';all.dataset.countryFilter='latest';
+ all.onclick=()=>{
+  vsmovMode='latest';vsmovKeyword='';$('vsmovSearch').value='';
+  vsmovPage=1;vsmovActiveDetail=null;
+  $('vsmovDetail').classList.add('hidden');$('vsmovBrowse').classList.remove('hidden');
+  vsmovRenderCountryState();vsmovRenderGenreState();vsmovLoad(1);
+ };
+ box.append(all);
+ filtered.forEach(c=>{
+  const mode='country:'+c.slug;
+  const b=document.createElement('button');b.type='button';
+  b.className=vsmovMode===mode?'on':'';b.textContent=c.name;
+  b.dataset.countryFilter=mode;
+  b.setAttribute('aria-label',c.name+' · '+c.count+' phim');
+  b.onclick=()=>{
+   vsmovMode=mode;vsmovKeyword='';$('vsmovSearch').value='';
+   vsmovPage=1;vsmovActiveDetail=null;
+   $('vsmovDetail').classList.add('hidden');$('vsmovBrowse').classList.remove('hidden');
+   vsmovRenderCountryState();vsmovRenderGenreState();vsmovLoadCountry(c.slug,1);
+  };
+  box.append(b);
+ });
+ if(!filtered.length){
+  box.append(el('span','gn-country-loading',term?'Không tìm thấy quốc gia phù hợp.':'Chưa có quốc gia đạt số lượng phim tối thiểu.'));
+ }
+ const hint=$('gnCountryHint');
+ if(hint)hint.textContent=term?(filtered.length+' quốc gia phù hợp'):(gnFeaturedCountries.length+' quốc gia có từ '+GN_COUNTRY_MIN_MOVIES+' phim');
+}
 async function vsmovLoadCountries(){
  const box=$('vsmovCountries');if(!box)return;
+ const token=++gnCountryLoadToken;
+ const search=$('gnCountrySearch'),clear=$('gnCountryClear');
+ if(search){
+  search.value=gnCountrySearchTerm;
+  search.oninput=()=>{gnCountrySearchTerm=search.value;gnCountryRender()};
+ }
+ if(clear)clear.onclick=()=>{gnCountrySearchTerm='';if(search)search.value='';gnCountryRender();search?.focus()};
  try{
   const payload=await vsmovFetch('/quoc-gia');
-  vsmovCountries=vsmovArray(payload);
-  box.replaceChildren();
-  const add=(label,slug,mode)=>{
-   const b=el('button',vsmovMode===mode?'on':'',label);b.type='button';b.dataset.countryFilter=mode;
-   b.onclick=()=>{
-    vsmovMode=mode;vsmovKeyword='';$('vsmovSearch').value='';
-    vsmovPage=1;vsmovActiveDetail=null;
-    $('vsmovDetail').classList.add('hidden');$('vsmovBrowse').classList.remove('hidden');
-    vsmovRenderCountryState();vsmovLoadCountry(slug,1);
-   };
-   box.append(b);
-  };
-  add('Tất cả','', 'latest');
-  vsmovCountries.forEach(c=>{
-   const slug=vsmovText(c.slug||c.country_slug||c.id);
-   const name=vsmovText(c.name||c.title||c.country_name);
-   if(slug&&name)add(name,slug,'country:'+slug);
+  const allCountries=vsmovArray(payload).map(c=>({
+   slug:vsmovText(c.slug||c.country_slug||c.id),
+   name:vsmovText(c.name||c.title||c.country_name)
+  })).filter(c=>c.slug&&c.name);
+  if(token!==gnCountryLoadToken)return;
+  // Focus the inventory checks on major film markets; do not query hundreds of obscure country entries.
+  const popularKeys=new Set(['han quoc','trung quoc','nhat ban','au my','my','viet nam','thai lan','dai loan','hong kong','an do','anh','phap','duc','canada','tay ban nha','tho nhi ky','indonesia','nga','uc','malaysia','philippines','italia','y','singapore','mexico','brazil']);
+  const candidates=allCountries.filter(c=>popularKeys.has(gnCountryNormalize(c.slug).replace(/-/g,' '))||popularKeys.has(gnCountryNormalize(c.name)));
+  // Probe major API countries with one page of up to 24 movies; keep only countries with real inventory.
+  // Limit concurrency so mobile Safari and the public API are not flooded with requests.
+  const results=[];let cursor=0;
+  const workers=Array.from({length:4},async()=>{
+   while(cursor<candidates.length){
+    const country=candidates[cursor++];
+    try{
+     const data=await vsmovFetch('/quoc-gia/'+encodeURIComponent(country.slug)+'?page=1&limit=24');
+     const movies=vsmovArray(data);
+     const count=gnCountryTotal(data,movies);
+     if(count>=GN_COUNTRY_MIN_MOVIES&&movies.length>0)results.push({...country,count});
+    }catch(e){/* A country endpoint may be unavailable; skip it without breaking the catalog. */}
+   }
   });
-  if(!vsmovCountries.length)box.append(el('span','gn-country-loading','Chưa có danh sách quốc gia.'));
+  await Promise.all(workers);
+  if(token!==gnCountryLoadToken)return;
+  gnFeaturedCountries=results.sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name,'vi')).slice(0,GN_COUNTRY_MAX_FEATURED);
+  gnCountryRender();
  }catch(e){
-  box.replaceChildren(el('span','gn-country-loading','Không tải được danh sách quốc gia. Bạn vẫn có thể tìm phim theo tên.'));
+  if(token!==gnCountryLoadToken)return;
+  box.replaceChildren(el('span','gn-country-loading','Không thể kiểm tra danh sách quốc gia. Vui lòng tải lại trang.'));
  }
 }
 function vsmovRenderCountryState(){
